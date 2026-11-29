@@ -6,11 +6,9 @@
 %   Toán: Luyện tập chung (phép trừ, phép cộng trong phạm vi 6)
 %   Tiếng Việt: Ôn tập chung nhóm 1 + nhóm 2 (i, t, u, ư, n, m, p, v, r, s)
 % Soạn theo mẫu (\hktuan, bt, listEX)
-% Hình Toán vẽ bằng TikZ; hình Tiếng Việt là ảnh PNG cắt từ file mẫu
+% Toàn bộ hình (Toán và Tiếng Việt) vẽ bằng TikZ, không cần thư mục hình
 % Tiền tố lệnh riêng: PH (hình/màu), TT (lệnh dùng chung với các phiếu khác)
 %=========================================================
-
-\graphicspath{{Hinh_PRE1_Tuan17/}{Data_PhieuBaiTap_HK0/Hinh_PRE1_Tuan17/}}
 
 %---------- Lệnh dùng chung cho phiếu ----------
 \providecommand{\TTcham}[1][3cm]{\makebox[#1]{\dotfill}}
@@ -515,7 +513,7 @@
 
 %=========================================================
 %   HÌNH & LỆNH CHO PHIẾU TIẾNG VIỆT (ÔN TẬP NHÓM 1 + NHÓM 2)   [BẮT ĐẦU KHỐI TV]
-%   Hình minh họa là ảnh PNG (Hinh_PRE1_Tuan17/tv_*.png) cắt từ file mẫu.
+%   Hình minh họa vẽ bằng TikZ (\PHtvanh{tên}{hệ số}).
 %   Tiền tố lệnh: PHtv...
 %=========================================================
 % Màu theo file mẫu (xanh dương nhạt, nét mảnh)
@@ -523,15 +521,183 @@
 \definecolor{PHtvnen}{RGB}{234,243,253}
 \definecolor{PHtvdiem}{RGB}{46,125,214}
 \definecolor{PHtvdam}{RGB}{30,92,170}
-\def\PHtvthumuc{}% ảnh được tìm qua \graphicspath ở đầu file
 \providecommand{\PHtvchuco}[1]{\fontsize{#1}{#1}\selectfont}
 
 \tikzset{
   PHtvo/.style={draw=PHtvvien,line width=0.7pt,rounded corners=4pt,fill=white,minimum size=0.78cm,inner sep=0pt,font=\sffamily\bfseries\PHtvchuco{14}},
 }
-% Ảnh minh họa đặt tại gốc: \PHtvanh{tên}{kích thước}
+%---------- Hình minh họa Tiếng Việt vẽ bằng TikZ (mỗi hình cao khoảng 1 đơn vị, tâm tại gốc) ----------
+% \PHtvanh{tên}{hệ số phóng}: tên = mi, mu, vi, tu, ot, di, ro, du, vo, no, cu, oc, bat, ba, carot, ong, sao, hoa
 \providecommand{\PHtvanh}{}\renewcommand{\PHtvanh}[2]{%
-  \node[inner sep=0pt] at (0,0) {\includegraphics[width=#2,height=#2,keepaspectratio]{\PHtvthumuc tv_#1}};}
+  \begin{scope}[scale=#2,line join=round,line cap=round]\csname PHtvh#1\endcsname\end{scope}}
+
+% Tô mì (mì)
+\providecommand{\PHtvhmi}{}\renewcommand{\PHtvhmi}{%
+  \draw[PHnaudam,line width=1.4pt] (0.02,0.08) -- (0.3,0.46) (0.12,0.06) -- (0.44,0.38);
+  \shade[top color=white,bottom color=PHbien!40,draw=PHxam!70,thin] (-0.46,0.06) .. controls (-0.44,-0.34) and (-0.22,-0.42) .. (0,-0.42) .. controls (0.22,-0.42) and (0.44,-0.34) .. (0.46,0.06) -- cycle;
+  \fill[PHdo!85] (-0.44,-0.13) .. controls (-0.2,-0.22) and (0.2,-0.22) .. (0.44,-0.13) -- (0.45,-0.05) .. controls (0.2,-0.14) and (-0.2,-0.14) .. (-0.45,-0.05) -- cycle;
+  \fill[PHvang,draw=PHvangdam,thin] (0,0.06) ellipse (0.46 and 0.13);
+  \draw[PHvangdam,thin] (-0.36,0.07) .. controls (-0.26,0.17) and (-0.16,-0.02) .. (-0.05,0.08) .. controls (0.05,0.17) and (0.15,0.0) .. (0.25,0.08)
+                        (-0.3,0.02) .. controls (-0.2,0.1) and (-0.1,-0.05) .. (0.0,0.03) .. controls (0.1,0.1) and (0.2,-0.04) .. (0.32,0.03);
+  \fill[white,draw=PHxam!50,very thin] (-0.14,0.1) ellipse (0.1 and 0.065);
+  \fill[PHcam] (-0.14,0.1) circle (0.035);
+  \fill[PHxanhdam!80!black,rounded corners=1pt] (0.14,0.05) rectangle (0.3,0.17);
+  \fill[PHxanh] (-0.34,0.08) circle (0.025) (-0.26,0.03) circle (0.022) (0.05,0.0) circle (0.022);}
+
+% Mũ ảo thuật (mũ)
+\providecommand{\PHtvhmu}{}\renewcommand{\PHtvhmu}{%
+  \fill[black!80] (0,-0.27) ellipse (0.48 and 0.11);
+  \shade[left color=black!85,right color=black!60,draw=black!90,thin] (-0.27,-0.27) -- (-0.27,0.28) .. controls (-0.2,0.2) and (0.2,0.2) .. (0.27,0.28) -- (0.27,-0.27) .. controls (0.2,-0.35) and (-0.2,-0.35) .. (-0.27,-0.27);
+  \fill[black!70] (0,0.28) ellipse (0.27 and 0.07);
+  \fill[PHdodam] (-0.27,-0.2) .. controls (-0.2,-0.12) and (0.2,-0.12) .. (0.27,-0.2) -- (0.27,-0.1) .. controls (0.2,-0.02) and (-0.2,-0.02) .. (-0.27,-0.1) -- cycle;
+  \fill[white,opacity=0.25] (-0.2,-0.05) rectangle (-0.14,0.22);}
+
+% Ví cầm tay (ví)
+\providecommand{\PHtvhvi}{}\renewcommand{\PHtvhvi}{%
+  \shade[inner color=PHhong!60,outer color=PHdo!85!PHhong,draw=PHdodam!80,thin] (-0.42,0.08) .. controls (-0.52,-0.48) and (0.52,-0.48) .. (0.42,0.08) -- cycle;
+  \fill[PHvang,draw=PHvangdam,thin] (-0.42,0.08) .. controls (-0.34,0.4) and (0.34,0.4) .. (0.42,0.08) -- cycle;
+  \draw[PHvangdam,line width=1.4pt] (-0.42,0.08) -- (0.42,0.08);
+  \fill[PHvang,draw=PHvangdam,thin] (-0.07,0.34) circle (0.055) (0.07,0.34) circle (0.055);
+  \fill[PHvangdam] (0,0.08) circle (0.04);
+  \draw[PHdodam!70,thin] (-0.3,-0.12) .. controls (-0.1,-0.2) and (0.1,-0.2) .. (0.3,-0.12);
+  \fill[white,opacity=0.45] (-0.27,-0.14) ellipse (0.04 and 0.09);}
+
+% Tủ hồ sơ (tủ)
+\providecommand{\PHtvhtu}{}\renewcommand{\PHtvhtu}{%
+  \shade[left color=PHxam!75!black,right color=PHxam!95!black,draw=black!55,thin,rounded corners=2pt] (-0.33,-0.42) rectangle (0.33,0.42);
+  \foreach \y in {0.03,-0.4}{%
+    \fill[PHbien!25!white,draw=black!50,thin,rounded corners=1.5pt] (-0.27,\y) rectangle (0.27,\y+0.36);
+    \fill[white,draw=black!50,very thin,rounded corners=1pt] (-0.1,\y+0.14) rectangle (0.1,\y+0.24);}
+  }
+
+% Quả ớt (ớt)
+\providecommand{\PHtvhot}{}\renewcommand{\PHtvhot}{%
+  \shade[left color=PHdo,right color=PHdodam,draw=PHdodam!80!black,thin]
+    (0.25,0.3) .. controls (0.45,0.0) and (0.2,-0.3) .. (-0.45,-0.42) .. controls (-0.05,-0.3) and (-0.12,-0.05) .. (-0.12,0.15) .. controls (-0.1,0.3) and (0.1,0.34) .. (0.25,0.3);
+  \fill[PHxanhdam,draw=PHxanhdam!70!black,thin] (0.0,0.28) .. controls (0.05,0.38) and (0.18,0.44) .. (0.3,0.44) .. controls (0.28,0.36) and (0.34,0.3) .. (0.3,0.26) .. controls (0.2,0.2) and (0.06,0.22) .. (0.0,0.28);
+  \draw[PHxanhdam!70!black,line width=1.3pt] (0.15,0.34) -- (0.28,0.5);
+  \fill[white,opacity=0.5] (-0.02,0.08) ellipse (0.025 and 0.09);}
+
+% Người phụ nữ (dì)
+\providecommand{\PHtvhdi}{}\renewcommand{\PHtvhdi}{%
+  \fill[PHnaudam!85!black] (0,-0.02) ellipse (0.37 and 0.44);
+  \fill[PHnaudam!85!black] (-0.37,-0.1) rectangle (0.37,-0.38);
+  \fill[PHvang!90!PHvangdam,draw=PHvangdam,thin] (0,-0.05) ellipse (0.27 and 0.31);
+  \fill[PHnaudam!85!black] (-0.27,0.1) .. controls (-0.1,0.4) and (0.15,0.3) .. (0.27,0.1) .. controls (0.2,0.22) and (-0.15,0.3) .. (-0.27,0.1);
+  \fill[PHnaudam!40!black] (-0.1,-0.02) circle (0.028) (0.1,-0.02) circle (0.028);
+  \draw[PHnaudam!40!black,thin] (-0.1,-0.17) .. controls (-0.04,-0.24) and (0.04,-0.24) .. (0.1,-0.17);
+  \fill[PHhong!80,opacity=0.6] (-0.17,-0.1) circle (0.04) (0.17,-0.1) circle (0.04);}
+
+% Giỏ mây (rổ)
+\providecommand{\PHtvhro}{}\renewcommand{\PHtvhro}{%
+  \draw[PHnau!85!PHnaudam,line width=2pt] (-0.3,0.0) .. controls (-0.34,0.5) and (-0.04,0.5) .. (-0.06,0.1);
+  \draw[PHnau!85!PHnaudam,line width=2pt] (0.3,0.0) .. controls (0.34,0.5) and (0.04,0.5) .. (0.06,0.1);
+  \shade[left color=PHcam!90!PHnau,right color=PHnau,draw=PHnaudam,thin] (-0.46,0.08) -- (-0.36,-0.4) .. controls (-0.1,-0.46) and (0.1,-0.46) .. (0.36,-0.4) -- (0.46,0.08) .. controls (0.2,0.0) and (-0.2,0.0) .. (-0.46,0.08);
+  \fill[PHnaudam!80] (0,0.07) ellipse (0.46 and 0.07);
+  \foreach \y in {-0.08,-0.2,-0.32}{\draw[PHnaudam!70,thin] (-0.44+0.0,\y+0.0) .. controls (-0.15,\y-0.05) and (0.15,\y-0.05) .. (0.44,\y);}
+  \foreach \x in {-0.3,-0.15,0,0.15,0.3}{\draw[PHnaudam!60,thin] (\x,0.0) -- (\x*0.82,-0.4);}}
+
+% Cái dù (dù)
+\providecommand{\PHtvhdu}{}\renewcommand{\PHtvhdu}{%
+  \draw[PHxam!85!black,line width=1.3pt] (0,0.0) -- (0,-0.34) arc (180:360:0.07);
+  \shade[left color=PHtim!70!PHbiendam,right color=PHbiendam!75!PHtim,draw=PHbiendam!70!black,thin]
+    (-0.48,0.0) .. controls (-0.46,0.3) and (-0.2,0.46) .. (0,0.46) .. controls (0.2,0.46) and (0.46,0.3) .. (0.48,0.0)
+    .. controls (0.4,-0.07) and (0.34,-0.07) .. (0.32,0.0) .. controls (0.22,-0.08) and (0.14,-0.08) .. (0.12,0.0)
+    .. controls (0.05,-0.08) and (-0.05,-0.08) .. (-0.12,0.0) .. controls (-0.14,-0.08) and (-0.22,-0.08) .. (-0.32,0.0)
+    .. controls (-0.34,-0.07) and (-0.4,-0.07) .. (-0.48,0.0);
+  \draw[PHbiendam!70!black,thin] (0,0.46) -- (-0.32,0.0) (0,0.46) -- (-0.12,0.0) (0,0.46) -- (0.12,0.0) (0,0.46) -- (0.32,0.0);
+  \fill[PHbiendam!70!black] (0,0.48) circle (0.025);}
+
+% Quyển vở (vở)
+\providecommand{\PHtvhvo}{}\renewcommand{\PHtvhvo}{%
+  \fill[PHxam!70!black,rounded corners=2pt] (-0.32,-0.44) rectangle (0.38,0.42);
+  \fill[PHbiendam!50!white] (-0.34,-0.46) rectangle (0.4,-0.42);
+  \fill[white,draw=black!50,thin,rounded corners=2pt] (-0.34,-0.4) rectangle (0.34,0.44);
+  \fill[black!75,rounded corners=2pt] (-0.34,-0.4) rectangle (0.34,0.44);
+  \foreach \x/\y in {-0.27/0.36,-0.16/0.3,-0.05/0.38,0.07/0.31,0.2/0.37,0.28/0.28,-0.25/0.2,-0.12/0.14,0.02/0.22,0.16/0.13,0.27/0.2,-0.27/0.04,-0.15/-0.05,-0.02/0.05,0.12/-0.04,0.26/0.04,-0.24/-0.2,-0.1/-0.14,0.04/-0.22,0.18/-0.16,0.27/-0.26,-0.2/-0.34,0.0/-0.34,0.2/-0.33}{\fill[white] (\x,\y) circle (0.02);}
+  \fill[white,rounded corners=1.5pt] (-0.2,0.12) rectangle (0.2,0.3);}
+
+% Cái nơ (nơ)
+\providecommand{\PHtvhno}{}\renewcommand{\PHtvhno}{%
+  \fill[PHdo,draw=PHdodam,thin] (-0.08,-0.08) -- (-0.3,-0.42) -- (-0.1,-0.36) -- (0,-0.12) -- cycle;
+  \fill[PHdo,draw=PHdodam,thin] (0.08,-0.08) -- (0.3,-0.42) -- (0.1,-0.36) -- (0,-0.12) -- cycle;
+  \foreach \s in {1,-1}{\begin{scope}[xscale=\s]
+    \shade[left color=PHdo!75!PHhong,right color=PHdo,draw=PHdodam,thin] (0.05,0.0) .. controls (0.2,0.34) and (0.5,0.4) .. (0.52,0.1) .. controls (0.5,-0.14) and (0.22,-0.14) .. (0.05,0.0);
+    \draw[PHdodam!70,thin] (0.15,0.02) -- (0.42,0.15) (0.15,-0.01) -- (0.44,0.02) (0.15,-0.04) -- (0.4,-0.08);
+  \end{scope}}
+  \shade[inner color=PHhong!60,outer color=PHdo,draw=PHdodam,thin] (0,0) ellipse (0.1 and 0.12);}
+
+% Con cú (cú)
+\providecommand{\PHtvhcu}{}\renewcommand{\PHtvhcu}{%
+  \draw[PHcam!80!PHnau,line width=1.5pt] (-0.1,-0.4) -- (-0.1,-0.46) (0.1,-0.4) -- (0.1,-0.46);
+  \shade[inner color=PHnau!60!white,outer color=PHnau!90!PHnaudam,draw=PHnaudam,thin] (0,-0.05) ellipse (0.33 and 0.42);
+  \fill[PHnau!95!PHnaudam,draw=PHnaudam,thin] (-0.3,0.28) -- (-0.34,0.5) -- (-0.12,0.4) -- cycle;
+  \fill[PHnau!95!PHnaudam,draw=PHnaudam,thin] (0.3,0.28) -- (0.34,0.5) -- (0.12,0.4) -- cycle;
+  \fill[PHda!80!PHcam] (0,-0.2) ellipse (0.2 and 0.21);
+  \foreach \y in {-0.12,-0.22,-0.32}{\draw[PHnau!70,thin] (-0.08,\y) arc (180:360:0.08);}
+  \fill[white,draw=PHnaudam,thin] (-0.14,0.15) circle (0.11) (0.14,0.15) circle (0.11);
+  \fill[PHnaudam!50!black] (-0.14,0.15) circle (0.055) (0.14,0.15) circle (0.055);
+  \fill[white] (-0.125,0.17) circle (0.015) (0.155,0.17) circle (0.015);
+  \fill[PHcam!70!PHdo,draw=PHnau,thin] (0,0.1) -- (-0.045,0.0) -- (0.045,0.0) -- cycle;
+  \fill[PHnau!70!PHnaudam] (-0.31,-0.05) .. controls (-0.4,-0.2) and (-0.34,-0.34) .. (-0.24,-0.34) .. controls (-0.24,-0.2) and (-0.24,-0.1) .. (-0.31,-0.05);
+  \fill[PHnau!70!PHnaudam] (0.31,-0.05) .. controls (0.4,-0.2) and (0.34,-0.34) .. (0.24,-0.34) .. controls (0.24,-0.2) and (0.24,-0.1) .. (0.31,-0.05);}
+
+% Vỏ ốc (ốc)
+\providecommand{\PHtvhoc}{}\renewcommand{\PHtvhoc}{%
+  \shade[left color=white,right color=PHxam!35!white,draw=PHxam!70,thin]
+    (-0.4,0.3) .. controls (-0.5,0.0) and (-0.3,-0.38) .. (0.0,-0.4) .. controls (0.3,-0.42) and (0.5,-0.2) .. (0.46,0.08) .. controls (0.4,0.32) and (0.1,0.5) .. (-0.12,0.46) .. controls (-0.3,0.44) and (-0.38,0.4) .. (-0.4,0.3);
+  \fill[PHcam!70!PHhong,draw=PHnau!80,thin] (0.1,-0.34) .. controls (0.4,-0.3) and (0.46,-0.05) .. (0.34,0.14) .. controls (0.2,0.1) and (0.0,-0.1) .. (0.1,-0.34);
+  \draw[PHxam!70,thin] (-0.4,0.3) .. controls (-0.2,0.1) and (0.0,0.3) .. (0.0,0.45) (-0.43,0.12) .. controls (-0.2,-0.05) and (0.05,0.15) .. (0.2,0.3)
+    (-0.38,-0.08) .. controls (-0.2,-0.2) and (0.0,0.0) .. (0.12,0.14);}
+
+% Cái bát (bát)
+\providecommand{\PHtvhbat}{}\renewcommand{\PHtvhbat}{%
+  \draw[PHxam!80,line width=2.4pt] (0.0,0.02) -- (0.3,0.46);
+  \draw[white,line width=1pt] (0.0,0.02) -- (0.28,0.43);
+  \shade[left color=PHbien!85,right color=PHbiendam!90,draw=PHbiendam!80!black,thin] (-0.46,0.06) .. controls (-0.42,-0.36) and (-0.2,-0.4) .. (0,-0.4) .. controls (0.2,-0.4) and (0.42,-0.36) .. (0.46,0.06) -- cycle;
+  \fill[PHbien!50!white,draw=PHbiendam,thin] (0,0.06) ellipse (0.46 and 0.12);
+  \fill[PHbiendam!85] (0,0.04) ellipse (0.4 and 0.085);
+  \fill[white,opacity=0.5] (-0.3,-0.12) ellipse (0.04 and 0.1);}
+
+% Bà (bà)
+\providecommand{\PHtvhba}{}\renewcommand{\PHtvhba}{%
+  \fill[PHxam!35!white,draw=PHxam!70,thin] (0,0.0) ellipse (0.4 and 0.42);
+  \fill[PHxam!35!white] (-0.4,-0.1) rectangle (0.4,-0.36);
+  \fill[PHxam!35!white,draw=PHxam!70,thin] (-0.4,-0.36) .. controls (-0.3,-0.46) and (0.3,-0.46) .. (0.4,-0.36);
+  \fill[PHvang!90!PHvangdam,draw=PHvangdam,thin] (0,-0.08) ellipse (0.29 and 0.31);
+  \fill[PHxam!35!white,draw=PHxam!70,thin] (-0.3,0.08) .. controls (-0.15,0.42) and (0.15,0.42) .. (0.3,0.08) .. controls (0.15,0.22) and (-0.15,0.22) .. (-0.3,0.08);
+  \draw[PHvangdam,thin] (-0.14,0.12) .. controls (-0.07,0.15) and (0.07,0.15) .. (0.14,0.12) (-0.1,0.07) .. controls (-0.05,0.09) and (0.05,0.09) .. (0.1,0.07);
+  \fill[PHnaudam] (-0.1,-0.05) circle (0.028) (0.1,-0.05) circle (0.028);
+  \draw[PHnaudam,thin] (-0.1,-0.2) .. controls (-0.04,-0.27) and (0.04,-0.27) .. (0.1,-0.2);
+  \fill[PHhong!80,opacity=0.6] (-0.18,-0.14) circle (0.04) (0.18,-0.14) circle (0.04);}
+
+% Củ cà rốt (cà rốt)
+\providecommand{\PHtvhcarot}{}\renewcommand{\PHtvhcarot}{%
+  \fill[PHxanh!95!PHxanhdam,draw=PHxanhdam,thin] (0.22,0.22) .. controls (0.2,0.4) and (0.3,0.5) .. (0.36,0.46) .. controls (0.42,0.42) and (0.34,0.34) .. (0.32,0.28)
+    .. controls (0.44,0.34) and (0.52,0.3) .. (0.48,0.24) .. controls (0.46,0.18) and (0.36,0.2) .. (0.3,0.2);
+  \shade[left color=PHcam!85!PHdo,right color=PHdo!70!PHcam,draw=orange!70!PHnau,thin] (0.34,0.12) .. controls (0.36,0.28) and (0.2,0.34) .. (0.1,0.22) .. controls (-0.1,0.0) and (-0.34,-0.2) .. (-0.46,-0.44) .. controls (-0.18,-0.34) and (0.1,-0.18) .. (0.26,0.0) .. controls (0.32,0.06) and (0.34,0.1) .. (0.34,0.12);
+  \draw[orange!60!PHnau,thin] (0.18,0.14) -- (0.06,0.1) (0.0,0.02) -- (-0.1,0.0) (-0.14,-0.12) -- (-0.22,-0.1);}
+
+% Con ong
+\providecommand{\PHtvhong}{}\renewcommand{\PHtvhong}{%
+  \fill[PHbien!50!white,draw=PHbiendam!60,thin] (0.0,0.1) ellipse (0.14 and 0.28) (0.2,0.14) ellipse (0.13 and 0.26);
+  \draw[PHxam!80,thin] (-0.2,0.0) -- (-0.34,0.2) (-0.1,0.0) -- (-0.14,0.26);
+  \shade[inner color=PHvang,outer color=PHvang!80!PHvangdam,draw=PHvangdam,thin] (0.0,-0.08) ellipse (0.42 and 0.25);
+  \begin{scope}\clip (0.0,-0.08) ellipse (0.42 and 0.25);
+    \fill[PHxam!85!black] (0.0,-0.4) rectangle (0.1,0.3) (0.2,-0.4) rectangle (0.3,0.3);\end{scope}
+  \fill[PHcam] (-0.36,-0.06) circle (0.12);
+  \fill[PHxam!85!black] (-0.4,-0.02) circle (0.04);}
+
+% Ngôi sao
+\providecommand{\PHtvhsao}{}\renewcommand{\PHtvhsao}{%
+  \filldraw[fill=PHvang,draw=PHvangdam,thin] (90:0.5) -- (126:0.21) -- (162:0.5) -- (198:0.21) -- (234:0.5) -- (270:0.21) -- (306:0.5) -- (342:0.21) -- (18:0.5) -- (54:0.21) -- cycle;}
+
+% Bông hoa
+\providecommand{\PHtvhhoa}{}\renewcommand{\PHtvhhoa}{%
+  \foreach \a in {0,30,...,330}{\begin{scope}[rotate=\a]\fill[PHcam!85!PHvang,draw=orange!70!PHnau,very thin] (0.3,0) ellipse (0.2 and 0.1);\end{scope}}
+  \shade[inner color=PHdo!30!PHcam,outer color=PHcam!90!PHnau,draw=orange!70!PHnau,thin] (0,0) circle (0.2);
+  \fill[PHdo!50!PHcam] (0,0) circle (0.08);}
+
 % Chấm nối
 \providecommand{\PHtvdiem}{}\renewcommand{\PHtvdiem}[2]{\fill[PHtvdiem] (#1,#2) circle (2.6pt);}
 % Ô vuông để đánh dấu X (dùng trong dòng chữ)
@@ -556,9 +722,9 @@
     \node[text=white,font=\sffamily\bfseries\fontsize{21}{21}\selectfont] at (2.6,1.23) {Ô\,N\;T\,Ậ\,P};
     \node[anchor=west,text=PHtvdiem,font=\sffamily\bfseries\PHtvchuco{17}] at (5.4,1.4) {Ôn tập nhóm 1 và nhóm 2};
     \node[anchor=west,text=PHxam!85!black,font=\sffamily\PHtvchuco{8}] at (5.4,0.88) {i, t, u, ư $\cdot$ n, m, p, v, r, s};
-    \begin{scope}[shift={(5.55,2.1)}]\PHtvanh{ong}{0.5cm}\end{scope}
-    \begin{scope}[shift={(15.0,2.1)}]\PHtvanh{sao}{0.5cm}\end{scope}
-    \begin{scope}[shift={(15.0,0.4)}]\PHtvanh{hoa}{0.5cm}\end{scope}
+    \begin{scope}[shift={(5.55,2.1)}]\PHtvanh{ong}{0.55}\end{scope}
+    \begin{scope}[shift={(15.0,2.1)}]\PHtvanh{sao}{0.55}\end{scope}
+    \begin{scope}[shift={(15.0,0.4)}]\PHtvanh{hoa}{0.55}\end{scope}
   \end{tikzpicture}\par}
 
 %---------- Bố cục các bài ----------
@@ -581,7 +747,7 @@
     \foreach \a/\b [count=\k] in {mi/mì,mu/tủ,vi/mũ,tu/ví}{%
       \pgfmathsetmacro{\yy}{-1.28*(\k-1)}
       \draw[PHtvvien,line width=0.7pt,rounded corners=9pt,fill=white] (0.9,\yy-0.6) rectangle (3.5,\yy+0.6);
-      \begin{scope}[shift={(2.1,\yy)}]\PHtvanh{\a}{1.1cm}\end{scope}
+      \begin{scope}[shift={(2.1,\yy)}]\PHtvanh{\a}{1.25}\end{scope}
       \PHtvdiem{3.35}{\yy}
       \draw[PHtvvien,line width=0.7pt,rounded corners=9pt,fill=white] (10.2,\yy-0.6) rectangle (14.7,\yy+0.6);
       \node at (12.45,\yy) {\b};
@@ -599,14 +765,14 @@
 \providecommand{\PHtvdien}{}\renewcommand{\PHtvdien}[3]{%
   \begin{tikzpicture}[font=\sffamily\bfseries\PHtvchuco{18}]
     \draw[PHtvvien,line width=0.7pt,rounded corners=10pt,fill=white] (-1.5,0) rectangle (1.5,2.1);
-    \begin{scope}[shift={(0,1.05)}]\PHtvanh{#1}{1.45cm}\end{scope}
+    \begin{scope}[shift={(0,1.05)}]\PHtvanh{#1}{1.5}\end{scope}
     \node at (0,-0.65) {#2\,\PHtvolivuong\,#3};
   \end{tikzpicture}}
 % Bài 6: chọn từ đúng: \PHtvchon{tên ảnh}{từ 1}{từ 2}
 \providecommand{\PHtvchon}{}\renewcommand{\PHtvchon}[3]{%
   \begin{tikzpicture}[font=\sffamily\bfseries\PHtvchuco{14}]
     \draw[PHtvvien,line width=0.7pt,rounded corners=10pt,fill=white] (-1.5,0) rectangle (1.5,2.1);
-    \begin{scope}[shift={(0,1.05)}]\PHtvanh{#1}{1.45cm}\end{scope}
+    \begin{scope}[shift={(0,1.05)}]\PHtvanh{#1}{1.5}\end{scope}
     \node at (0,-0.6) {#2\,\PHtvvuong\;\;#3\,\PHtvvuong};
   \end{tikzpicture}}
 % Bài 7: nối âm đầu với vần
@@ -615,7 +781,7 @@
     \foreach \a/\l/\r [count=\k] in {mi/m/ổ,vi/v/ủ,tu/t/ì,ro/r/í}{%
       \pgfmathsetmacro{\yy}{-1.03*(\k-1)}
       \draw[PHtvvien,line width=0.7pt,rounded corners=8pt,fill=PHtvnen] (1.5,\yy-0.42) rectangle (5.15,\yy+0.42);
-      \begin{scope}[shift={(2.95,\yy)}]\PHtvanh{\a}{0.78cm}\end{scope}
+      \begin{scope}[shift={(2.95,\yy)}]\PHtvanh{\a}{0.72}\end{scope}
       \node at (3.75,\yy) {\l};
       \PHtvdiem{5.05}{\yy}
       \draw[PHtvvien,line width=0.7pt,rounded corners=8pt,fill=PHtvnen] (10.5,\yy-0.42) rectangle (14.15,\yy+0.42);
@@ -630,7 +796,7 @@
 % Bài 9: nhìn hình ghi chữ (vẽ tại tâm ô tranh, trong một tikzpicture): \PHtvnhinhghi{tên ảnh}
 \providecommand{\PHtvnhinhghi}{}\renewcommand{\PHtvnhinhghi}[1]{%
   \draw[PHtvvien,line width=0.7pt,rounded corners=10pt,fill=white] (-1.38,-1.04) rectangle (1.38,1.04);
-  \PHtvanh{#1}{1.45cm}
+  \PHtvanh{#1}{1.5}
   \foreach \u in {0,1}{%
     \draw[PHtvvien,line width=0.7pt,fill=white] (1.73+1.03*\u,-0.515) rectangle ++(1.03,1.03);
     \foreach \j in {1,2,3}{%
