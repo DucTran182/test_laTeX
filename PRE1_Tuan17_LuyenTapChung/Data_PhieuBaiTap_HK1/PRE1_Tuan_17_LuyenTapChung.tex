@@ -511,172 +511,80 @@
   \end{tikzpicture}\par}
 
 %=========================================================
-%   HÌNH & LỆNH CHO PHIẾU TIẾNG VIỆT (ÔN TẬP NHÓM 1 + NHÓM 2)
-%   Tiền tố: PHtv...  (dùng lại bảng màu PH... ở trên)
+%   HÌNH & LỆNH CHO PHIẾU TIẾNG VIỆT (ÔN TẬP NHÓM 1 + NHÓM 2)   [BẮT ĐẦU KHỐI TV]
+%   Hình minh họa là ảnh PNG (Hinh_PRE1_Tuan17/tv_*.png) lấy từ file mẫu.
+%   Tiền tố lệnh: PHtv...
 %=========================================================
+% Màu theo file mẫu (xanh dương nhạt, nét mảnh)
+\definecolor{PHtvvien}{RGB}{168,201,238}
+\definecolor{PHtvnen}{RGB}{234,243,253}
+\definecolor{PHtvdiem}{RGB}{46,125,214}
+\providecommand{\PHtvthumuc}{Hinh_PRE1_Tuan17/}% thư mục chứa ảnh (đổi nếu cần)
+\providecommand{\PHtvchuco}[1]{\fontsize{#1}{#1}\selectfont}
+
 \tikzset{
-  PHtvo/.style={draw=PHkhung,thick,rounded corners=5pt,fill=white,minimum size=0.85cm,inner sep=0pt,font=\sffamily\bfseries\Large},
+  PHtvo/.style={draw=PHtvvien,line width=0.7pt,rounded corners=4pt,fill=white,minimum size=0.78cm,inner sep=0pt,font=\sffamily\PHtvchuco{13}},
 }
+% Ảnh minh họa đặt tại gốc: \PHtvanh{tên}{kích thước}
+\providecommand{\PHtvanh}{}\renewcommand{\PHtvanh}[2]{%
+  \node at (0,0) {\includegraphics[width=#2,height=#2,keepaspectratio]{\PHtvthumuc tv_#1}};}
 % Ô chữ bo tròn: \PHtvchu{x}{y}{rộng}{chữ}
 \providecommand{\PHtvchu}{}\renewcommand{\PHtvchu}[4]{%
-  \node[draw=PHkhung,thick,rounded corners=8pt,fill=PHnen,minimum width=#3,minimum height=0.85cm,inner sep=0pt] at (#1,#2) {#4};}
+  \node[draw=PHtvvien,line width=0.7pt,rounded corners=7pt,fill=PHtvnen,minimum width=#3,minimum height=0.8cm,inner sep=0pt,font=\sffamily\PHtvchuco{14}] at (#1,#2) {#4};}
 % Chấm nối
-\providecommand{\PHtvdiem}{}\renewcommand{\PHtvdiem}[2]{\fill[PHbiendam] (#1,#2) circle (3pt);}
+\providecommand{\PHtvdiem}{}\renewcommand{\PHtvdiem}[2]{\fill[PHtvdiem] (#1,#2) circle (2.6pt);}
 % Ô vuông để đánh dấu X (dùng trong dòng chữ)
-\providecommand{\PHtvvuong}{}\renewcommand{\PHtvvuong}{\tikz[baseline=0.0cm]\draw[PHkhung!90!black,thick,rounded corners=2pt,fill=white] (0,-0.1) rectangle (0.5,0.4);}
+\providecommand{\PHtvvuong}{}\renewcommand{\PHtvvuong}{\tikz[baseline=-0.1cm]\draw[PHtvvien,line width=0.7pt,rounded corners=2pt,fill=white] (0,-0.1) rectangle (0.45,0.35);}
 % Ô tập viết (ô li nhỏ, dùng trong dòng chữ)
 \providecommand{\PHtvolivuong}{}\renewcommand{\PHtvolivuong}{%
-  \tikz[baseline=0.25cm]{\draw[PHkhung!90!black,thick,fill=white] (0,0) rectangle (0.9,0.9);
-    \draw[PHxam!50,very thin,dotted] (0.3,0) -- (0.3,0.9) (0.6,0) -- (0.6,0.9) (0,0.3) -- (0.9,0.3) (0,0.6) -- (0.9,0.6);}}
-
-%---------- Hình minh họa ----------
-% Tô mì
-\providecommand{\PHtvmi}{}\renewcommand{\PHtvmi}{%
-  \draw[PHnaudam!70,line width=1.3pt,line cap=round] (0.04,0.05) -- (0.3,0.44) (0.14,0.05) -- (0.4,0.38);
-  \fill[PHvang!90,draw=PHvangdam,thin] (-0.33,0.03) .. controls (-0.2,0.28) and (0.2,0.28) .. (0.33,0.03) -- cycle;
-  \draw[PHvangdam,thin,line cap=round] (-0.24,0.08) .. controls (-0.12,0.2) and (-0.06,0.0) .. (0.0,0.1) .. controls (0.06,0.2) and (0.14,0.0) .. (0.24,0.08);
-  \fill[white,draw=PHxam!50,thin] (0.12,0.14) ellipse (0.09 and 0.06);\fill[PHvang] (0.12,0.14) circle (0.035);
-  \shade[top color=PHbien!40!white,bottom color=PHbien,draw=PHbiendam,thin] (-0.42,0.03) -- (0.42,0.03) arc (0:-180:0.42 and 0.42) -- cycle;
-  \fill[white,opacity=0.6] (-0.22,-0.12) ellipse (0.04 and 0.1);}
-% Mũ (mũ chóp)
-\providecommand{\PHtvmu}{}\renewcommand{\PHtvmu}{%
-  \filldraw[fill=PHxam!75!black,draw=PHxam!40!black,thin] (-0.24,-0.1) rectangle (0.24,0.3);
-  \filldraw[fill=PHxam!75!black,draw=PHxam!40!black,thin] (0,0.3) ellipse (0.24 and 0.07);
-  \fill[PHxam!55] (0,0.3) ellipse (0.2 and 0.05);
-  \fill[PHdo] (-0.24,-0.02) rectangle (0.24,0.08);
-  \filldraw[fill=PHxam!75!black,draw=PHxam!40!black,thin] (0,-0.1) ellipse (0.43 and 0.1);}
-% Ví
-\providecommand{\PHtvvi}{}\renewcommand{\PHtvvi}{%
-  \shade[top color=PHhong!60!white,bottom color=PHhong,draw=PHdodam!60,thin,rounded corners=4pt] (-0.38,-0.28) rectangle (0.38,0.12);
-  \fill[PHhong!85,draw=PHdodam!60,thin] (-0.38,0.12) arc (180:0:0.38 and 0.24) -- cycle;
-  \draw[PHdodam!50,thin] (-0.3,-0.1) -- (0.3,-0.1);
-  \fill[PHvang,draw=PHvangdam,thin] (0,0.14) circle (0.06);}
-% Tủ
-\providecommand{\PHtvtu}{}\renewcommand{\PHtvtu}{%
-  \filldraw[fill=PHbien!35,draw=PHxam,thin,rounded corners=1.5pt] (-0.3,-0.42) rectangle (0.3,0.42);
-  \foreach \y in {-0.26,0,0.26}{%
-    \filldraw[fill=white,draw=PHxam,thin,rounded corners=1pt] (-0.24,\y-0.11) rectangle (0.24,\y+0.11);
-    \fill[PHxam] (-0.07,\y-0.02) rectangle (0.07,\y+0.02);}}
-% Quả ớt
-\providecommand{\PHtvot}{}\renewcommand{\PHtvot}{%
-  \fill[PHdo,draw=PHdodam,thin] (-0.22,0.28) .. controls (0.28,0.32) and (0.36,-0.08) .. (0.12,-0.42) .. controls (0.14,-0.1) and (0.0,0.02) .. (-0.24,0.1) .. controls (-0.3,0.15) and (-0.3,0.25) .. (-0.22,0.28);
-  \fill[PHxanh,draw=PHxanhdam,thin] (-0.22,0.28) -- (-0.34,0.4) -- (-0.4,0.3) -- (-0.3,0.18) -- cycle;
-  \fill[white,opacity=0.5] (0.12,0.1) ellipse (0.03 and 0.08);}
-% Dì (mặt người phụ nữ)
-\providecommand{\PHtvdi}{}\renewcommand{\PHtvdi}{%
-  \fill[PHnaudam,rounded corners=6pt] (-0.34,-0.4) rectangle (0.34,0.1);
-  \fill[PHnaudam] (0,0.05) ellipse (0.34 and 0.38);
-  \fill[PHda,draw=PHnau,thin] (0,-0.05) ellipse (0.25 and 0.29);
-  \fill[PHnaudam] (-0.26,0.1) .. controls (-0.1,0.44) and (0.15,0.44) .. (0.26,0.1) .. controls (0.1,0.2) and (-0.1,0.2) .. (-0.26,0.1);
-  \fill[PHnaudam] (-0.1,-0.02) circle (0.025) (0.1,-0.02) circle (0.025);
-  \draw[PHnaudam,thin,line cap=round] (-0.07,-0.17) arc (200:340:0.075);
-  \fill[PHhong!80,opacity=0.8] (-0.17,-0.1) circle (0.04) (0.17,-0.1) circle (0.04);}
-% Cái rổ
-\providecommand{\PHtvro}{}\renewcommand{\PHtvro}{%
-  \draw[PHnaudam,line width=1.6pt] (-0.25,0.08) arc (180:0:0.25 and 0.3);
-  \shade[left color=PHnau!70!white,right color=PHnau,draw=PHnaudam,thin] (-0.4,0.1) -- (0.4,0.1) -- (0.3,-0.35) -- (-0.3,-0.35) -- cycle;
-  \foreach \y/\w in {-0.05/0.37,-0.2/0.34}{\draw[PHnaudam!80,thin] (-\w,\y) -- (\w,\y);}
-  \draw[PHnaudam!80,thin] (-0.15,0.1) -- (-0.12,-0.35) (0.15,0.1) -- (0.12,-0.35) (0,0.1) -- (0,-0.35);}
-% Cái dù
-\providecommand{\PHtvdu}{}\renewcommand{\PHtvdu}{%
-  \draw[PHnaudam,line width=1.3pt,line cap=round] (0,0.0) -- (0,-0.34) arc (0:-180:0.07);
-  \fill[PHbien,draw=PHbiendam,thin] (-0.44,0.0) arc (180:0:0.44) -- cycle;
-  \foreach \x in {-0.293,0,0.293}{\fill[PHbien,draw=PHbiendam,thin] (\x-0.147,0) arc (180:360:0.147 and 0.08);}
-  \foreach \a in {60,120}{\draw[PHbiendam,thin] (0,0) -- (\a:0.44);}
-  \draw[PHbiendam,thick] (0,0.44) -- (0,0.52);}
-% Quyển vở
-\providecommand{\PHtvvo}{}\renewcommand{\PHtvvo}{%
-  \filldraw[fill=PHxam!70!black,draw=PHxam!40!black,thin,rounded corners=2pt] (-0.28,-0.4) rectangle (0.28,0.4);
-  \fill[white,rounded corners=1pt] (-0.15,-0.1) rectangle (0.2,0.2);
-  \draw[PHxam!50,very thin] (-0.1,0.1) -- (0.15,0.1) (-0.1,0.0) -- (0.15,0.0);
-  \foreach \y in {-0.3,-0.18,-0.06,0.06,0.18,0.3}{\draw[white,thick,line cap=round] (-0.3,\y) -- (-0.2,\y);}}
-% Cái nơ
-\providecommand{\PHtvno}{}\renewcommand{\PHtvno}{%
-  \foreach \s in {1,-1}{\begin{scope}[xscale=\s]
-    \fill[PHhong,draw=PHdodam!70,thin] (0,0) .. controls (0.1,0.38) and (0.45,0.35) .. (0.42,0.0) .. controls (0.45,-0.35) and (0.1,-0.38) .. (0,0);
-    \fill[PHhong!70!PHdo,draw=PHdodam!70,thin] (0.03,-0.04) -- (0.2,-0.4) -- (0.3,-0.34) -- (0.12,0.0) -- cycle;
-  \end{scope}}
-  \fill[PHdo!85,draw=PHdodam!70,thin] (0,0) circle (0.09);}
-% Cú mèo
-\providecommand{\PHtvcumeo}{}\renewcommand{\PHtvcumeo}{%
-  \draw[PHcam!90!PHnau,line width=1.2pt,line cap=round] (-0.1,-0.4) -- (-0.1,-0.46) (0.1,-0.4) -- (0.1,-0.46);
-  \foreach \s in {1,-1}{\begin{scope}[xscale=\s]
-    \fill[PHnau,draw=PHnaudam,thin] (0.28,0.3) -- (0.3,0.48) -- (0.12,0.38) -- cycle;\end{scope}}
-  \shade[inner color=PHnau!60!white,outer color=PHnau,draw=PHnaudam,thin] (0,0) ellipse (0.33 and 0.42);
-  \fill[PHda] (0,-0.14) ellipse (0.2 and 0.24);
-  \draw[PHnau,thin] (-0.1,-0.1) arc (200:340:0.05) (0.05,-0.1) arc (200:340:0.05) (-0.03,-0.25) arc (200:340:0.05);
-  \fill[white,draw=PHnaudam,thin] (-0.12,0.14) circle (0.1) (0.12,0.14) circle (0.1);
-  \fill[PHnaudam] (-0.12,0.14) circle (0.045) (0.12,0.14) circle (0.045);
-  \fill[PHcam,draw=PHnau,thin] (-0.04,0.05) -- (0.04,0.05) -- (0,-0.04) -- cycle;}
-% Vỏ ốc
-\providecommand{\PHtvoc}{}\renewcommand{\PHtvoc}{%
-  \shade[top color=PHhong!40!white,bottom color=PHda,draw=PHnau,thin] (-0.38,-0.1) .. controls (-0.4,0.3) and (0.0,0.46) .. (0.3,0.3) .. controls (0.42,0.15) and (0.45,-0.1) .. (0.3,-0.3) .. controls (0.05,-0.45) and (-0.36,-0.38) .. (-0.38,-0.1);
-  \draw[PHnau!80,thin] (0.1,0) arc (0:320:0.1) (0.2,0) arc (0:330:0.2) (0.3,0) arc (0:300:0.3);}
-% Cái tô (bát)
-\providecommand{\PHtvbat}{}\renewcommand{\PHtvbat}{%
-  \shade[top color=PHbien!50!white,bottom color=PHbien,draw=PHbiendam,thin] (-0.42,0.1) -- (0.42,0.1) arc (0:-180:0.42 and 0.45) -- cycle;
-  \fill[PHbiendam] (-0.18,-0.4) rectangle (0.18,-0.35);
-  \filldraw[fill=white,draw=PHbiendam,thin] (0,0.1) ellipse (0.42 and 0.1);
-  \fill[PHvang!70] (0,0.08) ellipse (0.34 and 0.07);}
-% Cụ (mặt người già)
-\providecommand{\PHtvbaclao}{}\renewcommand{\PHtvbaclao}{%
-  \filldraw[fill=white,draw=PHxam!50,thin] (0,0.05) ellipse (0.34 and 0.36);
-  \fill[PHda,draw=PHnau,thin] (0,-0.05) ellipse (0.25 and 0.28);
-  \filldraw[fill=white,draw=PHxam!50,thin] (-0.25,0.12) .. controls (-0.1,0.4) and (0.1,0.4) .. (0.25,0.12) .. controls (0.1,0.22) and (-0.1,0.22) .. (-0.25,0.12);
-  \draw[PHxam!85!black,thin] (-0.1,-0.03) circle (0.07) (0.1,-0.03) circle (0.07) (-0.03,-0.03) -- (0.03,-0.03);
-  \fill[PHnaudam] (-0.1,-0.03) circle (0.02) (0.1,-0.03) circle (0.02);
-  \draw[PHnaudam,thin,line cap=round] (-0.07,-0.17) arc (200:340:0.075);
-  \fill[PHhong!80,opacity=0.8] (-0.17,-0.12) circle (0.04) (0.17,-0.12) circle (0.04);}
-% Củ cà rốt
-\providecommand{\PHtvcarot}{}\renewcommand{\PHtvcarot}{%
-  \foreach \a in {-25,0,25}{\fill[PHxanh,draw=PHxanhdam,thin,rotate around={\a:(0,0.15)}] (0,0.36) ellipse (0.06 and 0.2);}
-  \shade[top color=PHcam,bottom color=orange!90!PHdo,draw=orange!60!PHnau,thin] (-0.18,0.18) .. controls (-0.2,0.28) and (0.2,0.28) .. (0.18,0.18) -- (0.0,-0.46) -- cycle;
-  \draw[orange!60!PHnau,thin] (-0.1,0.08) -- (-0.02,0.08) (0.03,-0.05) -- (0.11,-0.05) (-0.06,-0.2) -- (0.0,-0.2);}
+  \tikz[baseline=0.25cm]{\draw[PHtvvien,line width=0.7pt,fill=white] (0,0) rectangle (0.85,0.85);
+    \draw[PHtvvien!70,very thin,dotted] (0.283,0) -- (0.283,0.85) (0.566,0) -- (0.566,0.85) (0,0.283) -- (0.85,0.283) (0,0.566) -- (0.85,0.566);}}
 
 %---------- Bố cục các bài ----------
 % Bài 1: nối chữ thường - chữ hoa
 \providecommand{\PHtvnoichu}{}\renewcommand{\PHtvnoichu}{%
-  \begin{tikzpicture}[font=\sffamily\bfseries\LARGE]
+  \begin{tikzpicture}[font=\sffamily\PHtvchuco{15}]
     \foreach \a/\b [count=\k] in {r/T,t/R,ư/Ư,m/M}{%
-      \pgfmathsetmacro{\yy}{-0.95*(\k-1)}
-      \PHtvchu{2}{\yy}{2.2cm}{\a}\PHtvdiem{3.1}{\yy}
-      \PHtvchu{12}{\yy}{2.2cm}{\b}\PHtvdiem{10.9}{\yy}}
+      \pgfmathsetmacro{\yy}{-1.0*(\k-1)}
+      \PHtvchu{2}{\yy}{2.0cm}{\a}\PHtvdiem{3.1}{\yy}
+      \PHtvchu{12}{\yy}{2.0cm}{\b}\PHtvdiem{10.9}{\yy}}
   \end{tikzpicture}}
 % Bài 2: lưới chữ cái; \PHtvhang{hàng}{16 chữ cách nhau dấu phẩy}
 \providecommand{\PHtvhang}{}\renewcommand{\PHtvhang}[2]{%
-  \foreach \c [count=\k] in {#2}{\node[PHtvo] at ({0.97*\k-0.4},{-0.95*#1}) {\c};}}
-% Bài 3 / 7: ô tranh bên trái
-\providecommand{\PHtvotranh}{}\renewcommand{\PHtvotranh}[3]{% x, y, hình
-  \draw[PHkhung,thick,rounded corners=8pt,fill=PHnen] (#1-1.2,#2-0.55) rectangle (#1+1.2,#2+0.55);
-  \begin{scope}[shift={(#1,#2)},scale=1.5]#3\end{scope}}
-% Bài 5: điền chữ còn thiếu: \PHtvdien{hình}{trước}{sau}
+  \foreach \c [count=\k] in {#2}{\node[PHtvo] at ({0.97*\k-0.4},{-0.92*#1}) {\c};}}
+% Bài 3 / 7: ô tranh bên trái: \PHtvotranh{x}{y}{tên ảnh}
+\providecommand{\PHtvotranh}{}\renewcommand{\PHtvotranh}[3]{%
+  \draw[PHtvvien,line width=0.7pt,rounded corners=8pt,fill=white] (#1-1.15,#2-0.62) rectangle (#1+1.15,#2+0.62);
+  \begin{scope}[shift={(#1,#2)}]\PHtvanh{#3}{1.0cm}\end{scope}}
+% Bài 5: điền chữ còn thiếu: \PHtvdien{tên ảnh}{trước}{sau}
 \providecommand{\PHtvdien}{}\renewcommand{\PHtvdien}[3]{%
-  \begin{tikzpicture}[font=\sffamily\bfseries\Huge]
-    \draw[PHkhung,thick,rounded corners=12pt,fill=PHnen] (-1.6,-0.1) rectangle (1.6,2.3);
-    \begin{scope}[shift={(0,1.2)},scale=2.0]#1\end{scope}
-    \node at (0,-0.85) {#2\,\PHtvolivuong\,#3};
+  \begin{tikzpicture}[font=\sffamily\PHtvchuco{18}]
+    \draw[PHtvvien,line width=0.7pt,rounded corners=10pt,fill=white] (-1.5,0) rectangle (1.5,2.1);
+    \begin{scope}[shift={(0,1.05)}]\PHtvanh{#1}{1.45cm}\end{scope}
+    \node at (0,-0.65) {#2\,\PHtvolivuong\,#3};
   \end{tikzpicture}}
-% Bài 6: chọn từ đúng: \PHtvchon{hình}{từ 1}{từ 2}
+% Bài 6: chọn từ đúng: \PHtvchon{tên ảnh}{từ 1}{từ 2}
 \providecommand{\PHtvchon}{}\renewcommand{\PHtvchon}[3]{%
-  \begin{tikzpicture}[font=\sffamily\bfseries\LARGE]
-    \draw[PHkhung,thick,rounded corners=12pt,fill=PHnen] (-1.6,-0.1) rectangle (1.6,2.3);
-    \begin{scope}[shift={(0,1.2)},scale=2.0]#1\end{scope}
-    \node at (0,-0.7) {#2\,\PHtvvuong\;\;#3\,\PHtvvuong};
+  \begin{tikzpicture}[font=\sffamily\PHtvchuco{14}]
+    \draw[PHtvvien,line width=0.7pt,rounded corners=10pt,fill=white] (-1.5,0) rectangle (1.5,2.1);
+    \begin{scope}[shift={(0,1.05)}]\PHtvanh{#1}{1.45cm}\end{scope}
+    \node at (0,-0.6) {#2\,\PHtvvuong\;\;#3\,\PHtvvuong};
   \end{tikzpicture}}
 % Bài 8: mê cung chữ: \PHtvmecung{hàng}{từ}{7 chữ}
 \providecommand{\PHtvmecung}{}\renewcommand{\PHtvmecung}[3]{%
-  \PHtvchu{1.6}{-1.25*#1}{3.2cm}{#2}
-  \foreach \c [count=\k] in {#3}{\node[PHtvo] at ({4.6+1.1*\k},{-1.25*#1}) {\c};}}
-% Bài 9: nhìn hình ghi chữ: \PHtvnhinhghi{hình}
+  \PHtvchu{1.5}{-1.2*#1}{3.0cm}{#2}
+  \foreach \c [count=\k] in {#3}{\node[PHtvo] at ({4.4+1.05*\k},{-1.2*#1}) {\c};}}
+% Bài 9: nhìn hình ghi chữ: \PHtvnhinhghi{tên ảnh}
 \providecommand{\PHtvnhinhghi}{}\renewcommand{\PHtvnhinhghi}[1]{%
   \begin{tikzpicture}
-    \draw[PHkhung,thick,rounded corners=12pt,fill=PHnen] (-1.2,-1.1) rectangle (1.2,1.1);
-    \begin{scope}[scale=1.9]#1\end{scope}
-    \draw[PHkhung!90!black,thick,fill=white] (1.7,-0.6) rectangle (4.1,0.6);
-    \draw[PHkhung!90!black,thick] (2.9,-0.6) -- (2.9,0.6);
-    \draw[PHxam!50,very thin,dotted] (2.1,-0.6) -- (2.1,0.6) (2.5,-0.6) -- (2.5,0.6) (3.3,-0.6) -- (3.3,0.6) (3.7,-0.6) -- (3.7,0.6)
-      (1.7,-0.2) -- (4.1,-0.2) (1.7,0.2) -- (4.1,0.2);
+    \draw[PHtvvien,line width=0.7pt,rounded corners=10pt,fill=white] (-1.1,-1.1) rectangle (1.1,1.1);
+    \PHtvanh{#1}{1.55cm}
+    \draw[PHtvvien,line width=0.7pt,fill=white] (1.7,-0.55) rectangle (3.9,0.55);
+    \draw[PHtvvien,line width=0.7pt] (2.8,-0.55) -- (2.8,0.55);
+    \draw[PHtvvien!70,very thin,dotted] (2.07,-0.55) -- (2.07,0.55) (2.43,-0.55) -- (2.43,0.55) (3.17,-0.55) -- (3.17,0.55) (3.53,-0.55) -- (3.53,0.55)
+      (1.7,-0.18) -- (3.9,-0.18) (1.7,0.18) -- (3.9,0.18);
   \end{tikzpicture}}
+%                                                                       [KẾT THÚC KHỐI TV]
 
 %=========================================================
 %                  PHIẾU TOÁN
@@ -1011,16 +919,6 @@
 \TTthongtin
 
 %---------------------------------------------------------
-% Banner
-{\centering
-\begin{tikzpicture}
-  \draw[PHbien!70,dashed,thick,rounded corners=10pt,fill=PHbien!18] (0,0) rectangle (15.6,2.2);
-  \node[fill=PHbiendam,rounded corners=8pt,minimum width=4.8cm,minimum height=1.7cm,text=white,font=\sffamily\bfseries\Huge] at (2.8,1.1) {ÔN TẬP};
-  \node[anchor=west,text=PHbiendam,font=\sffamily\bfseries\Large] at (5.9,1.45) {Ôn tập nhóm 1 và nhóm 2};
-  \node[anchor=west,text=PHxam!85!black,font=\sffamily] at (5.9,0.8) {i, t, u, ư $\cdot$ n, m, p, v, r, s};
-  \node[star,star points=5,star point ratio=2.1,fill=PHvang,draw=PHvangdam,thin,inner sep=0pt,minimum size=0.4cm] at (15.0,1.8) {};
-\end{tikzpicture}\par}
-\vspace{4pt}
 
 \begin{bt}
     Bé hãy nối chữ in thường với chữ in hoa.
@@ -1029,25 +927,13 @@
 \end{bt}
 
 \begin{bt}
-    Bé hãy khoanh tròn chữ \textbf{r} (2 dòng đầu) và chữ \textbf{ư} (2 dòng sau).
-    \TTbatdauhinh
-    {\centering
-    \begin{tikzpicture}
-      \PHtvhang{0}{p,m,ư,r,R,m,u,r,m,v,u,ư,T,r,i,v}
-      \PHtvhang{1}{m,R,n,v,v,p,r,t,r,n,v,ư,u,ư,r,i}
-      \PHtvhang{2}{S,P,M,I,n,ư,R,p,r,n,r,u,u,n,p,I}
-      \PHtvhang{3}{ư,n,v,i,ư,ư,i,Ư,ư,ư,ư,m,u,t,V,U}
-    \end{tikzpicture}\par}
-\end{bt}
-
-\begin{bt}
     Bé hãy nối hình với từ đúng.
     \TTbatdauhinh
     {\centering
-    \begin{tikzpicture}[font=\sffamily\bfseries\LARGE]
-      \foreach \p/\yy in {\PHtvmi/0,\PHtvmu/-1.35,\PHtvvi/-2.7,\PHtvtu/-4.05}{%
-        \PHtvotranh{1.4}{\yy}{\p}\PHtvdiem{2.6}{\yy}}
-      \foreach \w/\yy in {mì/0,tủ/-1.35,mũ/-2.7,ví/-4.05}{%
+    \begin{tikzpicture}[font=\sffamily\PHtvchuco{14}]
+      \foreach \p/\yy in {mi/0,mu/-1.45,vi/-2.9,tu/-4.35}{%
+        \PHtvotranh{1.4}{\yy}{\p}\PHtvdiem{2.55}{\yy}}
+      \foreach \w/\yy in {mì/0,tủ/-1.45,mũ/-2.9,ví/-4.35}{%
         \PHtvchu{13}{\yy}{3.6cm}{\w}\PHtvdiem{11.2}{\yy}}
     \end{tikzpicture}\par}
 \end{bt}
@@ -1056,10 +942,10 @@
     Bé hãy tập đọc.
     \TTbatdauhinh
     {\centering
-    \begin{tikzpicture}[font=\sffamily\bfseries\LARGE]
+    \begin{tikzpicture}[font=\sffamily\PHtvchuco{14}]
       \foreach \w [count=\k] in {mì,mũ,ví,tủ,ớt,dì,rổ,dù}{%
         \pgfmathtruncatemacro{\cot}{mod(\k-1,4)}\pgfmathtruncatemacro{\hang}{div(\k-1,4)}
-        \PHtvchu{{3.95*\cot+1.7}}{{-1.1*\hang}}{3.6cm}{\w}}
+        \PHtvchu{{3.95*\cot+1.7}}{{-1.05*\hang}}{3.6cm}{\w}}
     \end{tikzpicture}\par}
 \end{bt}
 
@@ -1068,26 +954,26 @@
     Bé hãy điền chữ còn thiếu vào ô trống.
     \TTbatdauhinh
     {\centering
-    \PHtvdien{\PHtvot}{ớ}{}\hfill\PHtvdien{\PHtvdi}{d}{}\hfill\PHtvdien{\PHtvro}{}{ổ}\hfill\PHtvdien{\PHtvdu}{d}{}\par}
+    \PHtvdien{ot}{ớ}{}\hfill\PHtvdien{di}{d}{}\hfill\PHtvdien{ro}{}{ổ}\hfill\PHtvdien{du}{d}{}\par}
 \end{bt}
 
 \begin{bt}
     Bé hãy chọn từ viết đúng với hình (đánh dấu $\times$).
     \TTbatdauhinh
     {\centering
-    \PHtvchon{\PHtvvo}{vở}{pở}\hfill\PHtvchon{\PHtvno}{nơ}{mơ}\hfill\PHtvchon{\PHtvcumeo}{cú}{cứ}\par}
+    \PHtvchon{vo}{vở}{pở}\hfill\PHtvchon{no}{nơ}{mơ}\hfill\PHtvchon{cu}{cú}{cứ}\par}
 \end{bt}
 
 \begin{bt}
     Bé hãy nối âm đầu với vần để tạo thành tiếng.
     \TTbatdauhinh
     {\centering
-    \begin{tikzpicture}[font=\sffamily\bfseries\LARGE]
-      \foreach \p/\l/\yy in {\PHtvmi/m/0,\PHtvvi/v/-1.2,\PHtvtu/t/-2.4,\PHtvro/r/-3.6}{%
-        \draw[PHkhung,thick,rounded corners=8pt,fill=PHnen] (0.2,\yy-0.5) rectangle (4.6,\yy+0.5);
-        \begin{scope}[shift={(1.0,\yy)},scale=1.0]\p\end{scope}
-        \node at (3.0,\yy) {\l};\PHtvdiem{4.6}{\yy}}
-      \foreach \w/\yy in {ổ/0,ủ/-1.2,ì/-2.4,í/-3.6}{%
+    \begin{tikzpicture}[font=\sffamily\PHtvchuco{14}]
+      \foreach \p/\l/\yy in {mi/m/0,vi/v/-1.15,tu/t/-2.3,ro/r/-3.45}{%
+        \draw[PHtvvien,line width=0.7pt,rounded corners=8pt,fill=PHtvnen] (0.2,\yy-0.5) rectangle (4.6,\yy+0.5);
+        \begin{scope}[shift={(0.95,\yy)}]\PHtvanh{\p}{0.7cm}\end{scope}
+        \node at (2.8,\yy) {\l};\PHtvdiem{4.6}{\yy}}
+      \foreach \w/\yy in {ổ/0,ủ/-1.15,ì/-2.3,í/-3.45}{%
         \PHtvchu{13}{\yy}{3.6cm}{\w}\PHtvdiem{11.2}{\yy}}
     \end{tikzpicture}\par}
 \end{bt}
@@ -1096,7 +982,7 @@
     Bé hãy đọc và tìm từ trong mê cung.
     \TTbatdauhinh
     {\centering
-    \begin{tikzpicture}[font=\sffamily\bfseries\LARGE]
+    \begin{tikzpicture}[font=\sffamily\PHtvchuco{14}]
       \PHtvmecung{0}{mì}{m,ì,m,p,o,u,r}
       \PHtvmecung{1}{mũ}{t,i,o,p,i,m,ũ}
       \PHtvmecung{2}{ví}{ư,t,v,í,m,r,s}
@@ -1107,11 +993,11 @@
     Bé hãy nhìn hình rồi ghi chữ.
     \TTbatdauhinh
     {\centering
-    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{\PHtvoc}\end{minipage}\hfill
-    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{\PHtvbat}\end{minipage}\par
+    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{oc}\end{minipage}\hfill
+    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{bat}\end{minipage}\par
     \vspace{10pt}
-    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{\PHtvbaclao}\end{minipage}\hfill
-    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{\PHtvcarot}\end{minipage}\par}
+    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{cuu}\end{minipage}\hfill
+    \begin{minipage}{0.49\linewidth}\centering\PHtvnhinhghi{carot}\end{minipage}\par}
 \end{bt}
 
 \begin{center}
