@@ -1,0 +1,224 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs}
+\usepackage[most]{tcolorbox}
+\usepackage[table]{xcolor}
+
+\definecolor{mauchinh}{RGB}{0,84,147}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newtcolorbox{khung}[1][]{colback=mauchinh!6,colframe=mauchinh,fonttitle=\bfseries,#1}
+\newcommand{\muc}[1]{\section*{\color{mauchinh}#1}}
+\newcommand{\dang}[1]{\subsection*{\color{mauchinh}#1}}
+
+\begin{document}
+
+\begin{center}
+    {\color{mauchinh}\bfseries\LARGE SỔ TAY KIẾN THỨC}\\[4pt]
+    {\color{mauchinh}\bfseries\Large CHỦ ĐỀ 4: TRUNG BÌNH CỘNG}
+\end{center}
+
+%==================================================================
+\muc{1. Kiến thức cần nhớ}
+
+Trung bình cộng (TBC) của nhiều số là giá trị đại diện cho cả nhóm, bằng tổng các số chia cho số lượng số hạng.
+
+\dang{Công thức cốt lõi}
+\begin{khung}
+\[
+\text{TBC} = \frac{\text{Tổng các số hạng}}{\text{Số các số hạng}}
+\]
+\end{khung}
+
+Từ đó suy ra hai công thức ngược, dùng rất nhiều khi ``biết TBC, tìm số'':
+\[
+\text{Tổng} = \text{TBC} \times \text{Số các số hạng}
+\qquad\qquad
+\text{Số các số hạng} = \text{Tổng} : \text{TBC}
+\]
+
+\textbf{Nhận xét:}
+\begin{itemize}[nosep]
+    \item TBC là đại lượng đặc trưng mà ta dùng để so sánh; nó cũng giống như việc ta chia đều.
+    \item TBC của hai số có tính chất: số lớn hơn TBC bao nhiêu đơn vị thì TBC hơn số bé bấy nhiêu đơn vị.
+\end{itemize}
+
+\dang{Tính chất trọng tâm}
+\begin{itemize}[nosep]
+    \item TBC luôn nằm giữa số bé nhất và số lớn nhất của nhóm.
+    \item Nếu các số bằng nhau thì TBC bằng chính số đó.
+    \item Dãy số cách đều: trung bình cộng bằng trung bình cộng của số đầu và số cuối
+    \[
+        \text{Trung bình cộng} = (\text{Số đầu} + \text{Số cuối}) : 2 .
+    \]
+    \item Thêm vào nhóm một số đúng bằng TBC cũ thì TBC không đổi.
+\end{itemize}
+
+\dang{Ba dạng trọng tâm ứng với ba hình thức thi}
+\begin{center}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{mauchinh!15}
+\textbf{Hình thức thi} & \textbf{Dạng bài} & \textbf{Chìa khóa giải} \\
+\hline
+1. Trắc nghiệm Tiếng Anh (4 câu) & TBC cơ bản, ít số hạng, đề viết bằng tiếng Anh & Đọc hiểu đề $\to$ tìm tổng $\to$ bớt/thêm số $\to$ chia \\
+\hline
+2. Điền đáp số (2 câu) & Biết TBC và mối quan hệ hơn kém giữa các số, tìm số chưa biết & Tìm tổng, rồi biểu diễn từng số theo TBC hoặc theo một số chọn làm mốc \\
+\hline
+3. Tự luận (1 câu) & TBC thay đổi khi thêm/bớt số liệu, hoặc kết hợp nhiều nhóm đối tượng & Tổng chung : số lượng chung, trình bày từng bước và giải thích \\
+\hline
+\end{tabularx}
+\end{center}
+
+\dang{Phương pháp giải toán trung bình cộng}
+\begin{enumerate}[nosep]
+    \item Xác định có bao nhiêu số.
+    \item Tính tổng các số hạng vừa tìm được. Tổng $=$ TBC $\times$ số số hạng.
+    \item Trung bình cộng $=$ Tổng các số hạng $:$ số các số hạng trong bài toán.
+    \item Kết luận.
+\end{enumerate}
+
+%==================================================================
+\muc{2. Từ vựng trọng tâm}
+
+\dang{Thuật ngữ cốt lõi}
+\begin{center}
+\begin{tabularx}{\linewidth}{|l|l|X|}
+\hline
+\rowcolor{mauchinh!15}
+\textbf{English} & \textbf{Tiếng Việt} & \textbf{Ghi chú} \\
+\hline
+average / mean & trung bình cộng & ``average'' là từ gặp nhiều nhất trong đề \\
+\hline
+sum / total & tổng & bước trung gian hầu như bài nào cũng cần \\
+\hline
+number / term / value & số hạng / giá trị & ``5 numbers'' = 5 số hạng \\
+\hline
+remaining numbers & các số còn lại & sau khi bớt một số ra khỏi nhóm \\
+\hline
+overall / combined average & TBC chung của cả nhóm & phải tính qua tổng, không cộng các TBC \\
+\hline
+missing number & số còn thiếu / số chưa biết & thường tìm bằng Tổng $-$ các số đã biết \\
+\hline
+\end{tabularx}
+\end{center}
+
+\dang{Từ chỉ thay đổi và so sánh}
+\begin{center}
+\begin{tabularx}{\linewidth}{|l|l|X|}
+\hline
+\rowcolor{mauchinh!15}
+\textbf{English} & \textbf{Tiếng Việt} & \textbf{Ví dụ} \\
+\hline
+add / include / join & thêm vào & A new student joins the group. \\
+\hline
+remove / delete / exclude & bớt ra, loại ra & One number is removed. \\
+\hline
+increase / decrease by & tăng / giảm đi (\ldots{} đơn vị) & The average increases by 2. \\
+\hline
+more than / greater than & lớn hơn (hơn \ldots{} đơn vị) & 6 more than the average \\
+\hline
+less than / smaller than & bé hơn (kém \ldots{} đơn vị) & 8 less than the first number \\
+\hline
+twice / double & gấp đôi & The first is twice the second. \\
+\hline
+difference & hiệu / chênh lệch & the difference between two numbers \\
+\hline
+equal to / the same as & bằng & Two numbers are equal. \\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{Lưu ý:} ``more than'' là hơn một lượng (phép cộng), còn ``times'' / ``twice'' là gấp (phép nhân). Đừng lẫn hai loại.
+
+\dang{Từ vựng ngữ cảnh Toán -- Khoa học}
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\rowcolor{mauchinh!15}
+\textbf{English} & \textbf{Tiếng Việt} \\
+\hline
+score / mark & điểm số \\
+\hline
+temperature & nhiệt độ \\
+\hline
+mass / weight & khối lượng / cân nặng \\
+\hline
+height & chiều cao \\
+\hline
+per day / per hour & mỗi ngày / mỗi giờ \\
+\hline
+experiment & thí nghiệm \\
+\hline
+data / data set & số liệu / bộ số liệu \\
+\hline
+grade / class / student & khối / lớp / học sinh \\
+\hline
+\end{tabular}
+\end{center}
+
+\dang{Mẫu câu hỏi thường gặp}
+\begin{itemize}[nosep]
+    \item What is the average of \ldots? $\to$ Tính trung bình cộng của \ldots
+    \item Find the missing number. $\to$ Tìm số còn thiếu.
+    \item What is the average of the remaining numbers? $\to$ TBC của các số còn lại là bao nhiêu?
+    \item By how much does the average change? $\to$ TBC thay đổi bao nhiêu đơn vị?
+    \item Which of the following is correct? $\to$ Khẳng định nào sau đây đúng?
+\end{itemize}
+
+%==================================================================
+\muc{3. Ví dụ minh họa và các dạng bài cơ bản}
+
+\dang{Dạng 1 -- TBC cơ bản, đề bằng tiếng Anh (trắc nghiệm)}
+\textbf{Nhận biết:} ít số hạng; đề cho TBC của cả nhóm và một số cụ thể, hỏi TBC của các số còn lại.
+
+\textbf{Ví dụ:} \textit{The average of 5 numbers is 12. If one number is 20, what is the average of the remaining 4 numbers?}
+
+\begin{tabular}{@{}llll}
+A. $8$ \hspace{1.5cm} & B. $10$ \hspace{1.5cm} & C. $12$ \hspace{1.5cm} & D. $15$
+\end{tabular}
+
+\textbf{Cách tư duy:} đổi TBC thành tổng, bớt số đã biết, rồi chia cho số lượng mới.
+\begin{enumerate}[nosep]
+    \item Tổng 5 số: $12 \times 5 = 60$.
+    \item Tổng 4 số còn lại: $60 - 20 = 40$.
+    \item TBC 4 số còn lại: $40 : 4 = 10$.
+\end{enumerate}
+\textbf{Đáp án: B} $(10)$.
+
+\dang{Dạng 2 -- Tìm số chưa biết khi biết TBC và quan hệ hơn kém (điền đáp số)}
+\textbf{Nhận biết:} đề cho TBC và các cụm ``lớn hơn/bé hơn \ldots{} đơn vị'', yêu cầu tìm một số.
+
+\textbf{Ví dụ:} Trung bình cộng của ba số là $45$. Số thứ nhất lớn hơn trung bình cộng của ba số là $6$, số thứ hai bé hơn số thứ nhất là $8$. Tìm số thứ ba.
+
+\textbf{Cách tư duy:} lần lượt tìm từng số theo mốc TBC, cuối cùng lấy tổng trừ đi hai số đã biết.
+\begin{enumerate}[nosep]
+    \item Tổng ba số: $45 \times 3 = 135$.
+    \item Số thứ nhất: $45 + 6 = 51$.
+    \item Số thứ hai: $51 - 8 = 43$.
+    \item Số thứ ba: $135 - 51 - 43 = 41$.
+\end{enumerate}
+
+\dang{Dạng 3 -- TBC thay đổi khi thêm/bớt số liệu hoặc kết hợp nhiều nhóm (tự luận)}
+\textbf{Nhận biết:} có nhiều lớp/nhóm, mỗi nhóm có số lượng và TBC riêng; yêu cầu tính TBC chung và giải thích.
+
+\textbf{Ví dụ:} Khối 5 tham gia kiểm tra toán. Lớp 5A có $40$ học sinh đạt TBC $8{,}5$ điểm, lớp 5B có $35$ học sinh đạt TBC $8{,}0$ điểm, lớp 5C có $25$ học sinh đạt TBC $9{,}2$ điểm. Tính điểm TBC toàn khối.
+
+\textbf{Cách tư duy:} tính tổng điểm của từng lớp, cộng lại, chia cho tổng số học sinh. Không được lấy $(8{,}5 + 8{,}0 + 9{,}2) : 3$ vì ba lớp có sĩ số khác nhau.
+\begin{enumerate}[nosep]
+    \item Tổng điểm 5A: $8{,}5 \times 40 = 340$.
+    \item Tổng điểm 5B: $8{,}0 \times 35 = 280$.
+    \item Tổng điểm 5C: $9{,}2 \times 25 = 230$.
+    \item Tổng điểm cả khối: $340 + 280 + 230 = 850$; tổng học sinh: $40 + 35 + 25 = 100$.
+    \item TBC toàn khối: $850 : 100 = 8{,}5$ điểm.
+\end{enumerate}
+
+\end{document}
