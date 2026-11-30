@@ -1,0 +1,647 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+%=========================================================
+% TĐ_GiaoAn_PRE1_HK1_Tuan19_BaiToanQuyLuat_OnTapTiengViet
+% Giáo án PRE1 - Tuần 19
+%   Buổi 1: Toán - BÀI TOÁN QUY LUẬT
+%   Buổi 2: Tiếng Việt - ÔN TẬP TIẾNG VIỆT
+% Bản biên soạn lại: thêm trò chơi có tên, câu hỏi gợi mở, phân hóa HS, lưu ý lỗi thường gặp
+% Soạn theo mẫu (\hktuan, \subsection, hd, vd, luuy)
+% Toàn bộ hình vẽ bằng TikZ nên KHÔNG cần thư mục hình đi kèm
+% Tên lệnh riêng của tuần 19 có tiền tố GAql / GAnoel / GAhinh / GAbangam để không trùng các tuần khác
+%=========================================================
+
+%---------- Lệnh dùng riêng cho giáo án ----------
+% Tiêu đề mục nhỏ trong một hoạt động
+\providecommand{\GAmucnho}{}\renewcommand{\GAmucnho}[1]{\par\addvspace{4pt}\noindent{\color{mauchinh}\bfseries #1}\par\nopagebreak\addvspace{2pt}}
+% Lời GV nói với HS (in nghiêng, có dấu ngoặc kép)
+\providecommand{\GAloi}{}\renewcommand{\GAloi}[1]{\textit{“#1”}}
+%---------- Màu dùng cho hình vẽ tuần 19 ----------
+\definecolor{QLvang}{RGB}{250,196,20}\definecolor{QLvangdam}{RGB}{226,140,10}
+\definecolor{QLdo}{RGB}{228,38,38}\definecolor{QLdodam}{RGB}{150,15,20}
+\definecolor{QLxanh}{RGB}{91,155,213}\definecolor{QLxanhviền}{RGB}{58,108,160}
+\definecolor{QLcam}{RGB}{237,125,49}\definecolor{QLcamviền}{RGB}{176,86,24}
+\definecolor{QLla}{RGB}{112,173,71}\definecolor{QLlaviền}{RGB}{72,125,40}
+
+%---------- Các vật trong dãy quy luật (vẽ tại gốc, cao khoảng 1 cm) ----------
+% y = bóng vàng, r = bóng đỏ, b = hình tròn xanh, o = hình vuông cam, g = tam giác xanh lá,
+% p = bút chì, c = bút màu (sáp), e = cục gôm, m = bút lông, q = dấu hỏi
+\providecommand{\GAqlqua}{}\renewcommand{\GAqlqua}[3]{% #1 = màu sáng, #2 = màu chính, #3 = màu viền/tối
+  \fill[black,opacity=0.13] (0.03,-0.60) ellipse (0.40 and 0.07);
+  \begin{scope}
+    \clip (0,0) circle (0.52);
+    \fill[#3] (0,0) circle (0.52);
+    \shade[shading=radial,inner color=#1,outer color=#2] (-0.13,0.15) circle (0.80);
+  \end{scope}
+  \draw[#3,line width=0.3pt] (0,0) circle (0.52);
+  \fill[white,opacity=0.85,rotate around={35:(-0.2,0.27)}] (-0.2,0.27) ellipse (0.15 and 0.075);
+  \fill[white,opacity=0.25] (0.17,-0.32) ellipse (0.17 and 0.06);}
+\expandafter\def\csname GAqli y\endcsname{\GAqlqua{QLvang!50!white}{QLvang!92!QLvangdam}{QLvangdam}}
+\expandafter\def\csname GAqli r\endcsname{\GAqlqua{QLdo!50!white}{QLdo!92!QLdodam}{QLdodam}}
+\expandafter\def\csname GAqli b\endcsname{%
+  \fill[black,opacity=0.10] (0.03,-0.58) ellipse (0.40 and 0.06);
+  \filldraw[fill=QLxanh,draw=QLxanhviền,line width=0.6pt] (0,0) circle (0.5);}
+\expandafter\def\csname GAqli o\endcsname{%
+  \fill[black,opacity=0.10] (0.03,-0.58) ellipse (0.42 and 0.06);
+  \filldraw[fill=QLcam,draw=QLcamviền,line width=0.6pt] (-0.48,-0.48) rectangle (0.48,0.48);}
+\expandafter\def\csname GAqli g\endcsname{%
+  \fill[black,opacity=0.10] (0.03,-0.58) ellipse (0.45 and 0.06);
+  \filldraw[fill=QLla,draw=QLlaviền,line width=0.6pt,line join=round] (-0.52,-0.48) -- (0.52,-0.48) -- (0,0.58) -- cycle;}
+\expandafter\def\csname GAqli q\endcsname{%
+  \node[font=\fontsize{34}{34}\selectfont\bfseries,text=black!85] at (0,-0.02) {?};}
+% bút chì (đứng)
+\expandafter\def\csname GAqli p\endcsname{%
+  \fill[black,opacity=0.10] (0.03,-0.88) ellipse (0.2 and 0.05);
+  \filldraw[fill=pink!85!red,draw=pink!40!red!70!black,line width=0.4pt,rounded corners=1.5pt] (-0.15,0.62) rectangle (0.15,0.82);
+  \filldraw[fill=gray!35,draw=gray!70!black,line width=0.4pt] (-0.15,0.5) rectangle (0.15,0.62);
+  \draw[gray!60!black,line width=0.3pt] (-0.15,0.56)--(0.15,0.56);
+  \shade[left color=yellow!80!orange,right color=yellow!95!orange!85!black] (-0.15,-0.4) rectangle (0.15,0.5);
+  \draw[orange!60!black,line width=0.4pt] (-0.15,-0.4)--(-0.15,0.5) (0.15,-0.4)--(0.15,0.5) (0,-0.4)--(0,0.5);
+  \fill[orange!70!yellow!60] (-0.15,-0.4) -- (0.15,-0.4) -- (0.04,-0.78) -- (-0.04,-0.78) -- cycle;
+  \draw[orange!50!black,line width=0.4pt] (-0.15,-0.4) -- (-0.04,-0.78) -- (0.04,-0.78) -- (0.15,-0.4);
+  \fill[black!80] (-0.045,-0.69) -- (0.045,-0.69) -- (0,-0.84) -- cycle;}
+% bút màu (sáp) đứng
+\expandafter\def\csname GAqli c\endcsname{%
+  \fill[black,opacity=0.10] (0.03,-0.88) ellipse (0.2 and 0.05);
+  \shade[left color=QLdo!85!white,right color=QLdo!85!black] (-0.15,-0.42) rectangle (0.15,0.68);
+  \filldraw[fill=white,draw=gray!60,line width=0.3pt] (-0.15,0.0) rectangle (0.15,0.34);
+  \draw[QLdodam,line width=0.5pt] (-0.15,0.17)--(0.15,0.17);
+  \draw[QLdodam,line width=0.3pt] (-0.15,-0.42)--(-0.15,0.68) (0.15,-0.42)--(0.15,0.68);
+  \shade[left color=QLdo,right color=QLdodam] (-0.15,-0.42) -- (0.15,-0.42) -- (0.0,-0.8) -- cycle;
+  \draw[QLdodam,line width=0.3pt] (-0.15,-0.42)--(0,-0.8)--(0.15,-0.42);
+  \fill[QLdodam!80!black] (-0.15,0.68) -- (0.15,0.68) -- (0.12,0.76) -- (-0.12,0.76) -- cycle;
+  \fill[white,opacity=0.35] (-0.1,-0.35) rectangle (-0.05,0.6);}
+% cục gôm
+\expandafter\def\csname GAqli e\endcsname{%
+  \fill[black,opacity=0.12] (0.03,-0.55) ellipse (0.42 and 0.06);
+  \filldraw[fill=blue!55!cyan!60!white,draw=blue!50!black,line width=0.5pt,rounded corners=3pt] (-0.4,-0.3) rectangle (0.4,0.3);
+  \filldraw[fill=white,draw=blue!50!black,line width=0.4pt] (-0.2,-0.3) rectangle (0.4,0.3);
+  \fill[blue!50!black!70] (-0.14,0.08) rectangle (0.36,0.16);
+  \fill[blue!50!black!50] (-0.14,-0.12) rectangle (0.2,-0.05);}
+% bút lông (đứng)
+\expandafter\def\csname GAqli m\endcsname{%
+  \fill[black,opacity=0.10] (0.03,-0.88) ellipse (0.22 and 0.05);
+  \shade[left color=QLla!90!white,right color=QLla!70!black] (-0.17,0.0) rectangle (0.17,0.82);
+  \draw[QLlaviền,line width=0.4pt] (-0.17,0.0) rectangle (0.17,0.82);
+  \fill[white] (-0.17,0.32) rectangle (0.17,0.52);
+  \draw[QLlaviền,line width=0.3pt] (-0.17,0.32) rectangle (0.17,0.52);
+  \fill[white,opacity=0.35] (-0.12,0.05) rectangle (-0.07,0.76);
+  \filldraw[fill=gray!25,draw=gray!70!black,line width=0.4pt] (-0.12,-0.45) -- (0.12,-0.45) -- (0.17,0.0) -- (-0.17,0.0) -- cycle;
+  \fill[QLla!60!black] (-0.12,-0.45) -- (0.12,-0.45) -- (0.0,-0.82) -- cycle;
+  \draw[QLlaviền,line width=0.3pt] (-0.12,-0.45) -- (0,-0.82) -- (0.12,-0.45);}
+
+% Dãy quy luật: \GAqldayvat{y,r,y,r,y,r,q}  (mỗi vật cách nhau 1,3 cm)
+\providecommand{\GAqldayvat}{}\renewcommand{\GAqldayvat}[1]{%
+  \begin{tikzpicture}[baseline=-0.1cm]
+    \foreach \c [count=\k] in {#1}{%
+      \begin{scope}[shift={(1.3*\k,0)}]\csname GAqli \c\endcsname\end{scope}}
+  \end{tikzpicture}}
+
+% ô trống (dấu hỏi), hình chữ nhật tím
+\definecolor{QLtim}{RGB}{155,112,190}\definecolor{QLtimviền}{RGB}{108,72,144}
+\expandafter\def\csname GAqli k\endcsname{%
+  \filldraw[draw=black!45,fill=black!4,dashed,dash pattern=on 3pt off 2pt,line width=0.9pt,rounded corners=3pt] (-0.48,-0.48) rectangle (0.48,0.48);
+  \node[font=\fontsize{22}{22}\selectfont\bfseries,text=black!45] at (0,-0.02) {?};}
+\expandafter\def\csname GAqli w\endcsname{%
+  \fill[black,opacity=0.10] (0.03,-0.45) ellipse (0.50 and 0.06);
+  \filldraw[fill=QLtim,draw=QLtimviền,line width=0.6pt] (-0.56,-0.36) rectangle (0.56,0.36);}
+
+%---------- Cốc giấy úp (trò chơi Siêu trí tuệ) ----------
+% \GAqlcoc{màu họa tiết}: một cốc úp, vẽ tại gốc, cao khoảng 1,4 cm
+\providecommand{\GAqlcoc}{}\renewcommand{\GAqlcoc}[1]{%
+  \fill[black,opacity=0.13] (0.05,-0.74) ellipse (0.62 and 0.10);
+  \shade[left color=white!82!gray,middle color=white,right color=gray!45!white] (-0.36,0.68) -- (0.36,0.68) -- (0.56,-0.66) -- (-0.56,-0.66) -- cycle;
+  \fill[#1!85!white] (-0.4406,0.14) -- (0.4406,0.14) -- (0.4943,-0.22) -- (-0.4943,-0.22) -- cycle;
+  \foreach \s in {-0.33,-0.11,0.11,0.33}{\fill[white] (\s,-0.04) circle (0.055);}
+  \draw[gray!65,line width=0.4pt] (-0.36,0.68) -- (-0.56,-0.66) (0.36,0.68) -- (0.56,-0.66);
+  \filldraw[fill=gray!35,draw=gray!65,line width=0.4pt] (0,-0.66) ellipse (0.56 and 0.09);
+  \filldraw[fill=white,draw=gray!65,line width=0.4pt] (0,0.68) ellipse (0.36 and 0.055);}
+% Ba bảng nhỏ minh họa trò chơi: đặt hình -> úp cốc, xoay -> đoán
+\providecommand{\GAhinhcoc}{}\renewcommand{\GAhinhcoc}{%
+\begin{tikzpicture}[scale=0.82,line cap=round,line join=round]
+  % 1. bốn hình trên bàn
+  \begin{scope}[shift={(0,0)}]
+    \foreach \c [count=\k] in {b,o,w,g}{\begin{scope}[shift={({1.35*\k-0.67},0)}]\csname GAqli \c\endcsname\end{scope}}
+    \node[font=\bfseries] at (2.7,-1.35) {1. Đặt 4 hình};
+  \end{scope}
+  \draw[-stealth,line width=1.2pt,black!55] (6.0,0) -- (6.9,0);
+  % 2. úp cốc rồi xoay
+  \begin{scope}[shift={(7.5,0)}]
+    \foreach \x/\col in {0/QLdo,1.35/QLxanh,2.7/QLla,4.05/QLcam}{\begin{scope}[shift={(\x+0.68,0)}]\GAqlcoc{\col}\end{scope}}
+    \draw[stealth-stealth,line width=1.0pt,QLdo!80!black] (0.68,1.0) to[bend left=70] (2.03,1.0);
+    \draw[stealth-stealth,line width=1.0pt,QLla!60!black] (3.38,1.0) to[bend left=70] (4.73,1.0);
+    \node[font=\bfseries] at (2.7,-1.35) {2. Úp cốc, xoay cốc};
+  \end{scope}
+  \draw[-stealth,line width=1.2pt,black!55] (13.3,0) -- (14.2,0);
+  % 3. đoán
+  \begin{scope}[shift={(14.8,0)}]
+    \foreach \x/\col in {0/QLdo,1.35/QLxanh,2.7/QLla,4.05/QLcam}{\begin{scope}[shift={(\x+0.68,0)}]\GAqlcoc{\col}\end{scope}}
+    \foreach \x in {0.68,2.03,3.38,4.73}{\node[font=\fontsize{20}{20}\selectfont\bfseries,text=QLdo!85!black] at (\x,1.2) {?};}
+    \node[font=\bfseries] at (2.7,-1.35) {3. Đoán hình trong cốc};
+  \end{scope}
+\end{tikzpicture}}
+
+%---------- Thẻ từ ngữ và kính lúp (trò chơi Truy tìm từ ngữ) ----------
+\definecolor{TVhong}{RGB}{255,170,190}\definecolor{TVxanh}{RGB}{110,180,235}\definecolor{TVvang}{RGB}{255,205,70}\definecolor{TVla}{RGB}{140,200,100}
+\providecommand{\GAthe}{}\renewcommand{\GAthe}[2]{% #1 = chữ, #2 = màu
+  \fill[black,opacity=0.12] (0.05,-0.08) rectangle (1.45,-0.93);
+  \filldraw[fill=#2!35!white,draw=#2!75!black,line width=0.8pt,rounded corners=5pt] (0,0) rectangle (1.4,-0.85);
+  \node[font=\Large\bfseries,text=black!80] at (0.7,-0.43) {#1};}
+\providecommand{\GAkinhlup}{}\renewcommand{\GAkinhlup}{%
+  \draw[line width=3.2pt,brown!70!black] (0.55,-0.55) -- (1.25,-1.25);
+  \draw[line width=1.8pt,brown!45!white] (0.55,-0.55) -- (1.25,-1.25);
+  \shade[shading=radial,inner color=cyan!5!white,outer color=cyan!30!white,opacity=0.35] (0,0) circle (0.72);
+  \draw[line width=2.4pt,gray!70] (0,0) circle (0.72);
+  \draw[line width=0.8pt,gray!35!white] (0,0) circle (0.78);
+  \fill[white,opacity=0.7,rotate around={40:(-0.25,0.28)}] (-0.25,0.28) ellipse (0.2 and 0.08);}
+\providecommand{\GAhinhthe}{}\renewcommand{\GAhinhthe}{%
+\begin{tikzpicture}[line cap=round,line join=round]
+  \foreach \t/\col/\x/\y/\a in {ca/TVhong/0/0/-4,su/TVvang/1.9/0.1/3,{dê}/TVxanh/3.8/-0.05/-3,{cò}/TVla/5.7/0.05/4,
+                                {cá}/TVxanh/0/-1.3/3,{cũ}/TVhong/1.9/-1.35/-5,{cờ}/TVla/3.8/-1.3/4,{cụ}/TVvang/5.7/-1.35/-3}{%
+    \begin{scope}[shift={(\x,\y)},rotate around={\a:(0.7,-0.43)}]\GAthe{\t}{\col}\end{scope}}
+  \begin{scope}[shift={(2.35,-0.35)}]\GAkinhlup\end{scope}
+\end{tikzpicture}}
+
+%---------- Bảng ôn âm: nguyên âm, phụ âm, dấu, tiếng, từ, câu ----------
+\def\GAbL{2.7}\def\GAbW{1.15}
+\providecommand{\GAhangtieng}{}\renewcommand{\GAhangtieng}[7]{%
+  \foreach \tx [count=\kk] in {#2,#3,#4,#5,#6,#7}{\node[font=\large\bfseries,anchor=base] at ({\GAbL+2*\GAbW*(\kk-0.5)},{-3.15-0.62*(#1-0.5)-0.11}) {\tx};}}
+\providecommand{\GAdauthanh}{}\renewcommand{\GAdauthanh}[1]{% #1 = h (huyền), s (sắc), r (hỏi), n (ngã), d (nặng)
+  \if#1h\fill (-0.14,0.34) -- (0.0,0.34) -- (0.13,-0.06) -- (0.07,-0.08) -- cycle;\fi
+  \if#1s\fill (0.14,0.34) -- (0.0,0.34) -- (-0.13,-0.06) -- (-0.07,-0.08) -- cycle;\fi
+  \if#1r\node[font=\fontsize{34}{34}\selectfont\bfseries] at (0,0.0) {?};\fi
+  \if#1n\draw[line width=2.6pt] (-0.3,-0.02) .. controls (-0.2,0.24) and (-0.06,0.24) .. (0,0.0) .. controls (0.06,-0.24) and (0.2,-0.24) .. (0.3,0.02);\fi
+  \if#1d\fill (0,0) circle (0.1);\fi}
+\providecommand{\GAbangam}{}\renewcommand{\GAbangam}{%
+\begin{tikzpicture}[line width=0.6pt,line cap=round,line join=round]
+  \pgfmathsetmacro{\GAbR}{\GAbL+12*\GAbW}
+  \draw[line width=1.0pt] (0,0) rectangle (\GAbR,-10.83);
+  % đường ngang
+  \draw (0,-0.95) -- (\GAbR,-0.95) (0,-1.65) -- (\GAbR,-1.65) (0,-3.15) -- (\GAbR,-3.15) (0,-6.87) -- (\GAbR,-6.87) (0,-8.19) -- (\GAbR,-8.19);
+  \foreach \i in {1,...,5}{\draw (\GAbL,{-3.15-0.62*\i}) -- (\GAbR,{-3.15-0.62*\i});}
+  \draw (\GAbL,-7.53) -- (\GAbR,-7.53);
+  \foreach \y in {-8.85,-9.51,-10.17}{\draw (\GAbL,\y) -- (\GAbR,\y);}
+  % đường dọc
+  \draw (\GAbL,0) -- (\GAbL,-10.83);
+  \foreach \j in {1,...,11}{\draw ({\GAbL+\j*\GAbW},0) -- ({\GAbL+\j*\GAbW},-0.95);}
+  \foreach \j in {1,...,5}{\draw ({\GAbL+2*\j*\GAbW},-1.65) -- ({\GAbL+2*\j*\GAbW},-6.87);}
+  \foreach \j in {1,2}{\draw ({\GAbL+4*\j*\GAbW},-6.87) -- ({\GAbL+4*\j*\GAbW},-8.19);}
+  % nhãn
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-0.6) {Nguyên âm:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-1.41) {Phụ âm:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-2.51) {Dấu:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-5.12) {Tiếng};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-7.64) {Từ:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-9.62) {Câu:};
+  % nguyên âm
+  \foreach \v [count=\j] in {{a},{ă},{â},{o},{ô},{ơ},{e},{ê},{i},{y},{u},{ư}}{\node[font=\Large\bfseries,anchor=base] at ({\GAbL+\GAbW*(\j-0.5)},-0.62) {\v};}
+  % phụ âm
+  \node[font=\Large\bfseries,anchor=base] at ({\GAbL+6*\GAbW},-1.43) {c};
+  % dấu thanh (ngang: để trống)
+  \foreach \d [count=\j from 2] in {h,s,r,n,d}{\begin{scope}[shift={({\GAbL+2*\GAbW*(\j-0.5)},-2.4)}]\GAdauthanh{\d}\end{scope}}
+  % tiếng
+  \GAhangtieng{1}{ca}{cà}{cá}{cả}{}{cạ}
+  \GAhangtieng{2}{co}{cò}{có}{cỏ}{}{cọ}
+  \GAhangtieng{3}{cô}{cồ}{cố}{cổ}{cỗ}{cộ}
+  \GAhangtieng{4}{cơ}{cờ}{cớ}{}{cỡ}{}
+  \GAhangtieng{5}{cu}{cù}{cú}{củ}{cũ}{cụ}
+  \GAhangtieng{6}{cư}{cừ}{cứ}{cử}{cữ}{cự}
+  % từ
+  \foreach \t/\u/\j in {{có cà}/{cổ cò}/1,{có cá}/{cá cờ}/2,{có cỗ}/{cụ cố}/3}{%
+    \node[font=\large\bfseries,anchor=base] at ({\GAbL+4*\GAbW*(\j-0.5)},-7.30) {\t};
+    \node[font=\large\bfseries,anchor=base] at ({\GAbL+4*\GAbW*(\j-0.5)},-7.96) {\u};}
+  % câu
+  \foreach \c [count=\j] in {{- Cò có cá.},{- Cô có cờ.},{- Cờ cu cũ.},{- A! Cỗ có cá, có cả cà cơ.}}{%
+    \node[font=\Large\bfseries] at ({\GAbL+6*\GAbW},{-8.19-0.66*(\j-0.5)}) {\c};}
+\end{tikzpicture}}
+%---------- Tranh ông già Noel lái xe (dùng cho Bài 9 - ghép tranh) ----------
+\definecolor{NNdo}{RGB}{206,16,12}\definecolor{NNdodam}{RGB}{150,8,8}\definecolor{NNdosang}{RGB}{225,40,30}
+\definecolor{NNxam}{RGB}{200,198,198}\definecolor{NNxamdam}{RGB}{140,136,136}
+\definecolor{NNda}{RGB}{238,165,115}\definecolor{NNmui}{RGB}{204,106,44}
+\definecolor{NNla}{RGB}{96,134,66}\definecolor{NNladam}{RGB}{44,88,60}\definecolor{NNlasang}{RGB}{140,165,70}
+\definecolor{NNvang}{RGB}{243,190,40}
+% \GAnoel{độ rộng}: vẽ trên khung 683 x 683 (gốc ở góc trên trái, trục y hướng xuống), chia lưới 3 cột x 4 hàng
+\providecommand{\GAnoel}{}\renewcommand{\GAnoel}[1][8.2cm]{%
+\begin{tikzpicture}[x=#1/683,y=-#1/683,line cap=round,line join=round,
+  every path/.style={},bumi/.style={fill=NNdo!85!black}]
+  %--- cây thông (phía sau) ---
+  \shade[left color=NNladam,right color=NNla!85!NNladam] (357,238) .. controls (370,280) and (440,300) .. (455,345) -- (512,345) .. controls (512,300) and (505,270) .. (500,250) -- cycle;
+  \shade[left color=NNla,right color=NNladam!80!NNla] (352,172) .. controls (400,150) and (440,128) .. (468,118) .. controls (520,130) and (560,150) .. (572,178) .. controls (570,230) and (560,265) .. (545,292) .. controls (520,300) and (500,290) .. (470,285) .. controls (420,275) and (380,260) .. (357,240) -- cycle;
+  \shade[left color=NNlasang,right color=NNla] (441,112) .. controls (440,95) and (470,82) .. (520,55) .. controls (545,48) and (565,46) .. (575,50) .. controls (592,95) and (585,150) .. (572,178) .. controls (520,172) and (470,158) .. (455,125) .. controls (448,120) and (443,118) .. (441,112) -- cycle;
+  \fill[NNla!55!NNladam,opacity=0.45] (572,178) .. controls (560,150) and (500,150) .. (455,125) .. controls (480,170) and (540,185) .. (572,178) -- cycle;
+  \fill[NNla!70!NNladam,opacity=0.5] (545,292) .. controls (500,290) and (440,270) .. (405,230) .. controls (470,255) and (520,262) .. (555,250) -- cycle;
+  % mép tầng lá lượn sóng
+  \foreach \x/\y in {470/140/0,495/150/0,520/158/0,545/166/0,568/172/0}{\fill[NNla!92!NNlasang] (\x,\y) circle (15);}
+  \foreach \x/\y in {400/262,430/272,460/280,490/286,520/290,545/284}{\fill[NNla!80!NNladam] (\x,\y) circle (15);}
+  % trang trí cây
+  \foreach \x/\y/\r in {508/65/11,531/120/13,572/122/11,416/142/11,424/186/12,467/212/12,510/210/13,530/252/13,497/333/10}{%
+    \shade[shading=radial,inner color=red!50!NNdosang,outer color=NNdodam] (\x,\y) circle (\r);
+    \fill[white,opacity=0.35] (\x-\r*0.3,\y-\r*0.3) circle (\r*0.22);}
+  \foreach \x/\y/\r in {551/80/6,498/97/7,391/167/6,465/164/6,388/246/5,494/240/7,541/220/6,481/362/4.5}{\fill[NNvang] (\x,\y) circle (\r);}
+  % ngôi sao
+  \begin{scope}[shift={(580,47)},rotate=15]
+    \filldraw[fill=NNvang,draw=NNvang!70!orange,line width=0.6pt,rounded corners=2pt]
+      (90:27) -- (126:11) -- (162:27) -- (198:11) -- (234:27) -- (270:11) -- (306:27) -- (342:11) -- (18:27) -- (54:11) -- cycle;
+  \end{scope}
+  %--- tay vẫy và tay áo ---
+  \shade[left color=NNdo,right color=NNdodam] (152,298) .. controls (185,292) and (212,298) .. (228,318) -- (230,375) .. controls (215,380) and (200,372) .. (192,355) .. controls (175,335) and (160,320) .. (152,298) -- cycle;
+  \filldraw[fill=white!90!NNxam,draw=NNxamdam,line width=0.4pt] (140,303) circle (11 and 14);
+  \filldraw[fill=NNda!85!white,draw=NNmui!80!black,line width=0.4pt] (124,300) .. controls (115,290) and (126,284) .. (130,290) .. controls (133,283) and (142,287) .. (138,296) .. controls (140,308) and (132,314) .. (124,310) -- cycle;
+  %--- râu ---
+  \shade[left color=NNxam!85!white,right color=NNxam!65!NNxamdam] (138,215) .. controls (130,260) and (150,285) .. (205,300) -- (270,300) .. controls (330,290) and (365,255) .. (372,225) .. controls (376,195) and (362,165) .. (335,148) -- (180,150) .. controls (150,170) and (140,190) .. (138,215) -- cycle;
+  \draw[NNxamdam,line width=0.6pt] (138,215) .. controls (130,260) and (150,285) .. (205,300) (270,300) .. controls (330,290) and (365,255) .. (372,225) .. controls (376,195) and (362,165) .. (335,148);
+  % vân râu
+  \foreach \x/\y/\yy in {152/225/262,162/232/272,172/238/280,185/246/288,355/200/245,345/215/258,333/225/268,320/232/276}{\draw[NNxamdam!80!white,line width=0.5pt,opacity=0.55] (\x,\y) -- (\x+3,\yy);}
+  %--- mặt ---
+  \shade[left color=NNda,right color=NNda!85!NNmui] (165,168) .. controls (200,150) and (260,135) .. (312,135) .. controls (322,160) and (320,195) .. (298,212) .. controls (270,220) and (230,225) .. (200,222) .. controls (175,212) and (165,190) .. (165,168) -- cycle;
+  \fill[NNda!60!red,opacity=0.35] (300,175) ellipse (16 and 11);
+  % lông mày
+  \fill[white!88!NNxam] (200,172) .. controls (212,162) and (235,160) .. (248,168) .. controls (235,176) and (212,178) .. (200,172) -- cycle;
+  \fill[white!88!NNxam] (262,158) .. controls (272,150) and (292,146) .. (306,150) .. controls (292,160) and (274,164) .. (262,158) -- cycle;
+  % mắt cười
+  \draw[line width=1.6pt] (204,193) .. controls (209,183) and (221,183) .. (226,192);
+  \draw[line width=1.6pt] (268,176) .. controls (274,166) and (284,166) .. (288,174);
+  % mũi
+  \shade[shading=radial,inner color=NNmui!70!white,outer color=NNmui!95!black] (257,205) ellipse (31 and 22);
+  \fill[white,opacity=0.3] (247,198) ellipse (9 and 5);
+  % ria mép
+  \shade[left color=NNxam!90!white,right color=NNxamdam!80!NNxam] (202,230) .. controls (210,215) and (232,215) .. (246,225) .. controls (244,238) and (240,248) .. (232,250) .. controls (212,255) and (196,248) .. (190,240) -- cycle;
+  \shade[left color=NNxamdam!80!NNxam,right color=NNxam!90!white] (272,215) .. controls (290,205) and (312,205) .. (330,212) .. controls (322,225) and (310,235) .. (296,235) .. controls (284,235) and (272,230) .. (266,222) -- cycle;
+  \draw[NNxamdam,line width=0.5pt] (202,230) .. controls (210,215) and (232,215) .. (246,225) (330,212) .. controls (322,225) and (310,235) .. (296,235);
+  \draw[line width=1.3pt] (256,232) .. controls (262,238) and (270,238) .. (274,231);
+  %--- mũ và viền lông ---
+  \shade[left color=NNdosang,right color=NNdodam] (108,158) .. controls (80,140) and (82,95) .. (100,62) .. controls (112,42) and (135,42) .. (160,44) .. controls (205,48) and (245,62) .. (282,84) .. controls (250,98) and (200,112) .. (160,128) .. controls (140,138) and (125,148) .. (108,158) -- cycle;
+  \fill[NNdodam,opacity=0.25] (160,44) .. controls (205,48) and (245,62) .. (282,84) .. controls (240,75) and (200,70) .. (165,62) -- cycle;
+  \shade[left color=white!94!NNxam,right color=white!80!NNxam] (125,152) .. controls (128,128) and (175,100) .. (225,88) .. controls (265,76) and (300,78) .. (316,92) .. controls (332,108) and (324,135) .. (318,150) .. controls (300,160) and (300,150) .. (280,150) .. controls (250,148) and (215,158) .. (190,176) .. controls (170,195) and (150,200) .. (140,194) .. controls (128,186) and (122,168) .. (125,152) -- cycle;
+  \draw[NNxamdam,line width=0.6pt] (125,152) .. controls (128,128) and (175,100) .. (225,88) .. controls (265,76) and (300,78) .. (316,92) .. controls (332,108) and (324,135) .. (318,150) (190,176) .. controls (170,195) and (150,200) .. (140,194) .. controls (128,186) and (122,168) .. (125,152);
+  \draw[NNxamdam!70!white,line width=0.5pt,opacity=0.7] (170,150) .. controls (200,125) and (250,105) .. (300,100);
+  % quả bông
+  \foreach \a in {0,30,...,330}{\fill[white!86!NNxam] ({85+24*cos(\a)},{165+24*sin(\a)}) circle (7);}
+  \filldraw[fill=white!86!NNxam,draw=none] (85,165) circle (24);
+  %--- ô tô ---
+  % đèn pha/ chắn bùn trái-phải
+  \shade[left color=NNdosang,right color=NNdo!90!NNdodam] (92,555) .. controls (88,490) and (105,432) .. (150,431) .. controls (195,432) and (218,452) .. (228,475) -- (228,555) -- cycle;
+  \shade[left color=NNdo!90!NNdodam,right color=NNdosang] (448,475) .. controls (462,448) and (488,430) .. (515,430) .. controls (555,432) and (578,480) .. (576,555) -- (448,555) -- cycle;
+  \draw[NNdodam,line width=0.8pt] (150,431) .. controls (195,432) and (218,452) .. (232,480) .. controls (240,500) and (238,530) .. (232,555);
+  \draw[NNdodam,line width=0.8pt] (515,430) .. controls (480,430) and (455,452) .. (445,480) .. controls (438,500) and (440,530) .. (442,555);
+  % gương/ đèn nhỏ
+  \foreach \x/\y/\r in {167/386/25,500/386/28}{%
+    \shade[shading=radial,inner color=NNdosang,outer color=NNdodam] (\x,\y) circle (\r);
+    \fill[white,opacity=0.18] (\x-\r*0.35,\y-\r*0.35) circle (\r*0.25);}
+  % khung kính chắn gió + nóc
+  \shade[left color=NNdosang,right color=NNdo] (204,372) -- (204,285) .. controls (204,262) and (220,262) .. (240,262) -- (430,262) .. controls (456,262) and (468,268) .. (468,295) -- (468,372) -- cycle;
+  \shade[top color={rgb,255:red,222;green,240;blue,244},bottom color={rgb,255:red,186;green,220;blue,228}] (222,284) .. controls (222,278) and (230,276) .. (240,276) -- (428,276) .. controls (444,276) and (452,282) .. (452,296) -- (452,375) -- (222,375) -- cycle;
+  \draw[cyan!30!black,opacity=0.18,line width=0.5pt] (270,285) -- (250,360) (330,282) -- (300,370) (400,285) -- (385,350);
+  \draw[NNdodam,line width=0.5pt] (222,284) .. controls (222,278) and (230,276) .. (240,276) -- (428,276) .. controls (444,276) and (452,282) .. (452,296) -- (452,375);
+  % mui xe (đầu xe)
+  \shade[left color=NNdodam!90!NNdo,right color=NNdodam!85!NNdosang] (190,372) -- (455,372) .. controls (478,378) and (484,400) .. (484,418) .. controls (486,450) and (440,480) .. (390,500) .. controls (360,508) and (310,508) .. (280,500) .. controls (232,484) and (190,452) .. (188,418) .. controls (188,396) and (192,380) .. (190,372) -- cycle;
+  \draw[NNdodam!70!black,line width=0.9pt] (205,374) .. controls (250,392) and (300,425) .. (335,423) .. controls (370,425) and (420,392) .. (452,374);
+  \draw[NNdodam!60!black,line width=1.6pt] (335,378) -- (335,428) (335,430) -- (333,495);
+  \fill[NNdodam!60!black] (335,378) -- (338,420) -- (335,500) -- (332,420) -- cycle;
+  % lưới tản nhiệt
+  \shade[left color=NNdo!90!NNdodam,right color=NNdo!90!NNdodam] (226,456) .. controls (270,490) and (310,505) .. (335,507) .. controls (360,505) and (400,490) .. (446,456) -- (446,555) -- (226,555) -- cycle;
+  \foreach \i in {0,...,17}{%
+    \pgfmathsetmacro{\xa}{232+12.3*\i}
+    \pgfmathsetmacro{\ya}{462+40*(1-pow(abs((\xa-335)/112),1.4))}
+    \draw[white!75!NNdosang,line width=2.2pt,opacity=0.75] (\xa,\ya) -- (\xa,552);}
+  \draw[NNdodam,line width=0.9pt] (226,456) .. controls (270,490) and (310,505) .. (335,507) .. controls (360,505) and (400,490) .. (446,456);
+  \draw[NNdodam,line width=0.8pt] (226,456) -- (226,555) (446,456) -- (446,555);
+  % đèn pha
+  \foreach \x/\y in {153/492,525/492}{%
+    \fill[white] (\x,\y) circle (38);\draw[NNxamdam!60!white,line width=0.4pt] (\x,\y) circle (38);
+    \shade[shading=radial,inner color=NNxam!70!white,outer color=NNxamdam!90!black] (\x,\y) circle (31);
+    \shade[shading=radial,inner color=NNvang!70!white,outer color=NNvang!85!orange!70!black] (\x,\y) circle (24);
+    \fill[white,opacity=0.35] (\x-8,\y-8) ellipse (7 and 4);}
+  % cản trước
+  \shade[top color=white!92!NNxam,bottom color=NNxam!80!NNxamdam] (80,556) .. controls (200,552) and (480,552) .. (592,556) .. controls (604,560) and (602,574) .. (592,584) .. controls (580,594) and (560,594) .. (540,592) -- (140,592) .. controls (110,596) and (88,590) .. (80,570) .. controls (74,562) and (76,558) .. (80,556) -- cycle;
+  \draw[NNxamdam!50!white,line width=0.4pt] (80,556) .. controls (200,552) and (480,552) .. (592,556) .. controls (604,560) and (602,574) .. (592,584) .. controls (580,594) and (560,594) .. (540,592) -- (140,592) .. controls (110,596) and (88,590) .. (80,570) .. controls (74,562) and (76,558) .. (80,556);
+  \pgfmathsetseed{19}
+  \foreach \i in {1,...,70}{\pgfmathsetmacro{\rx}{95+495*rnd}\pgfmathsetmacro{\ry}{560+28*rnd}\fill[black,opacity=0.35] (\rx,\ry) circle (1.1);}
+  % bánh xe
+  \foreach \x in {115,477}{%
+    \fill[black!88] (\x,596) -- (\x+80,596) -- (\x+78,640) .. controls (\x+76,662) and (\x+66,666) .. (\x+40,666) .. controls (\x+14,666) and (\x+4,662) .. (\x+2,640) -- cycle;
+    \fill[white,opacity=0.10] (\x+10,600) rectangle (\x+22,655);}
+  % lưới chia 3 cột x 4 hàng
+  \draw[line width=1.2pt,line join=miter] (8,10) rectangle (677,676);
+  \draw[line width=1.2pt] (231,10) -- (231,676) (453,10) -- (453,676) (8,176) -- (677,176) (8,343) -- (677,343) (8,510) -- (677,510);
+\end{tikzpicture}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       BUỔI 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\setcounter{section}{3} % không chỉnh sửa
+\hktuan{1}{19}
+\par\medskip
+%\textbf{Người soạn: }
+\begin{center}
+        {\color{mauchinh!120}\bfseries\Large CHỦ ĐỀ: BÀI TOÁN QUY LUẬT (BUỔI 1)}
+\end{center}
+
+\subsection{MỤC TIÊU CẦN ĐẠT}
+\begin{itemize}
+    \item \textbf{Kiến thức:} HS làm quen các quy luật lặp lại như: ABAB (vàng -- đỏ -- vàng -- đỏ~\dots) và ABBABB (vàng -- đỏ -- đỏ -- vàng -- đỏ -- đỏ~\dots).
+    \item \textbf{Kiến thức:} HS nhận biết quy luật của dãy màu sắc, dãy đồ vật, dãy hình học; nói được và điền được hình còn thiếu.
+    \item \textbf{Kiến thức:} HS nhận biết sự tương quan giữa các mảnh hình để thực hiện ghép tranh.
+    \item \textbf{Năng lực:} HS quan sát, ghi nhớ trình tự; mạnh dạn trả lời, biết hợp tác trong nhóm.
+    \item \textbf{Phẩm chất:} HS hào hứng, biết chờ lượt, cổ vũ bạn và cẩn thận khi cắt, dán.
+\end{itemize}
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\textbf{Đồ dùng dạy học:} bút, khăn ẩm, phiếu bài tập, giáo án, con dấu, hộp màu, kéo, hồ dán, laptop/TV và loa, bóng (hoặc thẻ hình) hai màu vàng -- đỏ, giấy màu cắt sẵn các hình tròn -- vuông -- tam giác -- chữ nhật, nam châm lá, 4 cốc giấy, sticker ngôi sao, 4 tờ hình ghép tranh (hình Bài 9, in ở trang cuối của buổi 1).
+
+\begin{luuy}
+    \textbf{Cách tính điểm cả buổi:} mỗi nhóm có một “cây ngôi sao” trên bảng. Trả lời đúng, làm nhanh, hợp tác tốt đều được dán thêm 1 ngôi sao (1 điểm cộng). Cuối buổi nhóm nhiều sao nhất được tặng sticker và được chọn bài hát khởi động cho buổi sau.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{SỬA BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS nhận ra và sửa được lỗi sai trong bài tập về nhà.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV sửa bài tập về nhà, số lượng bài tùy tình hình mỗi lớp.
+    \item \textbf{“Cô giáo nhỏ”:} GV chọn 2 -- 3 bài HS hay làm sai, mời HS lên bảng sửa và giải thích cách làm cho cả lớp nghe. Bạn sửa đúng được 1 điểm cộng cho nhóm; GV khen cả tinh thần dũng cảm sửa sai.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{KHỞI ĐỘNG -- BÀI HÁT “BABY SHARK”}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item Tạo không khí vui, ổn định lớp; HS làm quen với “nhịp lặp lại” qua động tác.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV cho HS khởi động bằng bài hát \textbf{Baby Shark}:\par\nopagebreak\noindent\url{https://youtu.be/XqZsoesa55w?si=igVhzwGg-6wMTTuw}
+    \item Lần 1: cả lớp vừa hát vừa nhảy tự do theo nhạc.
+    \item Lần 2: GV mở nhạc và làm một chuỗi động tác để HS “bắt chước”: \textbf{vỗ tay -- dậm chân -- vỗ tay -- dậm chân \dots} Bất ngờ dừng nhạc và hỏi: \GAloi{Động tác tiếp theo của cô là gì?}
+    \item Lần 3 (khó hơn): \textbf{vỗ tay -- dậm chân -- dậm chân -- vỗ tay -- dậm chân -- dậm chân \dots}
+    \item GV dẫn vào bài: \GAloi{Những việc cứ lặp đi lặp lại theo một thứ tự như vậy gọi là quy luật. Hôm nay lớp mình sẽ trở thành “thám tử quy luật” nhé!}
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{NHẬN DẠNG QUY LUẬT -- “AI TINH MẮT NHẤT”}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS nhận ra quy luật lặp lại của dãy màu sắc, dãy đồ vật và nói được vật tiếp theo.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV chuẩn bị một số hình và xếp chúng theo thứ tự lặp lại nhau.
+    \item \textbf{Ví dụ:} GV để một quả bóng màu vàng, sau đó đến quả bóng đỏ và lặp lại vàng -- đỏ -- vàng -- đỏ~\dots và hỏi HS: \GAloi{Quả bóng tiếp theo sẽ là quả bóng màu gì?} (quả bóng màu vàng)
+\end{itemize}
+\begin{center}
+    \GAqldayvat{y,r,y,r,y,r,q}
+\end{center}
+\begin{itemize}
+    \item GV chỉ lần lượt từng quả bóng, cả lớp đọc to theo nhịp: \GAloi{vàng -- đỏ, vàng -- đỏ, \dots} để thấy “cặp vàng -- đỏ” cứ lặp lại.
+    \item GV lặp lại một vài lần với các vật khác nhau như: bút màu -- bút chì, gôm -- bút lông.
+\end{itemize}
+\begin{center}
+    \GAqldayvat{c,p,c,p,c,p,q}\par\medskip
+    \GAqldayvat{e,m,m,e,m,m,q}
+\end{center}
+\begin{itemize}
+    \item GV tăng độ khó khi HS đã quen quy luật cũ: mỗi lần lặp lại có hai quả bóng đỏ (vàng -- đỏ -- đỏ), hỏi: \GAloi{Quả bóng tiếp theo là quả bóng màu gì?} (quả bóng màu vàng)
+\end{itemize}
+\begin{center}
+    \GAqldayvat{y,r,r,y,r,r,q}
+\end{center}
+\begin{itemize}
+    \item Nhóm nào thực hiện nhanh và chính xác thì được 1 điểm cộng.
+\end{itemize}
+\begin{luuy}
+    \begin{itemize}
+        \item Câu hỏi gợi mở: \GAloi{Vì sao con biết quả tiếp theo là màu vàng?} \GAloi{Mỗi lần lặp lại có mấy quả bóng?}
+        \item Lỗi HS hay gặp: chỉ nhìn quả bóng cuối cùng rồi đoán $\Rightarrow$ hướng dẫn HS đọc cả dãy từ đầu và “khoanh” nhóm lặp lại (vàng -- đỏ) hoặc (vàng -- đỏ -- đỏ).
+        \item Phân hóa: HS chậm dùng bóng thật (hoặc thẻ màu) xếp lại dãy rồi mới trả lời; HS nhanh tự nghĩ một dãy quy luật mới cho bạn đoán.
+    \end{itemize}
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{ÔN TẬP HÌNH HỌC -- QUY LUẬT DẠNG HÌNH HỌC}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS gọi đúng tên các hình học phẳng; nhận ra và tạo được quy luật của dãy hình.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV chuẩn bị các hình học phẳng (tròn, vuông, tam giác, chữ nhật) dán/vẽ lên bảng và cho HS quan sát.
+    \item Lần lượt GV gọi từng HS đứng dậy gọi tên hình. HS trả lời đúng được cộng điểm.
+    \item GV dùng giấy màu cắt thành các hình học phẳng và dùng nam châm lá tạo ra các quy luật trên bảng, ví dụ như:
+\end{itemize}
+\begin{center}
+    \GAqldayvat{b,o,g,b,o,g,b,o,g}
+\end{center}
+\begin{itemize}
+    \item \textbf{Hướng dẫn cách chơi “Nhà thiết kế quy luật”:}
+    \begin{itemize}
+        \item[$\triangleright$] GV tạo ra một vài quy luật lặp lại của hình, sau đó HS lên bảng chọn hình và dán tiếp theo dãy quy luật đó.
+        \item[$\triangleright$] GV tạo một vài chỗ trống trong quy luật, HS lên bảng tìm hình và hoàn thiện quy luật.
+        \item[$\triangleright$] GV chia lớp thành các nhóm và HS các nhóm tự thảo luận, lên bảng tạo ra các quy luật của nhóm mình. GV chấm điểm cộng.
+    \end{itemize}
+\end{itemize}
+\begin{vd}
+    Dãy có chỗ trống, HS tìm hình thích hợp để điền:
+    \par\nopagebreak\vspace{4pt}{\centering\GAqldayvat{b,o,k,b,o,g,k,o,g}\par}
+\end{vd}
+\begin{luuy}
+    GV hỏi thêm: \GAloi{Mỗi nhóm lặp lại gồm mấy hình?} (3 hình: tròn -- vuông -- tam giác). Lưu ý HS hay nhầm hình vuông và hình chữ nhật: nhắc lại \textit{hình vuông có 4 cạnh bằng nhau}.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{GHI NHỚ TRÌNH TỰ -- TRÒ CHƠI “SIÊU TRÍ TUỆ”}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS rèn trí nhớ, ghi nhớ và nhắc lại đúng thứ tự xuất hiện của các hình.
+    \end{itemize}
+\end{hd}
+\GAmucnho{Trò chơi 1: “Chồng hình bí mật”}
+\begin{itemize}
+    \item GV sắp xếp các hình chồng lên nhau theo một thứ tự (HS được xem từng hình), sau đó lấy 1 cốc giấy úp lại và yêu cầu HS sắp xếp các hình theo thứ tự xuất hiện.
+    \item GV tăng độ khó từ 4 hình lên 6 hình, 8 hình.
+\end{itemize}
+\GAmucnho{Trò chơi 2: “Cốc xoay bí mật”}
+\begin{itemize}
+    \item GV lần lượt đặt các hình tròn, hình vuông, hình chữ nhật, hình tam giác lên mặt bàn và dùng 4 ly giấy đậy chúng lại.
+    \item GV xoay (đổi chỗ) các ly, độ khó tăng dần theo tốc độ xoay, và yêu cầu HS đoán trình tự các hình sau khi xoay.
+\end{itemize}
+\begin{center}
+    \GAhinhcoc
+\end{center}
+\begin{luuy}
+    Mẹo ghi nhớ cho HS: đọc thầm tên các hình theo thứ tự (tròn -- vuông -- chữ nhật -- tam giác), hoặc tìm “quy luật” trong dãy hình để nhớ nhanh hơn. Nhóm đoán đúng hết được 1 điểm cộng; HS đoán sai được thử lại ở vòng sau, không bị loại.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{LUYỆN TẬP -- “THỢ GHÉP TRANH”}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 30 phút
+        \item HS vận dụng quy luật và sự tương quan giữa các hình để làm bài tập; hợp tác ghép tranh.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV cho HS thực hiện các bài tập có trong PBT. GV đi quanh lớp quan sát, gợi ý cho HS chậm và đóng dấu cho bài làm đúng.
+    \item \textbf{Bài 9 -- Ghép tranh “Ông già Noel lái xe”:} GV in sẵn 4 tờ hình Bài 9 (hình ở trang cuối của buổi 1; mỗi nhóm 1 tờ).
+    \begin{itemize}
+        \item[$\triangleright$] HS dùng kéo cắt theo các đường kẻ thành 12 mảnh (3 cột $\times$ 4 hàng), xáo trộn các mảnh.
+        \item[$\triangleright$] HS tìm sự tương quan giữa các mảnh: \GAloi{Mảnh nào có ngôi sao vàng? Mảnh nào có bánh xe màu đen? Màu đỏ của chiếc mũ nối tiếp với mảnh nào?} Gợi ý: ghép các mảnh ở bốn góc và mép tranh trước.
+        \item[$\triangleright$] Khi đã ghép đúng, HS dùng hồ dán các mảnh lên giấy và có thể dùng hộp màu tô thêm cho đẹp.
+        \item[$\triangleright$] Nhóm ghép xong nhanh và đúng nhất được cộng điểm; cả lớp chiêm ngưỡng bức tranh của các nhóm.
+    \end{itemize}
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{CỦNG CỐ -- GIAO BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS tự tổng kết bài học; GV đánh giá nhanh mức độ hiểu bài.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV cho HS nhắc lại nội dung bài học trước khi về: \GAloi{Hôm nay lớp mình học điều gì? Quy luật là gì? Ai kể được một quy luật trong cuộc sống?} (ví dụ: ngày -- đêm, đèn giao thông xanh -- vàng -- đỏ, vạch kẻ đường trắng -- đen).
+    \item \textbf{“Vé ra về”:} mỗi HS nói một quy luật bằng lời (vàng -- đỏ -- vàng -- đỏ~\dots) trước khi được đóng dấu “Thám tử quy luật”.
+    \item GV đếm sao, tuyên dương nhóm thắng cuộc và các bạn tiến bộ.
+    \item GV có thể tùy vào tình hình HS mỗi lớp để cho các bài tập về nhà phù hợp.
+\end{itemize}
+
+%---------------------------------------------------------
+% Hình Bài 9 (in 4 bản)
+\newpage
+\begin{center}
+    {\color{mauchinh!120}\bfseries\Large HÌNH BÀI TẬP 9 (IN 4 BẢN)}
+\end{center}
+\par\medskip
+{\centering
+    \GAnoel[8.1cm]\hfill\GAnoel[8.1cm]\\[10pt]
+    \GAnoel[8.1cm]\hfill\GAnoel[8.1cm]\par}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       BUỔI 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\setcounter{subsection}{0}
+\begin{center}
+        {\color{mauchinh!120}\bfseries\Large CHỦ ĐỀ: ÔN TẬP TIẾNG VIỆT (BUỔI 2)}
+\end{center}
+
+\subsection{MỤC TIÊU CẦN ĐẠT}
+\begin{itemize}
+    \item \textbf{Kiến thức:} HS ôn tập lại các âm đã học (các nguyên âm và âm c).
+    \item \textbf{Kiến thức:} HS ôn tập các dấu thanh.
+    \item \textbf{Kiến thức:} HS đánh vần và đọc được các tiếng, từ, câu ngắn.
+    \item \textbf{Năng lực:} HS nhìn tranh và phỏng đoán nội dung câu chuyện.
+    \item \textbf{Phẩm chất:} HS tự tin đọc to, chăm chú lắng nghe và biết hợp tác trong nhóm.
+\end{itemize}
+
+\subsection{CHUẨN BỊ}
+\begin{itemize}
+    \item Giáo án, bút bảng, PPT trình chiếu, PBT, tranh, bảng con, hình ảnh, bộ thẻ từ ngữ, sticker ngôi sao.
+\end{itemize}
+
+\begin{luuy}
+    \textbf{Cách tính điểm cả buổi:} mỗi nhóm có một “cây ngôi sao” trên bảng; nhóm trả lời đúng, đọc to, rõ và hợp tác tốt được dán sao. Cuối buổi nhóm nhiều sao nhất được tặng sticker.
+\end{luuy}
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+
+%---------------------------------------------------------
+\subsubsection{ÔN TẬP CÁC ÂM -- “ĐŨA THẦN CHỈ CHỮ”}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 20 phút
+        \item HS ôn lại các âm, tiếng, từ và câu ngắn trong bảng; đọc to, rõ ràng, đúng.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV cho HS đọc và ôn tập lại các âm, tiếng, từ và một số câu ngắn trong bảng sau (đọc từ trên xuống: nguyên âm $\rightarrow$ phụ âm $\rightarrow$ dấu $\rightarrow$ tiếng $\rightarrow$ từ $\rightarrow$ câu).
+\end{itemize}
+\begin{center}
+    \GAbangam
+\end{center}
+\begin{itemize}
+    \item GV cho HS đọc cá nhân: GV là “người cầm đũa thần”, chỉ vào ô nào thì HS được gọi đọc ô đó (đọc chậm rồi nhanh dần).
+    \item GV chia nhóm cho HS đọc: các nhóm thi đọc nối tiếp, mỗi bạn đọc một ô rồi chuyền “đũa thần” cho bạn kế bên.
+    \item Nhóm nào đọc được các âm đã học sẽ được cộng 2 điểm.
+\end{itemize}
+\begin{luuy}
+    Cách đánh vần mẫu cho HS: \textbf{cờ -- a -- ca} (thêm dấu huyền: \textbf{cà}); \textbf{cờ -- ô -- cô} (thêm dấu sắc: \textbf{cố}). Các ô trống trong bảng là những tiếng không có nghĩa nên không cần đọc.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{ĐỌC VÀ TÌM TỪ -- TRÒ CHƠI “TRUY TÌM TỪ NGỮ”}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 30 phút
+        \item HS nhận biết, đọc đúng tiếng, từ theo yêu cầu; vận dụng làm bài tập trong PBT.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV chuẩn bị một số thẻ từ ngữ và cho HS chia nhóm để truy tìm một tiếng (ca, su, dê,~\dots) theo yêu cầu. GV hô, ví dụ: \GAloi{Truy tìm tiếng su!}, các nhóm cùng tìm thẻ có tiếng đó, giơ cao và đọc to.
+\end{itemize}
+\begin{center}
+    \GAhinhthe
+\end{center}
+\begin{itemize}
+    \item Nhóm nào tìm nhanh và chính xác được cộng 2 điểm.
+    \item Bài tập áp dụng: Bài 2, 3, 5, 6 trong Phiếu bài tập (HS làm xong giơ tay để GV đóng dấu).
+\end{itemize}
+\begin{luuy}
+    Phân hóa: HS chậm được GV nhắc đánh vần từng tiếng trước khi đọc; HS nhanh được thử thách thêm: \GAloi{Tìm hai thẻ có cùng dấu thanh} hoặc tự ghép hai thẻ thành một từ có nghĩa.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{ÔN TẬP DẤU THANH -- “BẮT DẤU THANH”}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS nhận biết đúng các dấu thanh trong tiếng.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV nói một số tiếng và yêu cầu HS tìm dấu thanh có trong tiếng đó: \textbf{hát} (dấu sắc), \textbf{cà} (dấu huyền), \textbf{cỏ} (dấu hỏi), \textbf{nhãn} (dấu ngã).
+    \item Mỗi dấu thanh có một động tác: \textit{ngang} -- tay duỗi ngang; \textit{huyền} -- tay chém xuống bên phải; \textit{sắc} -- tay chém lên bên phải; \textit{hỏi} -- tay vẽ dấu hỏi trên không; \textit{ngã} -- tay lượn sóng; \textit{nặng} -- chấm một ngón tay xuống bàn.
+    \item GV hướng dẫn HS thực hiện các bài tập còn lại trong PBT.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{KỂ CHUYỆN}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 20 phút
+        \item HS nhìn tranh và phỏng đoán câu chuyện; lắng nghe, trả lời câu hỏi và kể lại bằng lời của mình.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV cho HS nhìn tranh và phỏng đoán về câu chuyện, khơi gợi tính tò mò của học sinh: \GAloi{Trong tranh có ai? Ở đâu? Theo con, chuyện gì sẽ xảy ra?}
+    \item GV kể chuyện (giọng điệu thay đổi theo nhân vật, kết hợp tranh) và đặt một số câu hỏi gợi hứng thú cho HS khi kể: \GAloi{Theo con, bạn nhỏ sẽ làm gì tiếp theo?}
+    \item Kể xong, GV mời một vài HS kể lại đoạn mình thích nhất và nêu điều em học được từ câu chuyện.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{CỦNG CỐ -- GIAO BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS nhắc lại kiến thức trọng tâm; GV nhận xét, khen thưởng.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV cho HS nhắc lại nội dung bài học trước khi về.
+    \item \textbf{“Vé ra về”:} mỗi HS đọc to một tiếng hoặc một câu ngắn trong bảng âm (ví dụ: \GAloi{Cò có cá.}) trước khi được đóng dấu.
+    \item GV đếm sao, tuyên dương nhóm thắng cuộc và các bạn tiến bộ.
+    \item GV có thể tùy vào tình hình HS mỗi lớp để cho các bài tập về nhà phù hợp.
+\end{itemize}
+
+\begin{center}
+       \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
+\end{document}
