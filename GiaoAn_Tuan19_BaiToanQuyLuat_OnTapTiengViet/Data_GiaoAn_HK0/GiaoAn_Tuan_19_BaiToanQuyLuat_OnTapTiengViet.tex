@@ -163,9 +163,10 @@
 \end{tikzpicture}}
 
 %---------- Bảng ôn âm: nguyên âm, phụ âm, dấu, tiếng, từ, câu ----------
-\def\GAbL{2.7}\def\GAbW{1.15}
+\def\GAbL{3.3}\def\GAbW{1.1}% bề rộng cột nhãn, bề rộng 1 cột nguyên âm
+% các mốc y (từ trên xuống): nguyên âm -1.0 | phụ âm -1.8 | dấu -3.3 | tiếng (6 hàng x 0.68) -7.38 | từ (2 hàng x 0.72) -8.82 | câu (4 hàng x 0.72) -11.7
 \providecommand{\GAhangtieng}{}\renewcommand{\GAhangtieng}[7]{%
-  \foreach \tx [count=\kk] in {#2,#3,#4,#5,#6,#7}{\node[font=\large\bfseries,anchor=base] at ({\GAbL+2*\GAbW*(\kk-0.5)},{-3.15-0.62*(#1-0.5)-0.11}) {\tx};}}
+  \foreach \tx [count=\kk] in {#2,#3,#4,#5,#6,#7}{\node[font=\large\bfseries,anchor=base] at ({\GAbL+2*\GAbW*(\kk-0.5)},{-3.3-0.68*(#1-0.5)-0.12}) {\tx};}}
 \providecommand{\GAdauthanh}{}\renewcommand{\GAdauthanh}[1]{% #1 = h (huyền), s (sắc), r (hỏi), n (ngã), d (nặng)
   \if#1h\fill (-0.14,0.34) -- (0.0,0.34) -- (0.13,-0.06) -- (0.07,-0.08) -- cycle;\fi
   \if#1s\fill (0.14,0.34) -- (0.0,0.34) -- (-0.13,-0.06) -- (-0.07,-0.08) -- cycle;\fi
@@ -175,30 +176,30 @@
 \providecommand{\GAbangam}{}\renewcommand{\GAbangam}{%
 \begin{tikzpicture}[line width=0.6pt,line cap=round,line join=round]
   \pgfmathsetmacro{\GAbR}{\GAbL+12*\GAbW}
-  \draw[line width=1.0pt] (0,0) rectangle (\GAbR,-10.83);
+  \draw[line width=1.0pt] (0,0) rectangle (\GAbR,-11.7);
   % đường ngang
-  \draw (0,-0.95) -- (\GAbR,-0.95) (0,-1.65) -- (\GAbR,-1.65) (0,-3.15) -- (\GAbR,-3.15) (0,-6.87) -- (\GAbR,-6.87) (0,-8.19) -- (\GAbR,-8.19);
-  \foreach \i in {1,...,5}{\draw (\GAbL,{-3.15-0.62*\i}) -- (\GAbR,{-3.15-0.62*\i});}
-  \draw (\GAbL,-7.53) -- (\GAbR,-7.53);
-  \foreach \y in {-8.85,-9.51,-10.17}{\draw (\GAbL,\y) -- (\GAbR,\y);}
+  \foreach \y in {-1.0,-1.8,-3.3,-7.38,-8.82}{\draw (0,\y) -- (\GAbR,\y);}
+  \foreach \i in {1,...,5}{\draw (\GAbL,{-3.3-0.68*\i}) -- (\GAbR,{-3.3-0.68*\i});}
+  \draw (\GAbL,-8.1) -- (\GAbR,-8.1);
+  \foreach \y in {-9.54,-10.26,-10.98}{\draw (\GAbL,\y) -- (\GAbR,\y);}
   % đường dọc
-  \draw (\GAbL,0) -- (\GAbL,-10.83);
-  \foreach \j in {1,...,11}{\draw ({\GAbL+\j*\GAbW},0) -- ({\GAbL+\j*\GAbW},-0.95);}
-  \foreach \j in {1,...,5}{\draw ({\GAbL+2*\j*\GAbW},-1.65) -- ({\GAbL+2*\j*\GAbW},-6.87);}
-  \foreach \j in {1,2}{\draw ({\GAbL+4*\j*\GAbW},-6.87) -- ({\GAbL+4*\j*\GAbW},-8.19);}
+  \draw (\GAbL,0) -- (\GAbL,-11.7);
+  \foreach \j in {1,...,11}{\draw ({\GAbL+\j*\GAbW},0) -- ({\GAbL+\j*\GAbW},-1.0);}
+  \foreach \j in {1,...,5}{\draw ({\GAbL+2*\j*\GAbW},-1.8) -- ({\GAbL+2*\j*\GAbW},-7.38);}
+  \foreach \j in {1,2}{\draw ({\GAbL+4*\j*\GAbW},-7.38) -- ({\GAbL+4*\j*\GAbW},-8.82);}
   % nhãn
-  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-0.6) {Nguyên âm:};
-  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-1.41) {Phụ âm:};
-  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-2.51) {Dấu:};
-  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-5.12) {Tiếng};
-  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-7.64) {Từ:};
-  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-9.62) {Câu:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-0.63) {Nguyên âm:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-1.52) {Phụ âm:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-2.66) {Dấu:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-5.46) {Tiếng};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-8.18) {Từ:};
+  \node[font=\large\bfseries,anchor=base] at (0.5*\GAbL,-10.38) {Câu:};
   % nguyên âm
-  \foreach \v [count=\j] in {{a},{ă},{â},{o},{ô},{ơ},{e},{ê},{i},{y},{u},{ư}}{\node[font=\Large\bfseries,anchor=base] at ({\GAbL+\GAbW*(\j-0.5)},-0.62) {\v};}
+  \foreach \v [count=\j] in {{a},{ă},{â},{o},{ô},{ơ},{e},{ê},{i},{y},{u},{ư}}{\node[font=\Large\bfseries,anchor=base] at ({\GAbL+\GAbW*(\j-0.5)},-0.66) {\v};}
   % phụ âm
-  \node[font=\Large\bfseries,anchor=base] at ({\GAbL+6*\GAbW},-1.43) {c};
+  \node[font=\Large\bfseries,anchor=base] at ({\GAbL+6*\GAbW},-1.56) {c};
   % dấu thanh (ngang: để trống)
-  \foreach \d [count=\j from 2] in {h,s,r,n,d}{\begin{scope}[shift={({\GAbL+2*\GAbW*(\j-0.5)},-2.4)}]\GAdauthanh{\d}\end{scope}}
+  \foreach \d [count=\j from 2] in {h,s,r,n,d}{\begin{scope}[shift={({\GAbL+2*\GAbW*(\j-0.5)},-2.55)}]\GAdauthanh{\d}\end{scope}}
   % tiếng
   \GAhangtieng{1}{ca}{cà}{cá}{cả}{}{cạ}
   \GAhangtieng{2}{co}{cò}{có}{cỏ}{}{cọ}
@@ -208,12 +209,13 @@
   \GAhangtieng{6}{cư}{cừ}{cứ}{cử}{cữ}{cự}
   % từ
   \foreach \t/\u/\j in {{có cà}/{cổ cò}/1,{có cá}/{cá cờ}/2,{có cỗ}/{cụ cố}/3}{%
-    \node[font=\large\bfseries,anchor=base] at ({\GAbL+4*\GAbW*(\j-0.5)},-7.30) {\t};
-    \node[font=\large\bfseries,anchor=base] at ({\GAbL+4*\GAbW*(\j-0.5)},-7.96) {\u};}
+    \node[font=\large\bfseries,anchor=base] at ({\GAbL+4*\GAbW*(\j-0.5)},-7.86) {\t};
+    \node[font=\large\bfseries,anchor=base] at ({\GAbL+4*\GAbW*(\j-0.5)},-8.58) {\u};}
   % câu
   \foreach \c [count=\j] in {{- Cò có cá.},{- Cô có cờ.},{- Cờ cu cũ.},{- A! Cỗ có cá, có cả cà cơ.}}{%
-    \node[font=\Large\bfseries] at ({\GAbL+6*\GAbW},{-8.19-0.66*(\j-0.5)}) {\c};}
+    \node[font=\large\bfseries,anchor=base] at ({\GAbL+6*\GAbW},{-8.82-0.72*(\j-0.5)-0.12}) {\c};}
 \end{tikzpicture}}
+
 %---------- Tranh ông già Noel lái xe (dùng cho Bài 9 - ghép tranh) ----------
 \definecolor{NNdo}{RGB}{206,16,12}\definecolor{NNdodam}{RGB}{150,8,8}\definecolor{NNdosang}{RGB}{225,40,30}
 \definecolor{NNxam}{RGB}{200,198,198}\definecolor{NNxamdam}{RGB}{140,136,136}
