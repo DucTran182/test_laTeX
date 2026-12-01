@@ -1,0 +1,518 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+%=========================================================
+% Giáo án Toán tư duy nâng cao - LỚP 2 - BUỔI 2: SỐ VÀ CHỮ SỐ (THÁM TỬ SỐ)
+% Thời lượng 135 phút. Soạn lại từ giáo án mẫu TITAN: lời văn đơn giản, chia hoạt động rõ ràng.
+% Dùng các môi trường có sẵn trong main: hd, vd, luuy (không dùng \hktuan, bt).
+% Không cần thư mục hình: mọi hình vẽ bằng TikZ/tabular.
+%=========================================================
+
+%---------- Lệnh dùng riêng cho giáo án (providecommand: không xung đột với main) ----------
+\providecommand{\TTcham}[1][3cm]{\makebox[#1]{\dotfill}}
+\providecommand{\GAmucnho}{}\renewcommand{\GAmucnho}[1]{\par\addvspace{4pt}\noindent{\color{mauchinh}\bfseries #1}\par\nopagebreak\addvspace{2pt}}
+\providecommand{\GAloi}{}\renewcommand{\GAloi}[1]{\textit{“#1”}}
+% Ô trống để HS điền
+\providecommand{\GAo}{}\renewcommand{\GAo}{\fbox{\rule{0pt}{0.45cm}\hspace{0.45cm}}}
+% Thẻ số: \GAthe{2}{4}{7}  (vẽ các thẻ số liền nhau)
+\providecommand{\GAthe}{}\renewcommand{\GAthe}[1]{%
+  \begin{tikzpicture}\foreach \x [count=\k] in {#1}{\node[draw,thick,rounded corners=3pt,fill=yellow!20,minimum width=1cm,minimum height=1.2cm,font=\Large\bfseries] at (1.3*\k,0) {\x};}\end{tikzpicture}}
+% Bài tập: \GAbai{số}{tên}  (tiêu đề đậm, có dấu chấm)
+\providecommand{\GAbai}{}\renewcommand{\GAbai}[1]{\par\medskip\noindent\textbf{Bài #1.}\ }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\par\medskip
+\begin{center}
+    {\color{mauchinh!120}\bfseries\Large LỚP 2 -- BUỔI 2: SỐ VÀ CHỮ SỐ}\\[3pt]
+    {\color{mauchinh!120}\bfseries\large THÁM TỬ SỐ (NUMBER DETECTIVES) -- NÂNG CAO}\\[3pt]
+    \textit{Thời lượng: 135 phút \quad|\quad Định hướng: cảm nhận số -- suy luận -- giải toán}
+\end{center}
+
+\subsection{THÔNG TIN BÀI HỌC}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|>{\bfseries}p{3.6cm}|p{13.2cm}|}
+    \hline
+    Chủ đề & Số và chữ số -- Thám tử số \\ \hline
+    Câu hỏi lớn & Một con số có thể cho chúng ta biết những gì? \\ \hline
+    Câu hỏi chính & Làm thế nào tìm được một số khi chưa biết số đó là số nào? \\ \hline
+    Thông điệp & \textbf{Không đoán bừa. Hãy dùng manh mối để suy luận và loại trừ.} \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{MỤC TIÊU CẦN ĐẠT}
+\begin{itemize}
+    \item \textbf{Kiến thức:} HS phân biệt được \textit{số} và \textit{chữ số}; biết số có hai chữ số gồm hàng chục và hàng đơn vị.
+    \item \textbf{Kiến thức:} HS tách được một số thành chục và đơn vị (ví dụ $47 = 40 + 7$); so sánh được hai số có hai chữ số.
+    \item \textbf{Kiến thức:} HS nhận biết số chẵn, số lẻ; lập được số từ các thẻ chữ số cho trước.
+    \item \textbf{Kiến thức:} HS tìm được số thỏa mãn một hoặc nhiều manh mối; biết có bài có một đáp án, có bài có nhiều đáp án.
+    \item \textbf{Năng lực tư duy:} HS làm theo 5 bước \textbf{ĐỌC $\to$ LIỆT KÊ $\to$ LOẠI TRỪ $\to$ KIỂM TRA $\to$ GIẢI THÍCH}.
+    \item \textbf{Giao tiếp, hợp tác:} HS biết nói \GAloi{Em nghĩ số đó là\dots{} vì\dots}, \GAloi{Em loại số\dots{} vì\dots}; biết lắng nghe, kiểm tra lời giải của bạn.
+\end{itemize}
+
+\textbf{Tiêu chí thành công (HS tự tin nói “Em làm được!”):}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{8.3cm}|p{8.3cm}|}
+    \hline
+    \textbf{Em có thể\dots} & \textbf{Tiếng Anh (I can\dots)} \\ \hline
+    Tạo một số theo yêu cầu. & I can make a number. \\ \hline
+    So sánh các số. & I can compare numbers. \\ \hline
+    Dùng manh mối để tìm số. & I can use clues. \\ \hline
+    Kiểm tra lại đáp án. & I can check my answer. \\ \hline
+    Giải thích cách nghĩ của mình. & I can explain my thinking. \\ \hline
+    Làm việc nhóm với bạn. & I can work with my team. \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{TỪ VỰNG TOÁN TIẾNG ANH}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|l|l|l|l|}
+    \hline
+    number & số & digit & chữ số & tens & hàng chục \\ \hline
+    ones & hàng đơn vị & even & chẵn & odd & lẻ \\ \hline
+    greater than & lớn hơn & less than & nhỏ hơn & clue & manh mối \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Mẫu câu:} \textit{My number is\dots{} / My number is greater than\dots{} / I know because\dots{} / How do you know?}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\textbf{Đồ dùng dạy học:} bộ thẻ chữ số 0 -- 9; bảng số 1 -- 100; thẻ dấu $>$, $<$, $=$; que tính hoặc khối lập phương; phong bì “Số bí mật”; bảng nhóm khổ A3; giấy nhớ (sticky notes); phiếu “Thám tử số”; phiếu ra cửa; bảng con, bút màu.
+
+\textbf{Tổ chức lớp:} chia nhóm 4 HS. Mỗi nhóm có 4 vai, đổi vai sau mỗi hoạt động:
+\textbf{Người đọc} (đọc đề), \textbf{Người xếp} (xếp thẻ số), \textbf{Người kiểm tra} (kiểm tra đáp án), \textbf{Người nói} (trình bày trước lớp).
+
+\begin{luuy}
+    \textbf{Cách tính điểm:} mỗi nhóm có một “cây ngôi sao” trên bảng. Nhóm được dán sao khi trả lời đúng, \textit{giải thích rõ}, hoặc hợp tác tốt. Giải thích hay được tính nhiều điểm hơn đáp án đúng nhưng không nói được lý do.
+\end{luuy}
+
+\GAmucnho{Bảng tóm tắt các hoạt động}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\centering\arraybackslash}p{1.9cm}|p{7.3cm}|p{7.2cm}|}
+    \hline
+    \textbf{Thời gian} & \textbf{Hoạt động} & \textbf{Em học được gì?} \\ \hline
+    0 -- 10' & 1. Khởi động: Số 24 kể chuyện & Một số có nhiều cách nhìn \\ \hline
+    10 -- 25' & 2. Khám phá: Một số, nhiều cách viết & Cấu tạo số (chục -- đơn vị) \\ \hline
+    25 -- 45' & 3. Thử thách 1: Lập số từ thẻ & Lập số, so sánh, chẵn -- lẻ \\ \hline
+    45 -- 60' & 4. Thử thách 2: Thám tử số & Dùng manh mối, loại trừ \\ \hline
+    60 -- 70' & 5. Giải lao: Chẵn đứng, lẻ ngồi & Nghỉ ngơi, ôn số chẵn -- lẻ \\ \hline
+    70 -- 88' & 6. Thử thách 3: Số nào khác nhóm? & Một câu hỏi, nhiều đáp án đúng \\ \hline
+    88 -- 105' & 7. Thử thách 4: Lớn nhất -- nhỏ nhất & Chiến lược xếp chữ số \\ \hline
+    105 -- 120' & 8. Nhiệm vụ nhóm: Số bí mật & Hợp tác, làm theo quy trình 5 bước \\ \hline
+    120 -- 125' & 9. Em là người ra đề & Tự sáng tạo bài toán \\ \hline
+    125 -- 135' & 10. Luyện tập và phiếu ra cửa & Củng cố, tự đánh giá \\ \hline
+\end{tabular}
+\end{center}
+
+%---------------------------------------------------------
+\subsubsection{KHỞI ĐỘNG -- SỐ 24 KỂ CHUYỆN}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS làm quen với ý: một số có thể nhìn theo nhiều cách khác nhau.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV viết số \textbf{24} lên bảng và hỏi: \GAloi{Nhìn thấy số 24, em nghĩ đến điều gì?}
+    \item HS nói tự do, GV ghi lại các ý lên bảng, ví dụ:
+    \begin{itemize}
+        \item[--] 2 chục và 4 đơn vị; \quad $20 + 4$; \quad $12 + 12$; \quad $25 - 1$.
+        \item[--] 24 là số chẵn; 24 lớn hơn 20; 24 nhỏ hơn 30.
+    \end{itemize}
+    \item GV hỏi thêm: \GAloi{Có cách nào khác không? Cách của bạn khác cách của em ở đâu? Hai cách này có cùng chỉ số 24 không?}
+\end{itemize}
+\begin{luuy}
+    \textbf{Chốt:} \textbf{Một số có thể nhìn theo nhiều cách.} Hôm nay chúng ta sẽ làm “thám tử”: nhìn số thật kỹ để tìm ra số bí mật.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{KHÁM PHÁ -- MỘT SỐ, NHIỀU CÁCH VIẾT}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item HS hiểu số có hai chữ số gồm hàng chục và hàng đơn vị; biết viết một số bằng nhiều cách.
+    \end{itemize}
+\end{hd}
+\GAmucnho{a) Bài học nhỏ: số và chữ số}
+\begin{itemize}
+    \item GV giơ 10 thẻ chữ số 0, 1, 2, \dots, 9 và hỏi: \GAloi{Có tất cả bao nhiêu chữ số?} (10 chữ số).
+    \item GV xếp hai thẻ 4 và 7 thành số \textbf{47} và nói: \GAloi{Dùng hai chữ số 4 và 7 ta được số 47. Chữ số là ``viên gạch'', số là ``ngôi nhà'' xây bằng các viên gạch.}
+    \item GV chỉ vào từng chữ số: chữ số 4 đứng ở \textbf{hàng chục} (giá trị 40); chữ số 7 đứng ở \textbf{hàng đơn vị} (giá trị 7).
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+    \node[draw,thick,fill=blue!8,minimum width=2.4cm,minimum height=1cm,font=\Large\bfseries] at (0,0) {4 chục};
+    \node[draw,thick,fill=green!10,minimum width=2.4cm,minimum height=1cm,font=\Large\bfseries] at (3,0) {7 đơn vị};
+    \node[font=\Large] at (1.5,-1.1) {$47 = 40 + 7$};
+\end{tikzpicture}
+\end{center}
+\GAmucnho{b) Thử thách: viết số 36 bằng nhiều cách}
+\begin{itemize}
+    \item Mỗi nhóm viết số \textbf{36} bằng \textbf{ít nhất 4 cách} trên bảng nhóm. Gợi ý cho HS:
+    \begin{itemize}
+        \item[--] Chục và đơn vị: $30 + 6$; \quad 3 chục 6 đơn vị.
+        \item[--] Phép cộng, phép trừ: $18 + 18$; \quad $40 - 4$.
+        \item[--] Vẽ hình: 3 bó que tính và 6 que lẻ; hoặc các điểm trên tia số.
+    \end{itemize}
+    \item Thử thách thêm: \GAloi{Can you find another way? Em tìm được 6 cách không?}
+\end{itemize}
+\begin{luuy}
+    \textbf{GV quan sát:} HS có hiểu cấu tạo số không? Có biết đổi cách viết mà giá trị không đổi không? Có giải thích được vì sao hai cách viết \textit{bằng nhau} không?
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{THỬ THÁCH 1 -- LẬP SỐ TỪ THẺ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 20 phút
+        \item HS lập số có hai chữ số từ thẻ cho trước; so sánh số; nhận biết số chẵn, số lẻ.
+    \end{itemize}
+\end{hd}
+Mỗi nhóm nhận 3 thẻ chữ số:
+\begin{center}\GAthe{2,4,7}\end{center}
+\textit{Quy tắc: mỗi số lập từ 2 thẻ khác nhau (mỗi thẻ chỉ dùng một lần trong một số).}
+\begin{enumerate}
+    \item \textbf{Lập số.} Lập tất cả các số có hai chữ số từ ba thẻ trên. \textit{(Có 6 số: 24, 27, 42, 47, 72, 74.)}
+    \item \textbf{Phân loại.} Từ các số vừa lập, tìm: số lớn nhất, số nhỏ nhất, các số chẵn, các số lẻ, các số lớn hơn 50, các số nhỏ hơn 50.
+    \item \textbf{Thử thách.} Tìm các số \textbf{lớn hơn 40 nhưng nhỏ hơn 70}. \textit{(Đáp án: 42, 47.)}
+\end{enumerate}
+\GAmucnho{Câu hỏi giúp HS nghĩ sâu}
+\begin{itemize}
+    \item \GAloi{Làm sao em biết mình đã lập đủ số rồi?}
+    \item \GAloi{Có cách nào tìm đủ mà không cần thử lung tung không?}
+\end{itemize}
+\begin{vd}
+    \textbf{Gợi ý cách làm có hệ thống (GV hướng dẫn nếu nhóm lúng túng):} chọn lần lượt từng thẻ làm chữ số hàng chục.\\
+    Hàng chục là 2: 24, 27. \quad Hàng chục là 4: 42, 47. \quad Hàng chục là 7: 72, 74.\\
+    3 cách chọn hàng chục, mỗi lần còn 2 cách chọn hàng đơn vị: $3 \times 2 = 6$ số.
+\end{vd}
+\begin{luuy}
+    \textbf{Nhắc HS:} số chẵn là số có chữ số tận cùng (hàng đơn vị) là 0, 2, 4, 6, 8. Số lẻ là số có chữ số tận cùng là 1, 3, 5, 7, 9. Để so sánh hai số có hai chữ số: \textit{so sánh hàng chục trước; nếu bằng nhau mới so sánh hàng đơn vị.}
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{THỬ THÁCH 2 -- THÁM TỬ SỐ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item HS biết dùng từng manh mối để loại bớt các số, rồi tìm ra số bí mật.
+    \end{itemize}
+\end{hd}
+GV nói: \GAloi{Cô đang nghĩ một số bí mật. Cô sẽ cho các em từng manh mối. Em nào nhanh trí loại được nhiều số nhất?} GV lần lượt đưa ra các manh mối (viết trên bảng, mỗi lần một dòng):
+\begin{enumerate}
+    \item Số bí mật có \textbf{hai chữ số}.
+    \item Nó \textbf{lớn hơn 30}.
+    \item Nó \textbf{nhỏ hơn 40}.
+    \item Nó là \textbf{số chẵn}.
+    \item Chữ số hàng đơn vị \textbf{lớn hơn 6}.
+\end{enumerate}
+\GAmucnho{Cách GV dẫn dắt (mỗi manh mối, hỏi: “Còn lại những số nào?”)}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|p{9cm}|}
+    \hline
+    \textbf{Sau manh mối} & \textbf{Các số còn lại} \\ \hline
+    2 và 3 (lớn hơn 30, nhỏ hơn 40) & 31, 32, 33, 34, 35, 36, 37, 38, 39 \\ \hline
+    4 (số chẵn) & 32, 34, 36, 38 \\ \hline
+    5 (đơn vị lớn hơn 6) & \textbf{38} \\ \hline
+\end{tabular}
+\end{center}
+\begin{luuy}
+    \textbf{Câu hỏi tư duy:} Manh mối nào loại được nhiều số nhất? Nếu bỏ manh mối số 5 thì còn mấy đáp án? (còn 4 số: 32, 34, 36, 38). Nếu đổi manh mối 5 thành “đơn vị lớn hơn 5” thì có mấy đáp án? (có 2 số: 36 và 38).\\
+    $\Rightarrow$ \textit{Có bài toán chỉ có một đáp án, có bài có nhiều đáp án. Phải liệt kê hết rồi mới kết luận.}
+\end{luuy}
+\begin{center}
+    \fcolorbox{mauchinh}{white}{\parbox{12cm}{\centering\bfseries LIỆT KÊ $\to$ LOẠI TRỪ $\to$ KIỂM TRA}}
+\end{center}
+
+%---------------------------------------------------------
+\subsubsection{GIẢI LAO -- CHẴN ĐỨNG, LẺ NGỒI}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS vận động nhẹ và ôn lại số chẵn, số lẻ. Không chấm điểm.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV đọc nhanh các số: 12, 17, 24, 31, 46, 53, \dots{}
+    \item Số \textbf{chẵn} thì HS \textbf{đứng lên}; số \textbf{lẻ} thì HS \textbf{ngồi xuống}. Ai nhầm thì cười vui rồi chơi tiếp.
+    \item Mẹo cho HS: chỉ cần nhìn chữ số cuối cùng (hàng đơn vị) để biết chẵn hay lẻ.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{THỬ THÁCH 3 -- SỐ NÀO KHÁC NHÓM?}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 18 phút
+        \item HS biết đưa ra lý do để chọn đáp án; hiểu một câu hỏi có thể có nhiều đáp án đúng.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item GV viết bốn số: \textbf{12 \quad 18 \quad 21 \quad 24} và hỏi: \GAloi{Which one doesn't belong? Số nào khác nhóm? Vì sao?}
+    \item HS thảo luận nhóm 3 phút, sau đó mỗi nhóm nói một lựa chọn và lý do theo mẫu: \GAloi{Em chọn số\dots{} vì\dots}
+\end{itemize}
+\begin{vd}
+    \textbf{Các lý do hợp lí (GV chấp nhận mọi cách có lý do đúng):}
+    \begin{itemize}
+        \item Chọn \textbf{21}: vì 21 là số lẻ, ba số còn lại là số chẵn.
+        \item Chọn \textbf{12}: vì 12 là số nhỏ nhất.
+        \item Chọn \textbf{24}: vì 24 là số lớn nhất.
+        \item Chọn \textbf{18}: vì 18 là số duy nhất có chữ số hàng đơn vị lớn hơn 5.
+    \end{itemize}
+\end{vd}
+\begin{luuy}
+    \textbf{Mục đích:} đánh giá \textit{cách lập luận} chứ không chỉ đánh giá đáp án. HS hiểu: một câu hỏi Toán có thể có nhiều câu trả lời đúng, miễn là có lý do hợp lí. \textbf{Thử thách thêm:} nhóm nhanh hãy tự nghĩ thêm một bộ bốn số khác để các bạn tìm “số khác nhóm”.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{THỬ THÁCH 4 -- LỚN NHẤT, NHỎ NHẤT}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 17 phút
+        \item HS tìm chiến lược xếp chữ số để được số lớn nhất, nhỏ nhất, gần một số cho trước.
+    \end{itemize}
+\end{hd}
+Mỗi nhóm nhận 4 thẻ chữ số (mỗi số lập từ 2 thẻ khác nhau):
+\begin{center}\GAthe{1,3,5,8}\end{center}
+\begin{enumerate}
+    \item Lập số lớn nhất và số nhỏ nhất. \textit{(Đáp án: 85 và 13.)}
+    \item Lập \textbf{số chẵn lớn nhất}. \textit{(Đáp án: 58. Vì chỉ có thẻ 8 là chữ số chẵn nên 8 phải đứng ở hàng đơn vị; hàng chục lấy thẻ lớn nhất còn lại là 5.)}
+    \item Lập \textbf{số lẻ nhỏ nhất nhưng lớn hơn 30}. \textit{(Đáp án: 31.)}
+    \item Thử thách: lập số \textbf{gần 50 nhất}. \textit{(Đáp án: 51, hơn 50 là 1 đơn vị.)}
+\end{enumerate}
+\GAmucnho{Câu hỏi GV gợi mở}
+\begin{itemize}
+    \item \GAloi{Vì sao em đặt chữ số này ở hàng chục?}
+    \item \GAloi{Nếu đổi chỗ hai chữ số thì số tăng hay giảm? Vì sao?}
+    \item \GAloi{Có cách nào nhanh hơn thử tất cả không?}
+\end{itemize}
+\begin{luuy}
+    \textbf{Chốt chiến lược:} muốn số \textit{lớn nhất}: chữ số lớn nhất đặt ở hàng chục. Muốn số \textit{nhỏ nhất}: chữ số nhỏ nhất (khác 0) đặt ở hàng chục. Muốn số chẵn hoặc số lẻ: chọn trước chữ số hàng đơn vị, rồi mới chọn hàng chục.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{NHIỆM VỤ NHÓM -- SỐ BÍ MẬT}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item HS hợp tác trong nhóm, làm theo quy trình 5 bước để tìm số bí mật.
+    \end{itemize}
+\end{hd}
+Mỗi nhóm nhận một phong bì “Số bí mật” có các manh mối:
+\begin{enumerate}
+    \item Số bí mật có \textbf{hai chữ số}.
+    \item Nó \textbf{lớn hơn 40}.
+    \item Nó \textbf{nhỏ hơn 70}.
+    \item Nó là \textbf{số lẻ}.
+    \item Chữ số hàng chục \textbf{lớn hơn} chữ số hàng đơn vị \textbf{2 đơn vị}.
+\end{enumerate}
+\begin{center}
+    \fcolorbox{mauchinh}{white}{\parbox{15.5cm}{\centering\bfseries ĐỌC $\to$ LIỆT KÊ $\to$ LOẠI TRỪ $\to$ KIỂM TRA $\to$ GIẢI THÍCH}}
+\end{center}
+\textbf{Vai trò trong nhóm:} Người đọc đọc từng manh mối; Người xếp dùng thẻ số để lập các số có thể; Người kiểm tra thử lại từng số với tất cả manh mối; Người nói trình bày trước lớp.
+
+\begin{vd}
+    \textbf{Đáp án mẫu:} Số lẻ lớn hơn 40, nhỏ hơn 70 có chữ số hàng chục là 4, 5 hoặc 6. Theo manh mối 5: hàng chục 4 thì hàng đơn vị 2 (42 là số chẵn, loại); hàng chục 5 thì hàng đơn vị 3 (53 là số lẻ, nhận); hàng chục 6 thì hàng đơn vị 4 (64 là số chẵn, loại). \textbf{Số bí mật là 53.}
+\end{vd}
+\begin{luuy}
+    GV đi quanh lớp, quan sát cách nhóm suy nghĩ chứ không chỉ ghi nhận đáp án. Cuối hoạt động, mời một nhóm lên trình bày; hỏi các nhóm khác: \GAloi{Em có đồng ý không? Em có cách khác không?}
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{EM LÀ NGƯỜI RA ĐỀ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 5 phút
+        \item HS chuyển từ \textbf{người giải} thành \textbf{người tạo bài toán}.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item Mỗi nhóm chọn một số bí mật và viết 3 -- 5 manh mối để nhóm khác giải.
+    \item \textbf{Thử thách:} dùng \textbf{ít manh mối nhất} nhưng vẫn giúp bạn tìm được \textit{duy nhất} số bí mật.
+    \item Các nhóm đổi đề cho nhau (hoặc GV chọn 1 -- 2 đề hay để cả lớp giải).
+\end{itemize}
+\begin{center}
+    \fcolorbox{mauchinh}{white}{\parbox{8cm}{\centering\bfseries NGƯỜI GIẢI $\to$ NGƯỜI RA ĐỀ}}
+\end{center}
+
+%---------------------------------------------------------
+\subsubsection{LUYỆN TẬP VÀ PHIẾU RA CỬA}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS luyện tập thêm một vài bài trong ngân hàng bài tập; tự đánh giá mức hiểu bài.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item (6 phút) HS làm 2 -- 3 bài chọn từ ngân hàng 20 bài ở mục sau, phù hợp với mức của mình. Những bài còn lại giao làm thêm ở nhà.
+    \item (4 phút) HS làm phiếu ra cửa:
+\end{itemize}
+\begin{tcolorbox}[colback=white,colframe=mauchinh,title={\bfseries PHIẾU RA CỬA}]
+    \textbf{Câu 1.} Tôi là một số có hai chữ số, lớn hơn 40, nhỏ hơn 50 và là số chẵn. Tôi có thể là những số nào? \TTcham[4cm]\\[4pt]
+    Em đã tìm hết các số chưa? Làm sao em biết? \TTcham[8cm]\\[4pt]
+    \textbf{Câu 2.} Hãy thêm \textbf{1 manh mối} để chỉ còn đúng một số. \TTcham[8cm]\\[4pt]
+    \textbf{Câu 3. Tự đánh giá:} \quad $\square$ Em làm được và giải thích được. \quad $\square$ Em làm được khi có giúp đỡ. \quad $\square$ Em cần luyện tập thêm.
+\end{tcolorbox}
+\textit{Đáp án câu 1: 42, 44, 46, 48. Câu 2: ví dụ “chữ số hàng đơn vị lớn hơn 6” thì chỉ còn 48.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{KIẾN THỨC EM CẦN NHỚ}
+\textit{HS ghi vào vở cuối buổi hoặc hoàn thiện ở nhà; phụ huynh theo dõi.}
+\begin{enumerate}
+    \item \textbf{Số và chữ số.} Có 10 chữ số: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Dùng các chữ số để viết số. Ví dụ: số 47 có hai chữ số là 4 và 7.
+    \item \textbf{Hàng chục -- hàng đơn vị.} Trong số 47: chữ số 4 ở hàng chục (giá trị 40); chữ số 7 ở hàng đơn vị (giá trị 7). \quad $47 = 40 + 7 = 4$ chục $+\ 7$ đơn vị.
+    \item \textbf{So sánh hai số có hai chữ số.} Bước 1: so sánh hàng chục. Bước 2: nếu hàng chục bằng nhau thì so sánh hàng đơn vị. Ví dụ: $47 > 39$ vì 4 chục $>$ 3 chục; $47 < 49$ vì cùng 4 chục nhưng $7 < 9$.
+    \item \textbf{Số chẵn -- số lẻ.} Số có chữ số tận cùng là 0, 2, 4, 6, 8 là \textbf{số chẵn} (even). Số có chữ số tận cùng là 1, 3, 5, 7, 9 là \textbf{số lẻ} (odd). Ví dụ: 36 là số chẵn; 47 là số lẻ.
+    \item \textbf{Tìm số bằng manh mối.} \textbf{ĐỌC $\to$ LIỆT KÊ $\to$ LOẠI TRỪ $\to$ KIỂM TRA $\to$ KẾT LUẬN.}\\
+    Ví dụ: số lớn hơn 40, nhỏ hơn 50 và là số chẵn có thể là 42, 44, 46, 48. Nếu thêm “chữ số hàng đơn vị lớn hơn 6” thì số bí mật là 48.
+\end{enumerate}
+\begin{center}
+    \fcolorbox{mauchinh}{white}{\parbox{14cm}{\centering\bfseries TITAN THINKING TIP\\ KHÔNG ĐOÁN BỪA. HÃY DÙNG MANH MỐI ĐỂ LOẠI TRỪ.}}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{NGÂN HÀNG 20 BÀI LUYỆN TẬP NÂNG CAO}
+\textit{GV chọn 8 -- 12 bài tùy lớp; các bài còn lại dùng làm thử thách hoặc bài tập về nhà. Trọng tâm không phải làm hết bằng mọi giá mà là \textbf{giải thích chiến lược và kiểm tra đáp án đầy đủ}.}
+
+\GAmucnho{Mức A -- Khởi động (Bài 1 -- 5)}
+\GAbai{1}Dùng hai chữ số khác nhau trong các chữ số 2, 5, 7 để lập số có hai chữ số. Có bao nhiêu số lớn hơn 50? Viết tất cả các số đó.
+\GAbai{2}Một số có hai chữ số, lớn hơn 40, nhỏ hơn 60 và là số chẵn. Chữ số hàng đơn vị lớn hơn chữ số hàng chục. Số đó có thể là những số nào?
+\GAbai{3}Điền chữ số thích hợp vào ô trống: $3\GAo > 36$ và $3\GAo$ là số lẻ. Có bao nhiêu cách điền?
+\GAbai{4}Từ các thẻ 1, 4, 8, chọn hai thẻ khác nhau để lập số có hai chữ số. Hiệu giữa số lớn nhất và số nhỏ nhất lập được là bao nhiêu?
+\GAbai{5}Có bao nhiêu số có hai chữ số mà chữ số hàng chục là 6 và chữ số hàng đơn vị nhỏ hơn 5?
+
+\GAmucnho{Mức B -- Suy luận và loại trừ (Bài 6 -- 10)}
+\GAbai{6}\textbf{Số bí mật.} Số bí mật lớn hơn 30 và nhỏ hơn 70. Nó là số lẻ. Chữ số hàng chục lớn hơn chữ số hàng đơn vị 2 đơn vị. Tìm tất cả số có thể có.
+\GAbai{7}An viết một số có hai chữ số. Khi đổi chỗ hai chữ số, số mới lớn hơn số cũ. Điều nào \textbf{chắc chắn} đúng?\\
+A. Hai chữ số bằng nhau. \quad B. Hàng đơn vị ban đầu lớn hơn hàng chục.\\
+C. Số ban đầu là số chẵn. \quad D. Số ban đầu lớn hơn 50.\\
+Đáp án em chọn: \TTcham[2cm]\ Vì: \TTcham[8cm]
+\GAbai{8}Ba bạn cùng nghĩ về một số. Minh nói: “Số đó lớn hơn 45.” Lan nói: “Số đó nhỏ hơn 50.” Nam nói: “Số đó là số chẵn.” Hãy tìm tất cả số thỏa cả ba lời nói.
+\GAbai{9}Một số có hai chữ số. Tổng hai chữ số bằng 9. Chữ số hàng chục lớn hơn chữ số hàng đơn vị. Hãy tìm tất cả các số có thể có.
+\GAbai{10}Trong các số 24, 32, 42, 48, số nào “khác nhóm”? Hãy tìm \textbf{ít nhất hai cách} chọn khác nhau và giải thích tiêu chí của em.
+
+\GAmucnho{Mức C -- Thử thách kiểu Kangaroo (Bài 11 -- 15)}
+\GAbai{11}Kanga che một số có hai chữ số bằng hai hình $\heartsuit\triangle$. Hai hình khác nhau là hai chữ số khác nhau ($\heartsuit$ ở hàng chục). Biết số đó lớn hơn 50, nhỏ hơn 60 và là số chẵn. Hình $\triangle$ có thể là những chữ số nào?
+\GAbai{12}Viết các số 19, 28, 37, 46 theo thứ tự. Em nhận thấy tổng hai chữ số của mỗi số đều bằng nhau. Các số tiếp theo lớn hơn 46 nhưng nhỏ hơn 70 và có cùng tính chất đó. Có bao nhiêu số như vậy?
+\GAbai{13}Có 5 thẻ ghi 0, 2, 4, 6, 8. Chọn hai thẻ khác nhau để lập số có hai chữ số. Có bao nhiêu số lớn hơn 50?
+\GAbai{14}Một máy đổi số làm theo quy tắc: đổi chỗ chữ số hàng chục và hàng đơn vị. Máy nhận số 27 thì cho ra 72. Trong các số 18, 33, 45, 61, 72, có bao nhiêu số trở nên \textbf{nhỏ hơn} sau khi qua máy?
+\GAbai{15}Ba số khác nhau đều nằm giữa 40 và 50. Tổng các chữ số hàng đơn vị của ba số là 12. Hãy tìm \textbf{một} bộ ba số thỏa mãn. Em có thể tìm thêm bộ khác không?
+
+\GAmucnho{Mức D -- Thử thách Olympiad TITAN (Bài 16 -- 20)}
+\GAbai{16}Số bí mật có hai chữ số. Nếu tăng chữ số hàng đơn vị thêm 2 thì được một số có hai chữ số giống nhau. Số bí mật là số lẻ và lớn hơn 50. Tìm tất cả các số bí mật có thể có.
+\GAbai{17}Dùng cả bốn thẻ 1, 3, 5, 7 (mỗi thẻ đúng một lần) để lập \textbf{hai} số có hai chữ số. Hãy lập sao cho hiệu giữa số lớn và số nhỏ là \textbf{lớn nhất}. Hiệu đó bằng bao nhiêu?
+\GAbai{18}Có bao nhiêu số có hai chữ số thỏa mãn đồng thời: là số chẵn; hai chữ số khác nhau; tổng hai chữ số bằng 8? Viết tất cả các số đó.
+\GAbai{19}Một số có hai chữ số. Nếu thêm 1 vào chữ số hàng chục và bớt 1 ở chữ số hàng đơn vị thì giá trị của số tăng lên 9. Điều này có luôn đúng với mọi số mà phép thay đổi thực hiện được không? Hãy thử ít nhất 3 ví dụ rồi giải thích.
+\GAbai{20*}\textbf{Thử thách ít manh mối nhất.} GV chọn một số bí mật từ 10 đến 99. Em được dùng các loại manh mối: lớn hơn/nhỏ hơn, chẵn/lẻ, chữ số hàng chục, chữ số hàng đơn vị, tổng hai chữ số. Hãy viết \textbf{ít manh mối nhất có thể} để bạn chắc chắn tìm được duy nhất số \textbf{64}. Sau đó giải thích vì sao không thể bỏ manh mối nào trong bộ của em.
+
+\begin{luuy}
+    \textbf{Gợi ý tổ chức:} Bài 1 -- 5 làm nhanh cá nhân; Bài 6 -- 10 trao đổi cặp đôi; Bài 11 -- 15 thi theo nhóm; Bài 16 -- 20 dành cho HS hoàn thành sớm hoặc bài tập về nhà nâng cao.
+\end{luuy}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{ĐÁP ÁN VÀ GỢI Ý CHO GIÁO VIÊN}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}p{1.3cm}|p{4.3cm}|p{10.8cm}|}
+    \hline
+    \textbf{Bài} & \textbf{Đáp án} & \textbf{Gợi ý} \\ \hline
+    1 & 4 số: 52, 57, 72, 75 & Các số lập được: 25, 27, 52, 57, 72, 75. \\ \hline
+    2 & 46, 48, 56, 58 & Hàng chục 4: hàng đơn vị chẵn lớn hơn 4 là 6, 8. Hàng chục 5: hàng đơn vị chẵn lớn hơn 5 là 6, 8. \\ \hline
+    3 & 2 cách: 37, 39 & Số lẻ lớn hơn 36 có hàng chục là 3: 37, 39. \\ \hline
+    4 & 70 & Các số: 14, 18, 41, 48, 81, 84. Lớn nhất 84, nhỏ nhất 14; $84 - 14 = 70$. \\ \hline
+    5 & 5 số: 60, 61, 62, 63, 64 & Hàng đơn vị là 0, 1, 2, 3, 4. \\ \hline
+    6 & 31 và 53 & Hàng chục 3: 31 (lẻ, nhận). Hàng chục 4: 42 (chẵn, loại). Hàng chục 5: 53 (nhận). Hàng chục 6: 64 (chẵn, loại). \\ \hline
+    7 & Đáp án B & Số mới lớn hơn khi hàng đơn vị cũ lớn hơn hàng chục cũ. Ví dụ 38 đổi thành 83. A, C, D đều có thể sai (ví dụ 27, 38). \\ \hline
+    8 & 46, 48 & Lớn hơn 45 và nhỏ hơn 50: 46, 47, 48, 49; chọn số chẵn. \\ \hline
+    9 & 5 số: 54, 63, 72, 81, 90 & Tổng 9 và hàng chục lớn hơn hàng đơn vị. \\ \hline
+    10 & Có nhiều đáp án & Ví dụ: 32 (hàng chục là 3, các số kia hàng chục là 2, 4, 4); 48 (số lớn nhất); 24 (số nhỏ nhất); 24 và 42 đảo chữ số của nhau. \\ \hline
+    11 & 2, 4, 6, 8 & Số có dạng $5\triangle$, chẵn, lớn hơn 50 nên $\triangle \neq 0$. \\ \hline
+    12 & 2 số: 55, 64 & Tổng hai chữ số bằng 10. Số tiếp theo sau 46: 55, 64 (73 lớn hơn 70). \\ \hline
+    13 & 8 số & Hàng chục 6: 60, 62, 64, 68 (4 số). Hàng chục 8: 80, 82, 84, 86 (4 số). \\ \hline
+    14 & 2 số: 61, 72 & 18 $\to$ 81; 33 $\to$ 33; 45 $\to$ 54; 61 $\to$ 16; 72 $\to$ 27. \\ \hline
+    15 & Ví dụ: 41, 43, 48 & Chọn 3 chữ số khác nhau (từ 1 đến 9) có tổng 12. Có 7 bộ: (1,2,9), (1,3,8), (1,4,7), (1,5,6), (2,3,7), (2,4,6), (3,4,5). \\ \hline
+    16 & 53, 75, 97 & Hàng chục hơn hàng đơn vị 2 đơn vị và số lẻ. 31 loại vì không lớn hơn 50. \\ \hline
+    17 & 62 & Hai số 75 và 13: $75 - 13 = 62$. Số lớn có hàng chục 7, số nhỏ hàng chục 1; hai thẻ còn lại 5 và 3: số lớn lấy 5, số nhỏ lấy 3. \\ \hline
+    18 & 3 số: 26, 62, 80 & Các cặp chữ số có tổng 8: (0,8), (1,7), (2,6), (3,5), (4,4). Loại 71, 17, 53, 35 (số lẻ) và 44 (hai chữ số giống nhau). \\ \hline
+    19 & Luôn đúng & Hàng chục tăng 1 chục (tăng 10), hàng đơn vị giảm 1: $10 - 1 = 9$. Ví dụ: 25 $\to$ 34; 47 $\to$ 56; 61 $\to$ 70. \\ \hline
+    20* & Ví dụ: “lớn hơn 63” và “nhỏ hơn 65” & Chỉ cần 2 manh mối. Bỏ một manh mối thì còn nhiều số (ví dụ chỉ “lớn hơn 63” thì còn 64, 65, \dots, 99). Có cách khác: “chữ số hàng chục là 6” và “chữ số hàng đơn vị là 4”. \\ \hline
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{PHÂN HÓA HỌC SINH}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\bfseries}p{3cm}|p{13.6cm}|}
+    \hline
+    HỖ TRỢ & Dùng bảng số 1 -- 100, thẻ số, que tính, danh sách các số ứng viên; giảm bớt số manh mối (còn 2 -- 3 manh mối). \\ \hline
+    CƠ BẢN & Lập số, so sánh số, tìm số với 3 -- 4 manh mối và nói được cách làm. \\ \hline
+    NÂNG CAO & Tìm tất cả đáp án; chứng minh đã tìm đủ; tự ra đề; tìm manh mối thừa; dùng ít manh mối nhất. \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Nguyên tắc:} HS mạnh cần bài toán \textbf{sâu hơn}, không chỉ \textbf{nhiều bài hơn}.
+
+\subsection{ĐÁNH GIÁ TRONG BUỔI HỌC}
+\GAmucnho{Bảng quan sát nhanh (GV đánh dấu trong lúc dạy)}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{8.2cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+    \hline
+    \textbf{Năng lực} & \centering $\circ$ & \centering $\triangle$ & \centering $\checkmark$ & \centering\arraybackslash $\star$ \\ \hline
+    Hiểu cấu tạo số & & & & \\ \hline
+    So sánh số & & & & \\ \hline
+    Dùng manh mối & & & & \\ \hline
+    Loại trừ các khả năng & & & & \\ \hline
+    Kiểm tra đáp án & & & & \\ \hline
+    Giải thích lập luận & & & & \\ \hline
+    Hợp tác nhóm & & & & \\ \hline
+\end{tabular}
+\end{center}
+$\circ$ Chưa thể hiện \quad $\triangle$ Cần hỗ trợ \quad $\checkmark$ Tự làm được \quad $\star$ Vượt yêu cầu
+
+\GAmucnho{Bảng mức độ năng lực}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|p{2.6cm}|p{3.5cm}|p{3.5cm}|p{3.6cm}|p{3.4cm}|}
+    \hline
+    \textbf{Năng lực} & \textbf{1. Bắt đầu} & \textbf{2. Đang tiến bộ} & \textbf{3. Thành thạo} & \textbf{4. Xuất sắc} \\ \hline
+    Cảm nhận số & Nhận biết số & Hiểu chục -- đơn vị & Linh hoạt khi tạo số & Viết số nhiều cách \\ \hline
+    Suy luận & Đoán & Dùng một manh mối & Kết hợp nhiều manh mối & Loại trừ có hệ thống \\ \hline
+    Giải toán & Cần hướng dẫn & Thử khi có gợi ý & Tự chọn cách làm & Chọn cách làm tối ưu \\ \hline
+    Kiểm tra & Chưa kiểm tra & Kiểm tra khi được nhắc & Chủ động kiểm tra & Chứng minh đã tìm đủ \\ \hline
+    Trình bày & Chỉ nêu đáp án & Giải thích ngắn & Giải thích rõ & Phản biện, đặt câu hỏi \\ \hline
+    Hợp tác & Ít tham gia & Tham gia khi được giao & Hợp tác tốt & Hỗ trợ, dẫn dắt nhóm \\ \hline
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{THỬ THÁCH TẠI NHÀ -- DÀNH CHO PHỤ HUYNH}
+\textbf{Hôm nay con học gì?} Con học cấu tạo của số (hàng chục -- hàng đơn vị), so sánh số, số chẵn -- số lẻ và dùng manh mối để tìm số. Quan trọng nhất, con được luyện quy trình: \textbf{LIỆT KÊ $\to$ LOẠI TRỪ $\to$ KIỂM TRA $\to$ GIẢI THÍCH}.
+
+Phụ huynh có thể hỏi con: \GAloi{Làm sao con biết?}, \GAloi{Có cách nào khác không?}, \GAloi{Con đã kiểm tra đáp án chưa?} thay vì chỉ hỏi \GAloi{Đáp án là bao nhiêu?}
+
+\GAmucnho{Bài tập về nhà: SECRET NUMBER AT HOME}
+Em chọn một số từ 10 đến 99. Viết 4 manh mối để bố mẹ tìm số đó.\\[3pt]
+Số bí mật của em: \TTcham[3cm] \hfill Bố mẹ cần: \TTcham[1.5cm] manh mối.\\[3pt]
+\textbf{Thử thách:} Em có thể dùng \textbf{ít manh mối hơn} mà bố mẹ vẫn tìm được chính xác số của em không?
+
+\subsection{GHI CHÚ SAU BUỔI DẠY -- DÀNH CHO GIÁO VIÊN}
+\begin{enumerate}
+    \item Học sinh cần hỗ trợ thêm: \TTcham[9.5cm]
+    \item Học sinh có chiến lược nổi bật: \TTcham[8.5cm]
+    \item Lỗi, quan niệm sai phổ biến: \TTcham[8.8cm]
+    \item Hoạt động hiệu quả nhất: \TTcham[9.3cm]
+    \item Điều chỉnh cho buổi tiếp theo: \TTcham[8.2cm]
+\end{enumerate}
+
+\begin{center}
+    \fcolorbox{mauchinh}{white}{\parbox{14cm}{\centering\bfseries ĐẦU RA BUỔI 2: ĐOÁN $\to$ LIỆT KÊ $\to$ DÙNG MANH MỐI $\to$ LOẠI TRỪ $\to$ KIỂM TRA $\to$ GIẢI THÍCH\\[3pt]
+    \textit{“Em không cần đoán bừa. Em có thể dùng manh mối để tìm ra đáp án.”}}}
+\end{center}
+
+\begin{center}
+       \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
+\end{document}
