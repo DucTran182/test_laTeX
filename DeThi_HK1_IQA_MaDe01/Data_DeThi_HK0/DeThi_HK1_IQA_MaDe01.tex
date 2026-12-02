@@ -1,0 +1,343 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+%=========================================================
+% TĐ_DeThi_IQA_HK1_MaDe01
+% Đánh giá năng lực cuối học kỳ 1 - Phát triển tư duy cấp độ A (30 phút, 15 câu)
+% Bản đã phản biện và chỉnh sửa từ đề gốc (xem PhanBien_DapAn_MaDe01.md cùng cấp với thư mục này)
+% File chỉ chứa nội dung (subfile) cho main.tex của bạn; toàn bộ hình vẽ bằng TikZ, không cần file ảnh.
+% Mỗi trang của đề được ngắt bằng \newpage (Câu 4, Câu 9, Câu 14 bắt đầu trang mới) -> đề gồm 4 trang.
+%
+% ĐÁP ÁN: 1C 2B 3A 4D 5C 6B | 7: 11, 15; 12, 6 | 8: 7, 8, 9, 6
+%   9: 9+7=16 (hoặc 7+9=16); 16-9=7 (hoặc 16-7=9) | 10: 9+5=14 | 11: 16-7=9
+%   12a: 17; 12b: 8 | 13: 5; 3 | 14a: 15; 14b: 10 | 15a: 8; 15b: 2+4+6+8-3=17
+%=========================================================
+
+%---------- Lệnh dùng riêng cho đề (tiền tố DE; \providecommand + \renewcommand để luôn dùng bản này) ----------
+\providecommand{\faEdit}{}% phòng khi chưa có fontawesome5
+\definecolor{DEtim}{RGB}{128,0,128}
+\definecolor{DEcam}{RGB}{255,102,0}
+\tikzset{DEo/.style={draw,thick,rounded corners=3pt,minimum size=0.6cm,inner sep=0pt}}
+% Bộ đếm câu
+\makeatletter
+\@ifundefined{c@DEcau}{\newcounter{DEcau}}{}
+\makeatother
+\setcounter{DEcau}{0}
+% Đầu mỗi câu: \DEcau (số câu tự tăng)
+\providecommand{\DEcau}{}\renewcommand{\DEcau}{\par\addvspace{7pt}\noindent\stepcounter{DEcau}{\color{DEtim}\bfseries Câu \theDEcau.}\ }
+% Chèn hình căn giữa, dính liền với đề bài phía trên (không bị tách trang)
+\providecommand{\DEhinh}{}\renewcommand{\DEhinh}[1]{\par\nopagebreak\vspace{4pt}\nopagebreak{\centering #1\par}\vspace{2pt}}
+% Chữ cái khoanh tròn: \DEkhoanh{A}
+\providecommand{\DEkhoanh}{}\renewcommand{\DEkhoanh}[1]{\tikz[baseline=(c.base)]\node[draw,circle,inner sep=0.8pt,font=\bfseries\small,text=mauchinh,draw=mauchinh] (c) {#1};}
+% Phương án trắc nghiệm: mỗi phương án nằm trong một cột rộng cố định để A, B, C, D thẳng hàng
+\providecommand{\DEchonbon}{}\renewcommand{\DEchonbon}[4]{\par\nopagebreak\noindent%
+  \makebox[0.25\linewidth][l]{\DEkhoanh{A}\,#1}%
+  \makebox[0.25\linewidth][l]{\DEkhoanh{B}\,#2}%
+  \makebox[0.25\linewidth][l]{\DEkhoanh{C}\,#3}%
+  \makebox[0.25\linewidth][l]{\DEkhoanh{D}\,#4}\par}
+\providecommand{\DEchonhai}{}\renewcommand{\DEchonhai}[4]{\par\nopagebreak\noindent%
+  \makebox[0.5\linewidth][l]{\DEkhoanh{A}\,#1}\makebox[0.5\linewidth][l]{\DEkhoanh{B}\,#2}\par\vspace{3pt}\nopagebreak\noindent%
+  \makebox[0.5\linewidth][l]{\DEkhoanh{C}\,#3}\makebox[0.5\linewidth][l]{\DEkhoanh{D}\,#4}\par}
+% Dòng "Phép tính" và "Đáp số" (tham số = đơn vị in sẵn, có thể để trống)
+\providecommand{\DEphep}{}\renewcommand{\DEphep}{\par\noindent Phép tính: \dotfill\par}
+\providecommand{\DEdapso}{}\renewcommand{\DEdapso}[1]{\par\vspace{5pt}\noindent\hspace*{1cm}{\bfseries\faEdit\ Đáp số:}\ \dotfill\ #1\par}
+% Ô vuông để học sinh điền số (dùng trong dòng chữ)
+\providecommand{\DEovuong}{}\renewcommand{\DEovuong}{\fbox{\rule{0pt}{0.55cm}\hspace{0.65cm}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      TRANG 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+{\centering
+  {\bfseries\LARGE ĐÁNH GIÁ NĂNG LỰC CUỐI HỌC KỲ 1}\\[4pt]
+  {\bfseries\Large PHÁT TRIỂN TƯ DUY CẤP ĐỘ A}\\[4pt]
+  {\bfseries\Large NĂM HỌC: 2026 -- 2027}\\[4pt]
+  {\bfseries\large Thời gian làm bài:} {\color{blue}\bfseries\large 30 phút} \textit{(không tính thời gian phát đề)}\par}
+\vspace{8pt}
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+  \vspace{4pt}
+  \noindent\textbf{Họ tên HS:}\,\makebox[5.6cm]{\dotfill}\hspace{0.6cm}\textbf{Lớp:}\,\makebox[2.6cm]{\dotfill}\hspace{0.6cm}\textbf{Ngày:}\,\makebox[2.6cm]{\dotfill}\par\vspace{8pt}
+  \noindent\textbf{Điểm và nhận xét:}\par\vspace{9pt}
+  \noindent\dotfill\par\vspace{9pt}
+  \noindent\dotfill\par\vspace{4pt}
+\end{minipage}}
+\vspace{10pt}
+
+\noindent\colorbox{black}{\color{white}\bfseries\Large\ MÃ ĐỀ 01\ }\ {\itshape (Đề thi gồm 4 trang)}
+
+%---------------------------------------------------------
+% Câu 1: đổi "khác nhóm" thành "khác loại" và dùng cùng một màu để không có dấu hiệu khác (màu sắc) gây tranh cãi
+\DEcau Quan sát 4 hình dưới đây. Hình nào \textbf{khác loại} (khác dạng hình) với ba hình còn lại?
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\l in {0/A,2.6/B,5.2/C,7.8/D}{
+    \draw[rounded corners=7pt,draw=mauchinh!60,fill=mauchinh!6] (\x,0) rectangle ++(2,2);
+    \node[font=\bfseries] at (\x+1,-0.4) {Hình \l};}
+  \draw[thick,draw=blue!70!black,fill=cyan!35] (0.35,0.4)--(1.65,0.4)--(1,1.6)--cycle;
+  \draw[thick,draw=blue!70!black,fill=cyan!35] (2.95,0.4)--(4.25,0.4)--(2.95,1.6)--cycle;
+  \draw[thick,draw=blue!70!black,fill=cyan!35] (5.6,0.4) rectangle (6.8,1.6);
+  \draw[thick,draw=blue!70!black,fill=cyan!35] (8.15,1.6)--(9.45,1.6)--(8.8,0.4)--cycle;
+\end{tikzpicture}}
+\vspace{4pt}
+\DEchonbon{Hình A.}{Hình B.}{Hình C.}{Hình D.}
+
+%---------------------------------------------------------
+% Câu 2: 6 chục 4 đơn vị = 64 (đáp án B)
+\DEcau Quan sát các khối lập phương bên dưới. Số được tạo thành gồm mấy chục và mấy đơn vị?
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \c in {1,...,6}{\foreach \r in {0,...,9}{%
+    \draw[fill=yellow!85!orange,draw=orange!60!black,thin] (0.62*\c,0.3*\r) rectangle ++(0.36,0.3);}}
+  \foreach \r in {0,...,3}{%
+    \draw[fill=cyan!40,draw=blue!70!black,thin] (6.2,0.4*\r) rectangle ++(0.34,0.34);}
+\end{tikzpicture}}
+\vspace{4pt}
+\DEchonhai{4 chục và 6 đơn vị.}{6 chục và 4 đơn vị.}{6 chục và 6 đơn vị.}{6 chục và 0 đơn vị.}
+
+%---------------------------------------------------------
+% Câu 3: vẽ lại 7 quả dâu không chồng lên nhau (đáp án A: 7 + 0)
+\DEcau Quan sát hình vẽ hai đĩa dâu tây bên dưới. Phép tính nào có kết quả bằng \textbf{tổng số quả} dâu tây trên cả hai đĩa?
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  % đĩa 1 có 7 quả dâu
+  \draw[thick,fill=gray!12] (0,0) ellipse (2.5 and 1);
+  \draw[thin,fill=white] (0,0.04) ellipse (2.05 and 0.72);
+  \foreach \x/\y in {-1.35/0.28,-0.45/0.28,0.45/0.28,1.35/0.28,-0.9/-0.22,0/-0.22,0.9/-0.22}{
+    \draw[draw=red!50!black,fill=red!80!black] (\x,\y+0.24) .. controls (\x+0.3,\y+0.24) and (\x+0.28,\y-0.18) .. (\x,\y-0.26)
+      .. controls (\x-0.28,\y-0.18) and (\x-0.3,\y+0.24) .. (\x,\y+0.24);
+    \fill[green!50!black] (\x,\y+0.26) ellipse (0.16 and 0.06);
+    \fill[yellow!80] (\x-0.1,\y+0.06) circle (0.025) (\x+0.1,\y+0.06) circle (0.025) (\x,\y-0.06) circle (0.025) (\x-0.08,\y-0.15) circle (0.025) (\x+0.08,\y-0.15) circle (0.025);}
+  \node[font=\Huge,text=blue!70!black] at (3.4,0) {$+$};
+  % đĩa 2 trống
+  \draw[thick,fill=gray!12] (6.8,0) ellipse (2.5 and 1);
+  \draw[thin,fill=white] (6.8,0.04) ellipse (2.05 and 0.72);
+\end{tikzpicture}}
+\vspace{4pt}
+\DEchonbon{$7+0$.}{$6+0$.}{$7-7$.}{$8-0$.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      TRANG 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Câu 4: vẽ lại đồng hồ (kim giờ ngắn - dày - đỏ, kim phút dài - mảnh - xanh); đáp án D (4 giờ đúng)
+% A: 8 giờ; B: kim giờ ở số 12, kim phút ở số 4 (12 giờ 20 phút - lỗi hay gặp là đọc đảo hai kim); C: 5 giờ; D: 4 giờ
+\DEcau Vào buổi chiều, bạn Bi đi đá bóng cùng các bạn lúc \textbf{4 giờ đúng}. Đồng hồ nào dưới đây chỉ đúng giờ bạn Bi đi đá bóng?
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\l/\h/\m in {0/A/8/0,3.4/B/12/20,6.8/C/5/0,10.2/D/4/0}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[very thick,draw=mauchinh,fill=white] (0,0) circle (1.35);
+      \foreach \t in {0,...,59}{\draw[gray] ({90-6*\t}:1.2)--({90-6*\t}:1.26);}
+      \foreach \n in {1,...,12}{\draw[thick] ({90-30*\n}:1.1)--({90-30*\n}:1.26);
+        \node[font=\footnotesize\bfseries] at ({90-30*\n}:0.92) {\n};}
+      \pgfmathsetmacro{\gh}{90-(30*\h+0.5*\m)}
+      \pgfmathsetmacro{\gm}{90-6*\m}
+      \draw[-{Stealth[length=2.2mm]},line width=1.8pt,red!80!black] (0,0)--(\gh:0.55);
+      \draw[-{Stealth[length=2mm]},line width=1pt,blue!80!black] (0,0)--(\gm:0.88);
+      \fill (0,0) circle (0.05);
+      \node[font=\bfseries] at (0,-1.75) {Đồng hồ \l};
+    \end{scope}}
+\end{tikzpicture}}
+\vspace{4pt}
+\DEchonbon{Đồng hồ A.}{Đồng hồ B.}{Đồng hồ C.}{Đồng hồ D.}
+
+%---------------------------------------------------------
+% Câu 5: bỏ "bạn Gấu Bông đang cầm" (hình không có gấu bông); đáp án C (19 và 18)
+\DEcau Có 4 quả bóng bay ghi các số như hình bên dưới. Em hãy tìm số \textbf{lớn nhất} và số \textbf{liền trước} của số đó.
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\n/\c in {0/14/pink,2.2/19/cyan,4.4/12/yellow,6.6/17/green}{
+    \draw[thick,fill=\c!45] (\x,0) ellipse (0.55 and 0.7);
+    \draw[thick,fill=\c!45] (\x-0.07,-0.7)--(\x+0.07,-0.7)--(\x,-0.78)--cycle;
+    \draw[thin,gray] (\x,-0.78) .. controls (\x-0.25,-1.0) and (\x+0.25,-1.15) .. (\x,-1.5);
+    \node[font=\large\bfseries] at (\x,0) {\n};}
+\end{tikzpicture}}
+\vspace{2pt}
+\DEchonbon{17 và 16.}{19 và 20.}{19 và 18.}{14 và 13.}
+
+%---------------------------------------------------------
+% Câu 6: sửa sơ đồ để cùng một ký hiệu luôn cùng một số: ô vuông □ = số còn lại của 6 (5), hình tròn ○ = kết quả "gộp" (10)
+% Dòng cuối viết "○ + □ = 15" (10 + 5) thay cho "□ + ○" như đề gốc (khi đó □ vừa là 5 vừa là 10)
+\DEcau Để tính nhanh phép cộng $9+6$ bằng cách gộp cho tròn 10 như sơ đồ bên dưới, em cần điền hai số nào vào ô vuông \,$\square$\, và hình tròn \,$\bigcirc$\,?
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[thick,rounded corners=10pt,draw=cyan!60!blue,fill=cyan!8] (-3.1,-2.25) rectangle (3.1,1.0);
+  \node[font=\Large\bfseries,text=blue!70!black] at (-1.6,0.55) {9};
+  \node[font=\Large,text=blue!70!black] at (-0.7,0.55) {$+$};
+  \node[font=\Large\bfseries,text=blue!70!black] at (0.4,0.55) {6};
+  \node[font=\Large,text=blue!70!black] at (1.8,0.55) {$=\ 15$};
+  \draw (0.4,0.3)--(-0.1,-0.25) (0.4,0.3)--(0.9,-0.25);
+  \node[font=\large\bfseries,text=blue!70!black] at (-0.1,-0.5) {1};
+  \node[DEo,draw=red!70!black,minimum size=0.65cm] at (0.9,-0.5) {};
+  \draw[dashed,gray] (-2.8,-1.0)--(2.8,-1.0);
+  \node[anchor=west] at (-2.7,-1.4) {\bfseries Gộp:\ \normalfont $9+1=10$};
+  \node[anchor=west] at (-2.7,-1.95) {\bfseries Cộng tiếp:};
+  \draw[thick,green!50!black] (0.35,-1.95) circle (0.3);
+  \node at (0.95,-1.95) {$+$};
+  \node[DEo,draw=red!70!black,minimum size=0.6cm] at (1.55,-1.95) {};
+  \node[anchor=west] at (1.95,-1.95) {$=15$};
+\end{tikzpicture}}
+\vspace{4pt}
+\DEchonhai{$\square=4$ và $\bigcirc=11$.}{$\square=5$ và $\bigcirc=10$.}{$\square=6$ và $\bigcirc=9$.}{$\square=5$ và $\bigcirc=15$.}
+
+%---------------------------------------------------------
+% Câu 7: đáp án hàng 1: 11, 15 (cách 2); hàng 2: 12, 6 (cách 3)
+\DEcau Điền số thích hợp vào các toa tàu còn trống theo đúng quy luật cách đều:
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  % tàu 1
+  \begin{scope}[shift={(0,1.7)}]
+    \draw[thick,rounded corners=3pt,fill=red!65] (0,0.2) rectangle (1.2,1.0);
+    \draw[thick,fill=yellow!60] (0.15,1.0) rectangle (0.4,1.25);
+    \draw[thick,fill=blue!50] (0.55,1.0) rectangle (0.95,1.3);
+    \foreach \x/\n/\c in {1.5/7/pink!60,2.9/9/green!35,4.3/{\ }/cyan!30,5.7/13/pink!40,7.1/{\ }/orange!35}{
+      \draw[thick] (\x-0.3,0.55)--(\x,0.55);
+      \draw[thick,rounded corners=4pt,fill=\c] (\x,0.2) rectangle ++(1.1,0.8);
+      \node[font=\large\bfseries] at (\x+0.55,0.6) {\n};
+      \draw[thick,fill=gray!70] (\x+0.3,0.2) circle (0.14) (\x+0.8,0.2) circle (0.14);}
+    \draw[thick,fill=gray!70] (0.3,0.2) circle (0.15) (0.9,0.2) circle (0.15);
+  \end{scope}
+  % tàu 2
+  \begin{scope}
+    \draw[thick,rounded corners=3pt,fill=teal!65] (0,0.2) rectangle (1.2,1.0);
+    \draw[thick,fill=yellow!60] (0.15,1.0) rectangle (0.4,1.25);
+    \draw[thick,fill=orange!60] (0.55,1.0) rectangle (0.95,1.3);
+    \foreach \x/\n/\c in {1.5/18/pink!40,2.9/15/yellow!45,4.3/{\ }/green!35,5.7/9/orange!35,7.1/{\ }/cyan!30}{
+      \draw[thick] (\x-0.3,0.55)--(\x,0.55);
+      \draw[thick,rounded corners=4pt,fill=\c] (\x,0.2) rectangle ++(1.1,0.8);
+      \node[font=\large\bfseries] at (\x+0.55,0.6) {\n};
+      \draw[thick,fill=gray!70] (\x+0.3,0.2) circle (0.14) (\x+0.8,0.2) circle (0.14);}
+    \draw[thick,fill=gray!70] (0.3,0.2) circle (0.15) (0.9,0.2) circle (0.15);
+  \end{scope}
+\end{tikzpicture}}
+
+%---------------------------------------------------------
+% Câu 8: đáp án 7, 8, 9, 6
+\DEcau Điền số còn thiếu vào mỗi ô trống sau cho đúng:
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[draw=red!50,fill=red!5,rounded corners=8pt,thick,minimum width=5.2cm,minimum height=1.25cm,font=\Large] at (0,0) {$8+$\;\DEovuong\;$=15$};
+  \node[draw=orange!70,fill=yellow!15,rounded corners=8pt,thick,minimum width=5.2cm,minimum height=1.25cm,font=\Large] at (6.2,0) {\DEovuong\;$+6=14$};
+  \node[draw=green!50!black,fill=green!5,rounded corners=8pt,thick,minimum width=5.2cm,minimum height=1.25cm,font=\Large] at (0,-1.7) {$5+$\;\DEovuong\;$=14$};
+  \node[draw=blue!60,fill=cyan!8,rounded corners=8pt,thick,minimum width=5.2cm,minimum height=1.25cm,font=\Large] at (6.2,-1.7) {\DEovuong\;$+7=13$};
+\end{tikzpicture}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      TRANG 3
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Câu 9: nói rõ "1 phép cộng và 1 phép trừ", dấu trừ dùng "−" như các câu khác; chấp nhận 9+7 hoặc 7+9, 16−9 hoặc 16−7
+\DEcau Em hãy sử dụng 3 số trên mái nhà để viết thành 1 phép cộng và 1 phép trừ đúng vào các ô trống bên dưới:
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[fill=DEcam,draw=DEcam!70!black,thick] (-3.1,0) -- (0,2.1) -- (3.1,0) -- cycle;
+  \node[font=\Large\bfseries,text=white] at (0,1.0) {16};
+  \node[font=\Large\bfseries,text=white] at (-1.6,0.3) {9};
+  \node[font=\Large\bfseries,text=white] at (1.6,0.3) {7};
+  \draw[thick,rounded corners=6pt,fill=yellow!15,draw=orange!60!black] (-2.7,0) rectangle (2.7,-3.0);
+  \foreach \y/\s in {-0.85/{+},-2.15/{-}}{
+    \node[DEo,minimum width=0.9cm,minimum height=0.7cm,draw=gray] at (-1.7,\y) {};
+    \node[font=\Large] at (-1.05,\y) {$\s$};
+    \node[DEo,minimum width=0.9cm,minimum height=0.7cm,draw=gray] at (-0.4,\y) {};
+    \node[font=\Large,text=blue!70!black] at (0.3,\y) {$=$};
+    \node[DEo,minimum width=0.9cm,minimum height=0.7cm,draw=gray] at (1.0,\y) {};}
+\end{tikzpicture}}
+
+%---------------------------------------------------------
+\DEcau Trong hồ có 9 chú vịt con đang bơi. Sau đó, có thêm 5 chú vịt con xuống hồ. Hỏi trong hồ có \textbf{tất cả} bao nhiêu chú vịt con?
+\DEphep
+\DEdapso{}
+
+%---------------------------------------------------------
+% Câu 11: bỏ "còn lại" (không có ai lấy đi quả quýt nào, mâu thuẫn với "ít hơn") -> hỏi "có bao nhiêu quả quýt"
+\DEcau Trong giỏ có 16 quả cam. Số quả quýt \textbf{ít hơn} số quả cam 7 quả. Hỏi trong giỏ có bao nhiêu quả quýt?
+\DEphep
+\DEdapso{}
+
+%---------------------------------------------------------
+% Câu 12: a) +1, +2, +3, +4, +5 -> 17; b) tổng hai cánh = số trên đầu -> 8
+\DEcau Em hãy tìm quy luật rồi điền số thích hợp vào dấu ``?'' dưới đây:
+
+\medskip
+\noindent\hspace*{0.5cm}a) Dãy số trên những quả táo:
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\n [count=\k] in {0/2,1.8/3,3.6/5,5.4/8,7.2/12,9.0/?}{
+    \draw[thick,draw=red!50!black,fill=red!70] (\x,0) circle (0.5);
+    \fill[green!55!black] (\x-0.02,0.5) ellipse (0.2 and 0.08);
+    \node[font=\large\bfseries,text=white] at (\x,0) {\n};}
+\end{tikzpicture}}
+
+\medskip
+\noindent\hspace*{0.5cm}b) Quy luật trên những chú bọ cánh cam:
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\t/\a/\b in {0/8/3/5,2.8/10/4/6,5.6/13/6/7,8.4/17/9/?}{
+    \draw[thick] (\x-0.1,0.82)--(\x-0.3,1.12) (\x+0.1,0.82)--(\x+0.3,1.12);
+    \draw[thick,draw=black,fill=red!70] (\x,0) circle (0.78);
+    \draw[thick] (\x,-0.78)--(\x,0.6);
+    \draw[thick,fill=black!75] (\x,0.78) ellipse (0.3 and 0.22);
+    \node[font=\bfseries,text=white] at (\x,0.78) {\t};
+    \node[font=\large\bfseries,text=white] at (\x-0.4,-0.1) {\a};
+    \node[font=\large\bfseries,text=white] at (\x+0.4,-0.1) {\b};}
+\end{tikzpicture}}
+
+%---------------------------------------------------------
+% Câu 13: đáp án 5 (8+7=15=10+5) và 3 (16-3=13=10+3)
+\DEcau Quan sát các chiếc cân thăng bằng dưới đây và điền số thích hợp vào chỗ chấm để hai đĩa cân luôn bằng nhau:
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\l/\r/\c in {0/{$8+7$}/{$10+?$}/cyan!12,8.4/{$16-3$}/{$10+?$}/yellow!25}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[rounded corners=8pt,draw=gray!60,fill=\c] (-3.6,-1.85) rectangle (3.6,1.8);
+      \draw[thick] (-2.4,1.0)--(2.4,1.0);
+      \draw[thick] (-2.4,1.0)--(-3.0,0.55) (-2.4,1.0)--(-1.8,0.55) (2.4,1.0)--(1.8,0.55) (2.4,1.0)--(3.0,0.55);
+      \draw[thick,draw=blue!70!black] (0,1.5)--(0,-0.5);
+      \draw[thick,draw=orange!70!black,fill=orange!70] (-0.35,-0.5)--(0.35,-0.5)--(0,0.05)--cycle;
+      \node[draw,thick,rounded corners=3pt,fill=white,minimum width=1.9cm,minimum height=0.6cm] at (-2.4,0.2) {\l};
+      \node[draw,thick,rounded corners=3pt,fill=white,minimum width=1.9cm,minimum height=0.6cm] at (2.4,0.2) {\r};
+      \node at (0,-1.2) {$?=$\ \makebox[1.5cm]{\dotfill}};
+    \end{scope}}
+\end{tikzpicture}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      TRANG 4
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Câu 14: a) 12 bị loại bởi gợi ý 2 (12-8=4), 17 bị loại bởi gợi ý 1 -> 15; b) 15-5=10
+\DEcau Có ba hộp quà chứa lần lượt 12, 15 và 17 viên kẹo. Một trong ba hộp là của chú Thỏ Trắng. Chú Thỏ đưa ra hai gợi ý:
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[draw=orange,fill=yellow!15,rounded corners=8pt,thick,text width=6.2cm,inner sep=6pt,align=left,anchor=west] at (0,0)
+    {1.\ Số kẹo trong hộp của tớ \textbf{không phải} số lớn nhất.\\[3pt]
+     2.\ Nếu lấy số kẹo trong hộp của tớ \textbf{trừ đi 8} thì kết quả \textbf{lớn hơn 5}.};
+  \foreach \x/\n/\c in {7.6/12/red!20,9.0/15/cyan!35,10.4/17/green!40}{
+    \draw[thick,rounded corners=2pt,fill=\c] (\x-0.5,-0.7) rectangle (\x+0.5,0.5);
+    \draw[thick,rounded corners=2pt,fill=\c] (\x-0.58,0.5) rectangle (\x+0.58,0.72);
+    \draw[thick,red!70!black] (\x,0.72)--(\x,-0.7) (\x,0.72) .. controls (\x-0.3,1.1) and (\x-0.5,0.8) .. (\x,0.72) .. controls (\x+0.3,1.1) and (\x+0.5,0.8) .. (\x,0.72);
+    \node[draw,circle,fill=white,inner sep=1pt,font=\bfseries] at (\x,-0.1) {\n};}
+\end{tikzpicture}}
+
+\medskip
+\noindent\hspace*{0.5cm}a) Hộp quà của chú Thỏ có bao nhiêu viên kẹo?
+\DEdapso{}
+
+\medskip
+\noindent\hspace*{0.5cm}b) Nếu chú Thỏ tặng bạn Mèo Con 5 viên kẹo thì còn lại bao nhiêu viên kẹo?
+\DEdapso{}
+
+%---------------------------------------------------------
+% Câu 15: đếm tầng từ trên xuống (nói rõ trong đề); 2, 4, 6, 8; tổng 20; 20-3=17
+\DEcau Bạn Bo xếp một tòa tháp bằng các khối lập phương như hình vẽ. Mỗi tầng chỉ gồm một hàng khối lập phương (các tầng được đếm \textbf{từ trên xuống}).
+\DEhinh{\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\s{0.62}\def\dx{0.2}\def\dy{0.14}
+  \foreach \row/\n/\off/\fc/\sc/\tc in {0/6/0/green!45/green!30!black/green!25, 1/4/1/yellow!60/orange!70!black/yellow!35, 2/2/2/red!25/red!60!black/red!15}{
+    \foreach \i in {1,...,\n}{
+      \pgfmathsetmacro{\x}{(\off+\i-1)*\s}\pgfmathsetmacro{\y}{\row*\s}
+      \draw[fill=\fc,draw=green!30!black!70] (\x,\y) rectangle ++(\s,\s);
+      \draw[fill=\tc,draw=green!30!black!70] (\x,\y+\s)--++(\dx,\dy)--++(\s,0)--++(-\dx,-\dy)--cycle;}
+    \pgfmathsetmacro{\xr}{(\off+\n)*\s}\pgfmathsetmacro{\yr}{\row*\s}
+    \draw[fill=\sc!35,draw=green!30!black!70] (\xr,\yr)--++(\dx,\dy)--++(0,\s)--++(-\dx,-\dy)--cycle;}
+  \draw[<-,thick] (2.6,1.78) -- ++(1.2,0) node[right,font=\bfseries\small] {Tầng 1};
+  \draw[<-,thick] (3.5,1.17) -- ++(0.7,0) node[right,font=\bfseries\small] {Tầng 2};
+  \draw[<-,thick] (4.15,0.4) -- ++(0.35,0) node[right,font=\bfseries\small] {Tầng 3};
+\end{tikzpicture}}
+
+\medskip
+\noindent\hspace*{0.5cm}a) Quan sát số khối lập phương ở mỗi tầng, em hãy tìm quy luật và cho biết tầng thứ tư (nằm dưới tầng 3) có bao nhiêu khối lập phương.
+\DEdapso{}
+
+\medskip
+\noindent\hspace*{0.5cm}b) Sau khi xếp đủ 4 tầng, bạn Bo lấy bớt 3 khối lập phương. Hỏi còn lại bao nhiêu khối lập phương? Em hãy viết phép tính.
+\par\noindent\hspace*{1cm}Phép tính: \dotfill\par
+\DEdapso{}
+
+\vspace{10pt}
+\begin{center}\bfseries --- HẾT ---\end{center}
+
+\end{document}
