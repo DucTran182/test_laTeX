@@ -799,11 +799,11 @@
 \vspace*{-4pt}
 \DTCau{13} Quan sát các hình ảnh dưới đây và điền chữ cái thích hợp (\textbf{a, ơ, ă, đ}) vào chỗ chấm:
 \DTHinh{\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,capt/.style={font=\rmfamily\Large,anchor=west}]
-  \foreach \ox/\oy/\col in {-8.3/2.7/orange,.2/2.7/red,-8.3/0/green!60!black,.2/0/blue}{\begin{scope}[shift={(\ox,\oy)}]\DTKhung{0}{0}{8.1}{2.4}{\col}\end{scope}}
-  \begin{scope}[shift={(-6.9,3.9)},scale=1.05]\ObjCam\end{scope}  \node[capt] at (-5.5,3.9) {Quả c\makebox[.9cm]{\dotfill}m};
-  \begin{scope}[shift={(1.6,3.9)},scale=1.2]\ObjNo\end{scope}    \node[capt] at (3.0,3.9) {Cái n\makebox[.9cm]{\dotfill}};
-  \begin{scope}[shift={(-6.9,1.25)},scale=1.1]\ObjRang\end{scope} \node[capt] at (-5.5,1.2) {Cái r\makebox[.9cm]{\dotfill}ng};
-  \begin{scope}[shift={(1.6,1.2)},scale=1.1]\ObjDongHo\end{scope} \node[capt] at (3.0,1.2) {Cái \makebox[.9cm]{\dotfill}ồng hồ};
+  \foreach \ox/\oy/\col in {-8.3/2.3/orange,.2/2.3/red,-8.3/0/green!60!black,.2/0/blue}{\begin{scope}[shift={(\ox,\oy)}]\DTKhung{0}{0}{8.1}{2.0}{\col}\end{scope}}
+  \begin{scope}[shift={(-6.9,3.3)},scale=.95]\ObjCam\end{scope}  \node[capt] at (-5.5,3.3) {Quả c\makebox[.9cm]{\dotfill}m};
+  \begin{scope}[shift={(1.6,3.3)},scale=1.1]\ObjNo\end{scope}    \node[capt] at (3.0,3.3) {Cái n\makebox[.9cm]{\dotfill}};
+  \begin{scope}[shift={(-6.9,1.0)},scale=1.0]\ObjRang\end{scope} \node[capt] at (-5.5,1.0) {Cái r\makebox[.9cm]{\dotfill}ng};
+  \begin{scope}[shift={(1.6,1.0)},scale=1.0]\ObjDongHo\end{scope} \node[capt] at (3.0,1.0) {Cái \makebox[.9cm]{\dotfill}ồng hồ};
 \end{tikzpicture}}}
 \DTDapSo
 
@@ -821,29 +821,31 @@
 \end{tikzpicture}}
 \DTDapSo
 
-% ô li tập viết: ô vuông nhỏ nét đứt, vạch đậm ngăn từng ô, chữ mẫu tô chấm
-\providecommand{\DTchucham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 1.1 w 1 J 0 0 0 RG [0 2.2] 0 d}#1\pdfliteral{Q}\fi}
+% ô li tập viết (theo mẫu): ô vuông nhỏ nét đứt, chữ cao 3 ô, vạch đậm ngăn từng ô; chữ mẫu nét liền + chữ tô chấm
+\providecommand{\DTchucham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 0.8 w 1 J 0 0 0 RG [0 2.0] 0 d}#1\pdfliteral{Q}\fi}
 \providecommand{\DTchumau}[1]{\fontfamily{qag}\selectfont #1}
-\providecommand{\DTOli}[2]{\par\nointerlineskip{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.4cm,y=.4cm]
-  \draw[gray!60,dash pattern=on 1.2pt off 1.6pt,line width=.35pt] (0,0) grid (#1,6);
-  \draw[black!80,line width=.5pt] (0,2)--(#1,2) (0,4)--(#1,4);
-  \draw[black,line width=.9pt] (0,0) rectangle (#1,6);
+\providecommand{\DTOli}[2]{\par\nointerlineskip{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.28cm,y=.28cm]
+  \draw[gray!65,dash pattern=on 1pt off 1.3pt,line width=.3pt] (0,0) grid (60,6);
+  \draw[black!75,line width=.5pt] (0,1)--(60,1) (0,4)--(60,4);
+  \draw[black,line width=.9pt] (0,0) rectangle (60,6);
+  \foreach \vx in {#1}{\draw[black,line width=.9pt] (\vx,0)--(\vx,6);}
   #2
 \end{tikzpicture}}\par}}
-\providecommand{\DTVach}[2]{\foreach \vx in {#1}{\draw[black,line width=.9pt] (\vx,0)--(\vx,6);}}
-\providecommand{\DTCh}[3]{\node[anchor=#3,font=\fontsize{44}{44}\DTchumau,inner sep=0pt] at (#1,2) {#2};}
+\providecommand{\DTCh}[3]{\node[anchor=#3,font=\fontsize{44}{44}\DTchumau,inner sep=0pt] at (#1,1) {#2};}
+% một dòng chữ cái: hai chữ, mỗi chữ = 1 ô mẫu + 2 ô tô chấm
+\providecommand{\DTDongChu}[2]{\DTOli{10,20,30,40,50}{%
+  \DTCh{5}{#1}{base}\DTCh{15}{\DTchucham{#1}}{base}\DTCh{25}{\DTchucham{#1}}{base}%
+  \DTCh{35}{#2}{base}\DTCh{45}{\DTchucham{#2}}{base}\DTCh{55}{\DTchucham{#2}}{base}}}
+\providecommand{\DTDongTu}[1]{\DTOli{20,40}{%
+  \DTCh{10}{#1}{base}\DTCh{30}{\DTchucham{#1}}{base}\DTCh{50}{\DTchucham{#1}}{base}}}
 
 \DTCau{15} Em hãy luyện viết thật nắn nót các chữ cái và từ sau vào dòng kẻ ô li:\par
 \vspace{3pt}
 \DTy{a)} Viết các chữ cái: \textbf{o, ô, ơ, a, ă, â}\par\vspace{4pt}
-\DTOli{42}{\DTVach{7,14,21,28,35}{}%
-  \foreach \cx/\ch in {3.5/o,10.5/ô,17.5/ơ,24.5/a,31.5/ă,38.5/â}{\DTCh{\cx}{\DTchucham{\ch}}{base}}}
-\vspace{6pt}
+\DTDongChu{o}{ô}\DTDongChu{ơ}{a}\DTDongChu{ă}{â}
+\vspace{5pt}
 \DTy{b)} Viết các từ: \textbf{cá cờ}, \textbf{cái nơ}\par\vspace{4pt}
-\DTOli{42}{\DTVach{14,28}{}%
-  \DTCh{1}{cá cờ}{base west}\DTCh{15}{\DTchucham{cá cờ}}{base west}\DTCh{29}{\DTchucham{cá cờ}}{base west}}
-\DTOli{42}{\DTVach{14,28}{}%
-  \DTCh{1}{cái nơ}{base west}\DTCh{15}{\DTchucham{cái nơ}}{base west}\DTCh{29}{\DTchucham{cái nơ}}{base west}}
+\DTDongTu{cá cờ}\DTDongTu{cái nơ}
 \vspace{4pt}
 \begin{center}\bfseries — HẾT —\end{center}
 \end{document}
