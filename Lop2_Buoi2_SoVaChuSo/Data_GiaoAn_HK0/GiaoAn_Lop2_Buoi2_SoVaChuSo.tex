@@ -1,0 +1,246 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+%=========================================================
+% Giáo án Toán nâng cao - LỚP 2 - BUỔI 2: SỐ VÀ CHỮ SỐ (THÁM TỬ SỐ)
+% Thời lượng 135 phút. Bản giáo án truyền thống, rút gọn.
+% Dùng các môi trường có sẵn trong main: hd, vd, luuy.
+% Kiến thức tổng hợp: Kangaroo -- VTIMO -- ASMO
+%=========================================================
+
+%---------- Lệnh dùng riêng ----------
+\providecommand{\TTcham}[1][3cm]{\makebox[#1]{\dotfill}}
+\providecommand{\GAmucnho}{}\renewcommand{\GAmucnho}[1]{\par\addvspace{6pt}\noindent{\color{mauchinh}\bfseries #1}\par\nopagebreak\addvspace{3pt}}
+\providecommand{\GAloi}{}\renewcommand{\GAloi}[1]{\textit{“#1”}}
+\providecommand{\GAo}{}\renewcommand{\GAo}{\fbox{\rule{0pt}{0.45cm}\hspace{0.45cm}}}
+% Thẻ số: \GAthe{2,4,7}
+\providecommand{\GAthe}{}\renewcommand{\GAthe}[1]{%
+  \begin{tikzpicture}\foreach \x [count=\k] in {#1}{\node[draw,thick,rounded corners=3pt,fill=yellow!20,minimum width=1cm,minimum height=1.2cm,font=\Large\bfseries] at (1.3*\k,0) {\x};}\end{tikzpicture}}
+\providecommand{\GAbai}{}\renewcommand{\GAbai}[1]{\par\addvspace{5pt}\noindent\textbf{Bài #1.}\ }
+% Khoảng cách chung cho danh sách trong giáo án
+\setlist[itemize]{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\par\medskip
+\begin{center}
+    {\color{mauchinh!120}\bfseries\Large LỚP 2 -- BUỔI 2: SỐ VÀ CHỮ SỐ}\\[3pt]
+    {\color{mauchinh!120}\bfseries Kiến thức tổng hợp Kangaroo -- VTIMO -- ASMO}\\[3pt]
+    \textit{Thời lượng: 135 phút}
+\end{center}
+
+\subsection{MỤC TIÊU CẦN ĐẠT}
+\begin{itemize}
+    \item HS phân biệt số và chữ số; biết số có hai chữ số gồm hàng chục và hàng đơn vị; viết được số thành chục và đơn vị.
+    \item HS so sánh được hai số có hai chữ số; nhận biết số chẵn, số lẻ; lập và đếm đủ các số từ thẻ chữ số cho trước.
+    \item HS biết dùng manh mối, loại trừ để tìm số bí mật; đếm số trong một khoảng, đếm chữ số; nhận ra quy luật dãy số, bài toán cọc và xếp hàng.
+\end{itemize}
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\begin{itemize}
+    \item \textbf{Đồ dùng dạy học:} bộ thẻ chữ số 0 -- 9, bảng số 1 -- 100, que tính, bút lông.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{HOẠT ĐỘNG 1: LẬP SỐ TỪ CÁC THẺ CHỮ SỐ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item Lập số có hai chữ số theo điều kiện; liệt kê đủ, không trùng, không sót.
+    \end{itemize}
+\end{hd}
+Mỗi nhóm nhận 3 thẻ chữ số (mỗi số lập từ 2 thẻ khác nhau):
+\begin{center}\GAthe{2,4,7}\end{center}
+\begin{enumerate}
+    \item Lập tất cả các số có hai chữ số. \textit{(24, 27, 42, 47, 72, 74.)}
+    \item Tìm số lớn nhất, nhỏ nhất, các số chẵn, các số lẻ, các số lớn hơn 50. \textit{(Lớn nhất 74, nhỏ nhất 24; chẵn: 24, 42, 72, 74; lẻ: 27, 47; lớn hơn 50: 72, 74.)}
+    \item Tìm các số lớn hơn 40 nhưng nhỏ hơn 70. \textit{(42, 47.)}
+\end{enumerate}
+\textbf{Ví dụ tương tự:} cho 3 chữ số 0, 3, 5, lập được bao nhiêu số có hai chữ số? \textit{(4 số: 30, 35, 50, 53; chữ số 0 không đứng ở hàng chục.)}
+
+%---------------------------------------------------------
+\subsubsection{HOẠT ĐỘNG 2: SỐ CHẴN, SỐ LẺ VÀ ĐẾM SỐ TRONG MỘT KHOẢNG}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item Phân biệt số chẵn, số lẻ; so sánh số; đếm các số trong một khoảng, đếm số chẵn, số lẻ.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item \textbf{Nhắc lại:} số chẵn tận cùng là 0, 2, 4, 6, 8; số lẻ tận cùng là 1, 3, 5, 7, 9. So sánh hai số: hàng chục trước, hàng đơn vị sau.
+    \item \textbf{Đếm số trong khoảng:} từ 3 đến 6 có mấy số? (3, 4, 5, 6: có 4 số, không phải $6 - 3 = 3$.)
+\end{itemize}
+\begin{vd}
+    \textbf{Công thức:} số lượng số từ $a$ đến $b$ (kể cả hai đầu) $= b - a + 1$.\\
+    Từ 18 đến 40 có $40 - 18 + 1 = 23$ số.\\
+    Số chẵn từ 21 đến 40: 22, 24, \dots, 40. Cứ 10 số liên tiếp có 5 số chẵn, 5 số lẻ; từ 21 đến 40 có 20 số nên có 10 số chẵn.
+\end{vd}
+\begin{itemize}
+    \item \textbf{Số nào khác nhóm?} GV viết bốn số \textbf{12 \quad 18 \quad 21 \quad 24} và hỏi: \GAloi{Số nào khác nhóm? Vì sao?} \textit{(21 là số lẻ, ba số còn lại là số chẵn; cũng có thể nói 12, 18, 24 đều chia hết cho 6.)}
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{HOẠT ĐỘNG 3: THÁM TỬ SỐ -- DÙNG MANH MỐI VÀ LOẠI TRỪ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item \textbf{Kiến thức nâng cao:} liệt kê, loại trừ; bài toán có một hoặc nhiều đáp án; nhận ra manh mối thừa.
+    \end{itemize}
+\end{hd}
+\textbf{Ví dụ:}
+\begin{enumerate}
+    \item Số bí mật có \textbf{hai chữ số}.
+    \item Nó \textbf{lớn hơn 30}.
+    \item Nó \textbf{nhỏ hơn 40}.
+    \item Nó là \textbf{số chẵn}.
+    \item Chữ số hàng đơn vị \textbf{lớn hơn 6}.
+\end{enumerate}
+Vậy số đó là số nào?
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{5.5cm}|p{8cm}|}
+    \hline
+    \textbf{Gợi ý} & \textbf{Các số còn lại} \\ \hline
+    2 và 3 & 31, 32, 33, 34, 35, 36, 37, 38, 39 \\ \hline
+    4 (số chẵn) & 32, 34, 36, 38 \\ \hline
+    5 (đơn vị lớn hơn 6) & \textbf{38} \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Thử thách:} số bí mật lớn hơn 30, nhỏ hơn 70, là số lẻ, chữ số hàng chục lớn hơn hàng đơn vị 2 đơn vị. \textit{(Đáp án: 31 và 53; nếu thêm “lớn hơn 40” thì chỉ còn 53.)}
+
+%---------------------------------------------------------
+\subsubsection{HOẠT ĐỘNG 4: ĐẾM SỐ CÓ CHỮ SỐ CHO TRƯỚC VÀ ĐẾM CHỮ SỐ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item \textbf{Kiến thức nâng cao:} đếm số có chữ số cho trước; đếm số chữ số cần dùng để viết một dãy số; tránh đếm trùng.
+    \end{itemize}
+\end{hd}
+\GAmucnho{a) Đếm số có chữ số cho trước}
+Có bao nhiêu số từ 1 đến 50 có chữ số 5?
+\begin{itemize}
+    \item \textbf{Mẹo:} đếm theo từng hàng. Chữ số 5 ở hàng đơn vị: 5, 15, 25, 35, 45 (5 số). Chữ số 5 ở hàng chục: 50 (1 số). Có $5 + 1 = 6$ số.
+    \item \textbf{Thử thách:} từ 1 đến 100 có bao nhiêu số có chữ số 5? Hàng đơn vị: 5, 15, \dots, 95 (10 số). Hàng chục: 50, 51, \dots, 59 (10 số). Số 55 bị đếm 2 lần nên có $10 + 10 - 1 = 19$ số.
+\end{itemize}
+\GAmucnho{b) Số chữ số cần dùng để viết một dãy số}
+Viết các số từ 1 đến 20 cần dùng bao nhiêu chữ số?
+\begin{vd}
+    \textbf{Hướng dẫn:} từ 1 đến 9 có 9 số, mỗi số 1 chữ số: 9 chữ số. Từ 10 đến 20 có $20 - 10 + 1 = 11$ số, mỗi số 2 chữ số: 22 chữ số. Tất cả $9 + 22 = 31$ chữ số.
+\end{vd}
+\textbf{Thử thách:} viết các số từ 1 đến 30 cần bao nhiêu chữ số? \textit{(Từ 10 đến 30 có 21 số, $21 \times 2 = 42$; $9 + 42 = 51$ chữ số.)}
+
+%---------------------------------------------------------
+\subsubsection{HOẠT ĐỘNG 5: QUY LUẬT, CỌC -- KHOẢNG CÁCH, XẾP HÀNG VÀ HÌNH ẨN SỐ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 15 phút
+        \item \textbf{Kiến thức nâng cao:} tìm quy luật dãy số bằng cách tính hiệu; bài toán cọc và khoảng cách; bài toán xếp hàng; tìm số ẩn sau hình.
+    \end{itemize}
+\end{hd}
+\GAmucnho{a) Quy luật dãy số}
+\begin{itemize}
+    \item Dãy $3,\ 6,\ 9,\ 12,\ \dots$: mỗi lần cộng 3, số tiếp theo là 15. Dãy $19,\ 28,\ 37,\ 46$: mỗi lần cộng 9.
+    \item Dãy $2,\ 4,\ 7,\ 11,\ \dots$: mỗi lần cộng thêm nhiều hơn lần trước. \textbf{Mẹo:} tính hiệu hai số liền nhau: $+2,\ +3,\ +4$, rồi $+5,\ +6$. Hai số tiếp theo là \textbf{16} và \textbf{22}.
+\end{itemize}
+\GAmucnho{b) Cọc và khoảng cách}
+Hàng rào thẳng có 7 cọc, hai cọc liền nhau cách nhau 2 m. Hàng rào dài bao nhiêu mét?
+\begin{vd}
+    \textbf{Hướng dẫn:} số khoảng $=$ số cọc $-$ 1. Có 6 khoảng, dài $6 \times 2 = 12$ m. (Hay nhầm: lấy $7 \times 2 = 14$.) HS tự kiểm tra bằng hình vẽ 3 cọc: chỉ có 2 khoảng.
+\end{vd}
+\GAmucnho{c) Xếp hàng}
+An đứng thứ 4 từ đầu hàng và thứ 7 từ cuối hàng. Cả hàng có bao nhiêu bạn?
+\begin{vd}
+    \textbf{Hướng dẫn:} An bị đếm 2 lần (một lần từ đầu, một lần từ cuối) nên có $4 + 7 - 1 = 10$ bạn. GV cho 10 HS lên xếp hàng để kiểm tra.
+\end{vd}
+\GAmucnho{d) Hình ẩn số}
+Mỗi hình giống nhau là cùng một số: $\triangle + \triangle + 5 = 17$ và $\bigcirc + \triangle = 15$. Tìm $\triangle$ và $\bigcirc$.
+\begin{vd}
+    $\triangle + \triangle = 17 - 5 = 12$ nên $\triangle = 6$; $\bigcirc = 15 - 6 = 9$. \textit{Cách làm: tìm từng hình một, rồi thay số vào kiểm tra.}
+\end{vd}
+
+%---------------------------------------------------------
+\subsubsection{LUYỆN TẬP -- CỦNG CỐ}
+\begin{hd}
+    \begin{itemize}
+        \item Thời gian: 10 phút
+        \item HS luyện tập thêm; nhắc lại kiến thức trọng tâm.
+    \end{itemize}
+\end{hd}
+\begin{itemize}
+    \item (6 phút) HS làm 2 -- 3 bài trong phần \textbf{Bài tập tổng hợp} bên dưới, chọn mức phù hợp; bài còn lại giao về nhà.
+    \item (4 phút) GV cho HS nhắc lại, rồi ghi vào vở:
+    \begin{itemize}
+        \item Số có hai chữ số: hàng chục và hàng đơn vị; chữ số 0 không đứng ở hàng chục.
+        \item Số lượng số từ $a$ đến $b$ là $b - a + 1$; số cọc hơn số khoảng 1.
+        \item Đếm theo từng hàng, nhớ trừ số bị đếm trùng.
+        \item Giải bài tìm số: dùng từng manh mối để loại trừ, rồi thử lại.
+    \end{itemize}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{BÀI TẬP TỔNG HỢP KANGAROO -- VTIMO -- ASMO}
+\GAmucnho{Mức 1 -- Khởi động}
+\GAbai{1}Dùng hai chữ số khác nhau trong các chữ số 2, 5, 7 để lập số có hai chữ số. Có bao nhiêu số lớn hơn 50? Viết tất cả các số đó.
+\GAbai{2}Điền chữ số thích hợp vào ô trống: $3\GAo > 36$ và $3\GAo$ là số lẻ. Có bao nhiêu cách điền?
+\GAbai{3}Từ các thẻ 1, 4, 8, chọn hai thẻ khác nhau để lập số có hai chữ số. Hiệu giữa số lớn nhất và số nhỏ nhất lập được là bao nhiêu?
+\GAbai{4}Có bao nhiêu số có hai chữ số mà chữ số hàng chục là 6 và chữ số hàng đơn vị nhỏ hơn 5?
+
+\GAmucnho{Mức 2 -- Suy luận và loại trừ}
+\GAbai{5}Số bí mật lớn hơn 30 và nhỏ hơn 70. Nó là số lẻ. Chữ số hàng chục lớn hơn chữ số hàng đơn vị 2 đơn vị. Tìm tất cả số có thể có.
+\GAbai{6}An viết một số có hai chữ số. Khi đổi chỗ hai chữ số, số mới lớn hơn số cũ. Điều nào \textbf{chắc chắn} đúng?\\
+A. Hai chữ số bằng nhau. \quad B. Hàng đơn vị ban đầu lớn hơn hàng chục.\\
+C. Số ban đầu là số chẵn. \quad D. Số ban đầu lớn hơn 50.
+\GAbai{7}Ba bạn cùng nghĩ về một số. Minh nói: “Số đó lớn hơn 45.” Lan nói: “Số đó nhỏ hơn 50.” Nam nói: “Số đó là số chẵn.” Hãy tìm tất cả số thỏa cả ba lời nói.
+\GAbai{8}Một số có hai chữ số. Tổng hai chữ số bằng 9. Chữ số hàng chục lớn hơn chữ số hàng đơn vị. Hãy tìm tất cả các số có thể có.
+
+\GAmucnho{Mức 3 -- Thử thách}
+\GAbai{9}Kanga che một số có hai chữ số bằng hai hình $\heartsuit\triangle$ ($\heartsuit$ ở hàng chục, hai hình khác nhau là hai chữ số khác nhau). Biết số đó lớn hơn 50, nhỏ hơn 60 và là số chẵn. Hình $\triangle$ có thể là những chữ số nào?
+\GAbai{10}Viết các số 19, 28, 37, 46 theo thứ tự. Em nhận thấy tổng hai chữ số của mỗi số đều bằng nhau. Các số tiếp theo lớn hơn 46 nhưng nhỏ hơn 70 và có cùng tính chất đó. Có bao nhiêu số như vậy?
+\GAbai{11}Một máy đổi chỗ chữ số hàng chục và hàng đơn vị (số 27 cho ra 72). Trong các số 18, 33, 45, 61, 72, có bao nhiêu số trở nên \textbf{nhỏ hơn} sau khi qua máy?
+\GAbai{12}Có bao nhiêu số có hai chữ số thỏa mãn đồng thời: là số chẵn; hai chữ số khác nhau; tổng hai chữ số bằng 8? Viết tất cả các số đó.
+
+\GAmucnho{Mức 4 -- Dạng đề thi Kangaroo, VTIMO, ASMO}
+\GAbai{13}Từ 18 đến 40 có bao nhiêu số (kể cả 18 và 40)?
+\GAbai{14}Có bao nhiêu số từ 1 đến 50 có chữ số 5?
+\GAbai{15}Có bao nhiêu số từ 1 đến 100 có chữ số 5?
+\GAbai{16}Viết các số từ 1 đến 30 cần dùng bao nhiêu chữ số?
+\GAbai{17}Một số có hai chữ số, hàng đơn vị là 3, hơn số đảo chữ số của nó 36 đơn vị. Tìm số đó.
+\GAbai{18}Tìm hai số tiếp theo của dãy: $2,\ 4,\ 7,\ 11,\ \dots,\ \dots$
+\GAbai{19}Hàng rào thẳng có 7 cọc, hai cọc liền nhau cách nhau 2 m. Hàng rào dài bao nhiêu mét?
+\GAbai{20}An đứng thứ 4 từ đầu hàng và thứ 7 từ cuối hàng. Cả hàng có bao nhiêu bạn?
+\GAbai{21}$\triangle + \triangle + 5 = 17$ và $\bigcirc + \triangle = 15$. Tìm $\triangle$ và $\bigcirc$.
+
+\subsection{ĐÁP ÁN}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\centering\arraybackslash}p{1cm}|p{5cm}|p{10.2cm}|}
+    \hline
+    \textbf{Bài} & \textbf{Đáp án} & \textbf{Gợi ý} \\ \hline
+    1 & 4 số: 52, 57, 72, 75 & Các số lập được: 25, 27, 52, 57, 72, 75. \\ \hline
+    2 & 2 cách: 37, 39 & Số lẻ lớn hơn 36 có hàng chục là 3. \\ \hline
+    3 & 70 & Các số: 14, 18, 41, 48, 81, 84; $84 - 14 = 70$. \\ \hline
+    4 & 5 số: 60, 61, 62, 63, 64 & Hàng đơn vị là 0, 1, 2, 3, 4. \\ \hline
+    5 & 31 và 53 & Hàng chục 3: 31 (nhận); 4: 42 (chẵn, loại); 5: 53 (nhận); 6: 64 (chẵn, loại). \\ \hline
+    6 & Đáp án B & Số mới lớn hơn khi hàng đơn vị cũ lớn hơn hàng chục cũ (38 đổi thành 83). \\ \hline
+    7 & 46, 48 & Lớn hơn 45, nhỏ hơn 50: 46, 47, 48, 49; chọn số chẵn. \\ \hline
+    8 & 5 số: 54, 63, 72, 81, 90 & Tổng bằng 9 và hàng chục lớn hơn hàng đơn vị. \\ \hline
+    9 & 2, 4, 6, 8 & Số có dạng $5\triangle$, chẵn, lớn hơn 50 nên $\triangle \neq 0$. \\ \hline
+    10 & 2 số: 55, 64 & Tổng hai chữ số bằng 10; số 73 lớn hơn 70 nên loại. \\ \hline
+    11 & 2 số: 61, 72 & 18 $\to$ 81; 33 $\to$ 33; 45 $\to$ 54; 61 $\to$ 16; 72 $\to$ 27. \\ \hline
+    12 & 3 số: 26, 62, 80 & Các cặp có tổng 8: (0,8), (1,7), (2,6), (3,5), (4,4). Loại 71, 17, 53, 35 (lẻ) và 44 (hai chữ số giống nhau). \\ \hline
+    13 & 23 số & $40 - 18 + 1 = 23$. \\ \hline
+    14 & 6 số & 5, 15, 25, 35, 45 và 50. \\ \hline
+    15 & 19 số & Hàng đơn vị 10 số, hàng chục 10 số, trừ số 55 đếm trùng: $10 + 10 - 1 = 19$. \\ \hline
+    16 & 51 chữ số & Từ 1 đến 9: 9 chữ số; từ 10 đến 30 có 21 số, $21 \times 2 = 42$; $9 + 42 = 51$. \\ \hline
+    17 & 73 & Hiệu hai chữ số là $36 : 9 = 4$ nên hàng chục là $3 + 4 = 7$. Thử: $73 - 37 = 36$. \\ \hline
+    18 & 16 và 22 & Cộng thêm $2, 3, 4, 5, 6$: $11 + 5 = 16$, $16 + 6 = 22$. \\ \hline
+    19 & 12 m & 6 khoảng, $6 \times 2 = 12$. \\ \hline
+    20 & 10 bạn & An bị đếm 2 lần: $4 + 7 - 1 = 10$. \\ \hline
+    21 & $\triangle = 6$; $\bigcirc = 9$ & $\triangle + \triangle = 12$ nên $\triangle = 6$; $\bigcirc = 15 - 6 = 9$. \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+       \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
+\end{document}
