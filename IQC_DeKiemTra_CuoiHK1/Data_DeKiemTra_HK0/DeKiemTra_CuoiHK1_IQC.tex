@@ -3,408 +3,657 @@
 %=========================================================
 % ĐỀ KIỂM TRA CUỐI HỌC KỲ I - NĂM HỌC 2026 - 2027
 % Phát triển tư duy cấp độ C (IQC) - Thời gian làm bài: 40 phút
-% Chuyển từ file Word IQC_LeThiUyen.docx; toàn bộ hình vẽ lại bằng TikZ (không dùng ảnh)
-% Soạn theo mẫu (bt, listEX); dùng subfiles, biên dịch từ main.tex
+% Chuyển từ file Word IQC_LeThiUyen.docx, soạn theo mẫu main (de, name, ex, choice, loigiai)
+% Toàn bộ hình vẽ bằng TikZ. Các lệnh dùng riêng có tiền tố KT để không trùng với file khác.
+% (Khai báo đặt SAU \begin{document} để vẫn dùng được khi biên dịch từ main.tex)
 %=========================================================
-
-%---------- Lệnh dùng chung ----------
-\providecommand{\TTcham}[1][3cm]{\makebox[#1]{\dotfill}}
-% Bốn phương án trên một dòng / hai dòng
-\providecommand{\TTchonbon}{}\renewcommand{\TTchonbon}[4]{\par\nopagebreak\vspace{3pt}\noindent
-  \begin{minipage}[t]{0.24\linewidth}\textbf{A.} #1\end{minipage}\hfill
-  \begin{minipage}[t]{0.24\linewidth}\textbf{B.} #2\end{minipage}\hfill
-  \begin{minipage}[t]{0.24\linewidth}\textbf{C.} #3\end{minipage}\hfill
-  \begin{minipage}[t]{0.24\linewidth}\textbf{D.} #4\end{minipage}\par}
-\providecommand{\TTchonhai}{}\renewcommand{\TTchonhai}[4]{\par\nopagebreak\vspace{3pt}\noindent
-  \begin{minipage}[t]{0.49\linewidth}\textbf{A.} #1\end{minipage}\hfill
-  \begin{minipage}[t]{0.49\linewidth}\textbf{B.} #2\end{minipage}\par\smallskip\noindent
-  \begin{minipage}[t]{0.49\linewidth}\textbf{C.} #3\end{minipage}\hfill
-  \begin{minipage}[t]{0.49\linewidth}\textbf{D.} #4\end{minipage}\par}
-% Hình căn giữa, dính liền đề bài
-\providecommand{\TThinh}{}\renewcommand{\TThinh}[1]{\par\nopagebreak\vspace{4pt}\nopagebreak{\centering #1\par}\vspace{2pt}}
-% Tiêu đề "Bài giải" kèm ô li
-\providecommand{\TTbaigiai}{}\renewcommand{\TTbaigiai}[1]{\par\medskip\noindent\textbf{Bài giải}\par\nopagebreak\vspace{3pt}{\centering #1\par}}
-
-%---------- Màu và kiểu ----------
-\definecolor{TTluoi}{RGB}{190,180,230}\definecolor{TTluoimanh}{RGB}{225,220,245}
-\definecolor{TTxanhtg}{RGB}{30,95,150}\definecolor{TTnen}{RGB}{206,230,247}
-\definecolor{TTthe1}{RGB}{229,89,80}\definecolor{TTthe2}{RGB}{62,170,108}\definecolor{TTthe3}{RGB}{62,130,218}
-\definecolor{TTgo}{RGB}{140,85,40}\definecolor{TTgosang}{RGB}{217,162,102}
-\definecolor{TTco}{RGB}{120,200,110}\definecolor{TTdat}{RGB}{145,125,75}
-\tikzset{TTduong/.style={very thick,line cap=round,line join=round}}
-
-%---------- Giấy ô li (ô lớn chia 5x5): \TTluoi{số cột}{số hàng} ----------
-\providecommand{\TTluoi}{}\renewcommand{\TTluoi}[2]{%
-  \begin{tikzpicture}[x=1.2cm,y=1.2cm]
-    \draw[TTluoimanh,line width=0.3pt,step=0.2] (0,0) grid (#1,#2);
-    \draw[TTluoi,line width=0.8pt] (0,0) grid (#1,#2);
-  \end{tikzpicture}}
-
-%---------- Dấu ngoặc nhọn + nhãn để vẽ sơ đồ đoạn thẳng ----------
 \usetikzlibrary{decorations.pathreplacing,arrows.meta,positioning,shapes.geometric}
-\tikzset{
-  TTngoac/.style={decorate,decoration={brace,amplitude=7pt,raise=3pt},thick},
-  TTdoan/.style={very thick},
-  TTmoc/.style={very thick},
-  TTnet/.style={gray,dashed,thin}}
-% Cột mốc đứng tại (x,y)
-\providecommand{\TTmoc}{}\renewcommand{\TTmoc}[2]{\draw[very thick] (#1,#2-0.16)--(#1,#2+0.16);}
+\definecolor{mycoral}{RGB}{235,104,76}
+\definecolor{mybear}{RGB}{140,85,45}
+\definecolor{titanblue}{RGB}{30,115,190}
+\definecolor{KTxanhtg}{RGB}{30,95,150}
+\definecolor{KTgo}{RGB}{125,75,35}\definecolor{KTgosang}{RGB}{214,160,100}
+\definecolor{KTco}{RGB}{118,196,108}\definecolor{KTdat}{RGB}{128,98,58}
+\definecolor{KTthe1}{RGB}{229,89,80}\definecolor{KTthe2}{RGB}{62,170,108}\definecolor{KTthe3}{RGB}{62,130,218}
+\definecolor{KTaodo}{RGB}{229,89,80}\definecolor{KTaododam}{RGB}{150,45,40}
+\definecolor{KTaovang}{RGB}{246,198,68}\definecolor{KTaovangdam}{RGB}{176,130,15}
+\definecolor{KTaoxanh}{RGB}{78,155,225}\definecolor{KTaoxanhdam}{RGB}{30,90,155}
+\definecolor{KTquanden}{RGB}{66,84,94}\definecolor{KTquandenD}{RGB}{28,38,44}
+\definecolor{KTquannau}{RGB}{166,110,80}\definecolor{KTquannauD}{RGB}{95,60,40}
+\definecolor{KTquantim}{RGB}{104,116,206}\definecolor{KTquantimD}{RGB}{52,60,140}
 
-%---------- Câu 3: tam giác ABC ----------
-\providecommand{\TThinhtamgiac}{}\renewcommand{\TThinhtamgiac}{%
+%---------- Ô tập (khung bài giải) ----------
+\providecommand{\khungotap}[2]{}
+\renewcommand{\khungotap}[2]{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+    \draw[step=0.25cm,line width=0.2pt,blue!20] (0,0) grid (#1,#2);
+    \draw[step=1cm,line width=0.4pt,cyan!50] (0,0) grid (#1,#2);
+\end{tikzpicture}%
+}
+\providecommand{\KTcham}[1][2cm]{\makebox[#1]{\dotfill}}
+% Dấu ngoặc nhọn dùng cho sơ đồ đoạn thẳng
+\tikzset{KTngoac/.style={decorate,decoration={brace,amplitude=7pt,raise=3pt},thick},
+         KTnet/.style={gray,dashed,thin}}
+\newcommand{\KTmoc}[2]{\draw[very thick] (#1,#2-0.16)--(#1,#2+0.16);}
+
+%=========================================================
+%                       HÌNH VẼ
+%=========================================================
+% ---- Câu 3: tam giác ABC ----
+\newcommand{\KThinhtamgiac}{%
   \begin{tikzpicture}[scale=0.62,font=\large]
     \coordinate (B) at (0,0);\coordinate (C) at (8,0);\coordinate (A) at (2.2,4.2);
-    \fill[TTnen] (A)--(B)--(C)--cycle;
-    \draw[TTxanhtg,line width=2.6pt,line join=round] (A)--(B)--(C)--cycle;
-    \foreach \p in {A,B,C}{\fill[TTxanhtg] (\p) circle (2.5pt);}
-    \node[above=3pt] at (A) {\bfseries A};
+    \begin{scope}[xshift=2.5pt,yshift=-2.5pt]\fill[black,opacity=0.13] (A)--(B)--(C)--cycle;\end{scope}
+    \shade[left color=cyan!8,right color=cyan!38] (A)--(B)--(C)--cycle;
+    \draw[KTxanhtg,line width=2.6pt,line join=round] (A)--(B)--(C)--cycle;
+    \foreach \p in {A,B,C}{\fill[white,draw=KTxanhtg,thick] (\p) circle (3pt);}
+    \node[above=4pt] at (A) {\bfseries A};
     \node[below left=1pt] at (B) {\bfseries B};
     \node[below right=1pt] at (C) {\bfseries C};
     \node[left=2pt] at (1.0,2.1) {5 cm};
     \node[above right=0pt] at (5.4,2.4) {6 cm};
-    \node[below=4pt] at (4,0) {8 cm};
+    \node[below=5pt] at (4,0) {8 cm};
   \end{tikzpicture}}
 
-%---------- Câu 4: ba tấm thẻ ----------
-\providecommand{\TTthe}{}\renewcommand{\TTthe}[3]{% vị trí, màu, số
+% ---- Câu 4: ba tấm thẻ ----
+\newcommand{\KTthe}[3]{% vị trí, màu, số
   \begin{scope}[shift={(#1)}]
-    \fill[gray!35,rounded corners=6pt] (0.07,-0.07) rectangle (1.17,1.67);
-    \fill[#2,rounded corners=6pt] (0,0) rectangle (1.1,1.6);
-    \fill[white,rounded corners=4pt] (0.09,0.09) rectangle (1.01,1.51);
-    \fill[#2,rounded corners=3pt] (0.17,0.17) rectangle (0.93,1.43);
-    \node[white,font=\bfseries\fontsize{26}{26}\selectfont] at (0.55,0.8) {#3};
+    \fill[black,opacity=0.18,rounded corners=7pt] (0.08,-0.08) rectangle (1.18,1.68);
+    \shade[top color=#2!75!white,bottom color=#2!85!black,rounded corners=7pt] (0,0) rectangle (1.1,1.6);
+    \fill[white,rounded corners=5pt] (0.09,0.09) rectangle (1.01,1.51);
+    \shade[top color=#2!80!white,bottom color=#2,rounded corners=4pt] (0.17,0.17) rectangle (0.93,1.43);
+    \fill[white,opacity=0.18,rounded corners=4pt] (0.17,0.9) rectangle (0.93,1.43);
+    \node[white,font=\bfseries\fontsize{28}{28}\selectfont] at (0.55,0.8) {#3};
   \end{scope}}
-\providecommand{\TTbathe}{}\renewcommand{\TTbathe}{%
-  \begin{tikzpicture}[scale=0.85]
-    \TTthe{0,0}{TTthe1}{1}\TTthe{1.7,0}{TTthe2}{2}\TTthe{3.4,0}{TTthe3}{3}
+\newcommand{\KTbathe}{%
+  \begin{tikzpicture}[scale=0.9]
+    \KTthe{0,0}{KTthe1}{1}\KTthe{1.7,0}{KTthe2}{2}\KTthe{3.4,0}{KTthe3}{3}
   \end{tikzpicture}}
 
-%---------- Câu 5: sơ đồ gạo ----------
-\providecommand{\TTsodogao}{}\renewcommand{\TTsodogao}{%
-  \begin{tikzpicture}[font=\large,x=0.113cm,y=1cm]
-    % x: 1 kg = 0.113cm => 35 kg ~ 4 cm, 52 kg ~ 5.9 cm
-    \node[anchor=east,font=\bfseries\large] at (-1,2.6) {Gạo tẻ};
-    \node[anchor=east,font=\bfseries\large] at (-1,0.4) {Gạo nếp};
-    \draw[very thick] (0,2.6)--(35,2.6); \TTmoc{0}{2.6}\TTmoc{35}{2.6}
-    \draw[very thick] (0,0.4)--(52,0.4); \TTmoc{0}{0.4}\TTmoc{35}{0.4}\TTmoc{52}{0.4}
-    \draw[TTnet] (0,2.45)--(0,0.55) (35,2.45)--(35,0.55);
-    \draw[TTngoac] (0,2.85)--(35,2.85) node[midway,above=11pt] {35 kg};
-    \draw[TTngoac] (35,0.7)--(52,0.7) node[midway,above=11pt] {? kg};
-    \draw[TTngoac] (52,0.15)--(0,0.15) node[midway,below=11pt] {52 kg};
-    \draw[TTngoac] (55,2.7)--(55,0.3) node[midway,right=11pt] {87 kg};
-  \end{tikzpicture}}
-
-%---------- Câu 7: khung ảnh hình vuông ----------
-\providecommand{\TTkhunganh}{}\renewcommand{\TTkhunganh}{%
+% ---- Câu 5: sơ đồ bao gạo ----
+\newcommand{\KTbao}[1]{% bao gạo nhỏ, tâm tại #1
+  \begin{scope}[shift={(#1)}]
+    \fill[black,opacity=0.18] (0.05,-0.4) ellipse (0.4 and 0.08);
+    \path[top color=yellow!25!orange!20,bottom color=orange!35!brown!45,draw=brown!70!black,thick]
+      (-0.3,-0.32) .. controls (-0.46,-0.1) and (-0.44,0.2) .. (-0.2,0.32) -- (0.2,0.32)
+      .. controls (0.44,0.2) and (0.46,-0.1) .. (0.3,-0.32) .. controls (0.1,-0.42) and (-0.1,-0.42) .. (-0.3,-0.32);
+    \draw[brown!70!black,thick] (-0.2,0.32) .. controls (-0.34,0.46) and (-0.12,0.52) .. (0,0.4) .. controls (0.12,0.52) and (0.34,0.46) .. (0.2,0.32);
+    \draw[red!60!brown,thick] (-0.2,0.31)--(0.2,0.31);
+    \node[font=\fontsize{5}{5}\bfseries\selectfont,brown!60!black] at (0,-0.02) {GẠO};
+    \fill[white,opacity=0.45] (-0.27,0.0) ellipse (0.04 and 0.15);
+  \end{scope}}
+\newcommand{\KTsodogao}{%
   \begin{tikzpicture}[font=\large]
-    \fill[gray!35] (0.12,-0.12) rectangle (4.12,3.88);
-    \fill[TTgo] (0,0) rectangle (4,4);
-    \fill[TTgosang] (0.15,0.15) rectangle (3.85,3.85);
-    \draw[TTgo,line width=1.2pt] (0.15,0.15) rectangle (3.85,3.85);
-    \fill[cyan!15] (0.6,0.6) rectangle (3.4,3.4);
-    % đồi cỏ
-    \fill[TTco] (0.6,0.6) -- (0.6,1.9) -- (1.35,2.2) -- (2.4,1.65) -- (3.4,2.0) -- (3.4,0.6) -- cycle;
-    \draw[green!50!black,thick] (0.6,1.9) -- (1.35,2.2) -- (2.4,1.65) -- (3.4,2.0);
-    % mặt trời
-    \fill[yellow!85!orange,draw=orange,thick] (2.95,2.85) circle (0.28);
-    % ngôi nhà
-    \fill[yellow!25!orange!20,draw=TTgo,thick] (1.1,1.35) rectangle (1.95,2.2);
-    \fill[TTgo] (1.4,1.35) rectangle (1.65,1.8);
-    \fill[red!70!black!80,draw=red!50!black,thick] (0.95,2.2)--(1.52,2.75)--(2.1,2.2)--cycle;
-    \draw[TTgo,line width=1.8pt] (0.6,0.6) rectangle (3.4,3.4);
-    \node[font=\bfseries\LARGE] at (-0.2,4.3) {D};\node[font=\bfseries\LARGE] at (4.2,4.3) {C};
-    \node[font=\bfseries\LARGE] at (-0.2,-0.6) {A};\node[font=\bfseries\LARGE] at (4.2,-0.6) {B};
-    \draw[<->,very thick,>=Stealth] (0.1,-0.9)--(3.9,-0.9);
-    \node[below] at (2,-1.0) {? cm};
+    \def\a{4.0}\def\b{5.94}
+    \node[anchor=east,font=\bfseries\large] at (-0.2,2.6) {Gạo tẻ};
+    \node[anchor=east,font=\bfseries\large] at (-0.2,0.4) {Gạo nếp};
+    \KTbao{-2.8,2.6}\KTbao{-3.0,0.4}
+    \fill[orange!22] (0,2.48) rectangle (\a,2.72);
+    \fill[orange!22] (0,0.28) rectangle (\a,0.52);\fill[yellow!35] (\a,0.28) rectangle (\b,0.52);
+    \draw[very thick] (0,2.6)--(\a,2.6); \KTmoc{0}{2.6}\KTmoc{\a}{2.6}
+    \draw[very thick] (0,0.4)--(\b,0.4); \KTmoc{0}{0.4}\KTmoc{\a}{0.4}\KTmoc{\b}{0.4}
+    \draw[KTnet] (0,2.45)--(0,0.55) (\a,2.45)--(\a,0.55);
+    \draw[KTngoac] (0,2.85)--(\a,2.85) node[midway,above=11pt] {35 kg};
+    \draw[KTngoac] (\a,0.7)--(\b,0.7) node[midway,above=11pt] {? kg};
+    \draw[KTngoac] (\b,0.15)--(0,0.15) node[midway,below=11pt] {52 kg};
+    \draw[KTngoac] (6.45,2.7)--(6.45,0.3) node[midway,right=11pt] {87 kg};
   \end{tikzpicture}}
 
-%---------- Câu 8a: chú mèo và dãy phép tính ----------
-\providecommand{\TTmeo}{}\renewcommand{\TTmeo}{% mèo ngủ, vẽ tại (0,0), cao khoảng 1.5 cm
-  \draw[orange!75!brown,line width=2.2pt,line cap=round] (0.75,0.05) .. controls (1.1,0.2) and (1.15,0.5) .. (1.05,0.95);
-  \fill[orange!55!brown!70,draw=orange!60!brown,thick] (-0.5,0.65)--(-0.62,1.35)--(-0.1,1.05)--cycle;
-  \fill[orange!55!brown!70,draw=orange!60!brown,thick] (0.5,0.65)--(0.62,1.35)--(0.1,1.05)--cycle;
-  \fill[pink!80!orange,opacity=0.8] (-0.5,0.8)--(-0.55,1.18)--(-0.2,1.0)--cycle;
-  \fill[pink!80!orange,opacity=0.8] (0.5,0.8)--(0.55,1.18)--(0.2,1.0)--cycle;
-  \fill[orange!35!yellow,draw=orange!60!brown,thick] (0,0.55) ellipse (0.62 and 0.5);
-  \draw[brown!60!black,thick,line cap=round] (-0.38,0.65) arc (200:340:0.12) (0.14,0.65) arc (200:340:0.12);
-  \fill[pink!85!red] (0,0.45) -- (-0.05,0.5) -- (0.05,0.5) -- cycle;
-  \fill[pink,opacity=0.9] (-0.36,0.42) circle (0.11) (0.36,0.42) circle (0.11);
-  \draw[orange!60!brown,thin] (-0.65,0.5)--(-0.95,0.55) (-0.65,0.42)--(-0.95,0.38) (0.65,0.5)--(0.95,0.55) (0.65,0.42)--(0.95,0.38);
-  \fill[orange!35!yellow,draw=orange!60!brown,thick] (-0.2,0.0) ellipse (0.15 and 0.1) (0.2,0.0) ellipse (0.15 and 0.1);
-  \fill[pink!85!red!70] (0.85,1.25) .. controls (0.7,1.45) and (0.95,1.5) .. (0.85,1.33) .. controls (0.95,1.5) and (1.0,1.45) .. (0.85,1.25);}
-\providecommand{\TToso}{}\renewcommand{\TToso}[2]{% ô chứa mèo: vị trí, nội dung
+% ---- Câu 7: khung ảnh hình vuông ----
+\newcommand{\KTkhunganh}{%
+  \begin{tikzpicture}[font=\large]
+    \fill[black,opacity=0.2,rounded corners=2pt] (0.16,-0.16) rectangle (4.16,3.84);
+    % viền khung có vát cạnh
+    \fill[KTgosang!75!white] (0,4)--(4,4)--(3.65,3.65)--(0.35,3.65)--cycle;
+    \fill[KTgosang] (0,0)--(0,4)--(0.35,3.65)--(0.35,0.35)--cycle;
+    \fill[KTgo!80!black] (4,0)--(4,4)--(3.65,3.65)--(3.65,0.35)--cycle;
+    \fill[KTgo!65!black] (0,0)--(4,0)--(3.65,0.35)--(0.35,0.35)--cycle;
+    \draw[KTgo!55!black,thin] (0,0) rectangle (4,4);
+    % nền giấy lót
+    \fill[yellow!12!orange!12] (0.35,0.35) rectangle (3.65,3.65);
+    \draw[KTgo!50!black,thin] (0.35,0.35) rectangle (3.65,3.65);
+    % tranh
+    \begin{scope}
+      \clip (0.8,0.8) rectangle (3.2,3.2);
+      \shade[top color=cyan!40,bottom color=cyan!6] (0.8,0.8) rectangle (3.2,3.2);
+      \fill[white] (1.2,2.75) ellipse (0.3 and 0.13) (1.45,2.82) ellipse (0.28 and 0.17) (1.7,2.74) ellipse (0.3 and 0.12);
+      \fill[white,opacity=0.9] (2.2,2.35) ellipse (0.25 and 0.1) (2.0,2.4) ellipse (0.2 and 0.12);
+      % tia nắng và mặt trời
+      \foreach \a in {0,45,...,315}{\draw[orange!70!yellow,line width=1.2pt,line cap=round] ($(2.75,2.7)+(\a:0.34)$)--($(2.75,2.7)+(\a:0.46)$);}
+      \shade[ball color=yellow!90!orange] (2.75,2.7) circle (0.27);
+      % đồi xa, đồi gần
+      \fill[green!55!teal!45] (0.8,1.6) .. controls (1.4,2.1) and (2.0,1.4) .. (2.6,1.75) .. controls (2.9,1.9) and (3.1,1.8) .. (3.2,1.7) -- (3.2,0.8) -- (0.8,0.8) -- cycle;
+      \shade[top color=KTco,bottom color=green!55!black] (0.8,1.2) .. controls (1.5,1.55) and (2.2,0.95) .. (3.2,1.35) -- (3.2,0.8) -- (0.8,0.8) -- cycle;
+      % con đường
+      \fill[yellow!45!brown!35] (1.75,1.5) .. controls (1.9,1.2) and (1.4,1.0) .. (1.3,0.8) -- (2.3,0.8) .. controls (2.1,1.1) and (2.0,1.3) .. (1.85,1.5) -- cycle;
+      % ngôi nhà
+      \fill[black,opacity=0.14] (1.55,1.52) ellipse (0.5 and 0.06);
+      \fill[yellow!25!white,draw=KTgo,thick] (1.15,1.5) rectangle (1.95,2.2);
+      \fill[KTgo!80!black] (1.45,1.5) rectangle (1.65,1.9);
+      \fill[cyan!35,draw=KTgo,thin] (1.2,1.78) rectangle (1.38,1.98) (1.72,1.78) rectangle (1.9,1.98);
+      \fill[red!65!black!85,draw=red!40!black,thick] (1.02,2.2)--(1.55,2.7)--(2.08,2.2)--cycle;
+      \fill[red!40!black] (1.8,2.4) rectangle (1.92,2.65);
+      % cây
+      \fill[KTgo] (2.62,1.15) rectangle (2.68,1.5);
+      \shade[ball color=green!55!black] (2.65,1.7) circle (0.28);
+    \end{scope}
+    \draw[KTgo!45!black,line width=1.6pt] (0.8,0.8) rectangle (3.2,3.2);
+    % ánh kính
+    \fill[white,opacity=0.16] (0.8,2.1)--(0.8,3.2)--(1.9,3.2)--cycle;
+    \node[font=\bfseries\LARGE] at (-0.25,4.3) {D};\node[font=\bfseries\LARGE] at (4.25,4.3) {C};
+    \node[font=\bfseries\LARGE] at (-0.25,-0.6) {A};\node[font=\bfseries\LARGE] at (4.25,-0.6) {B};
+    \draw[<->,very thick,>=Stealth] (0.1,-0.95)--(3.9,-0.95);
+    \node[below] at (2,-1.05) {? cm};
+  \end{tikzpicture}}
+
+% ---- Câu 8a: chú mèo và chuỗi phép tính ----
+\newcommand{\KTmeo}{% mèo ngủ, vẽ tại (0,0), cao khoảng 1.5 cm
+  \draw[orange!70!brown,line width=2.4pt,line cap=round] (0.7,0.05) .. controls (1.15,0.2) and (1.2,0.55) .. (1.05,1.0);
+  \draw[orange!85!yellow,line width=1pt,line cap=round] (0.7,0.05) .. controls (1.15,0.2) and (1.2,0.55) .. (1.05,1.0);
+  \fill[orange!50!brown!75,draw=orange!55!brown,thick,line join=round] (-0.52,0.62)--(-0.64,1.38)--(-0.08,1.05)--cycle;
+  \fill[orange!50!brown!75,draw=orange!55!brown,thick,line join=round] (0.52,0.62)--(0.64,1.38)--(0.08,1.05)--cycle;
+  \fill[pink!85!orange] (-0.5,0.8)--(-0.57,1.2)--(-0.2,1.0)--cycle;
+  \fill[pink!85!orange] (0.5,0.8)--(0.57,1.2)--(0.2,1.0)--cycle;
+  \path[inner color=orange!15!yellow!70,outer color=orange!40!yellow,draw=orange!60!brown,thick] (0,0.55) ellipse (0.64 and 0.52);
+  \draw[brown!60!black,thick,line cap=round] (-0.4,0.66) arc (200:340:0.13) (0.14,0.66) arc (200:340:0.13);
+  \fill[pink!85!red] (0,0.5)--(-0.06,0.56)--(0.06,0.56)--cycle;
+  \draw[brown!60!black,thin] (0,0.5)--(0,0.45) (-0.08,0.4) .. controls (-0.04,0.38) .. (0,0.43) .. controls (0.04,0.38) .. (0.08,0.4);
+  \fill[pink,opacity=0.9] (-0.38,0.42) circle (0.11) (0.38,0.42) circle (0.11);
+  \draw[orange!55!brown,thin] (-0.66,0.52)--(-1.0,0.58) (-0.66,0.43)--(-1.0,0.4) (-0.64,0.35)--(-0.95,0.25) (0.66,0.52)--(1.0,0.58) (0.66,0.43)--(1.0,0.4) (0.64,0.35)--(0.95,0.25);
+  \fill[orange!30!yellow,draw=orange!60!brown,thick] (-0.22,0.0) ellipse (0.16 and 0.1) (0.22,0.0) ellipse (0.16 and 0.1);
+  \fill[pink!85!red!75] (0.92,1.28) .. controls (0.75,1.5) and (1.02,1.55) .. (0.92,1.37) .. controls (1.02,1.55) and (1.1,1.5) .. (0.92,1.28);}
+\newcommand{\KToso}[2]{% vị trí, nội dung (chú mèo ngồi trên ô)
   \begin{scope}[shift={(#1)}]
-    \draw[blue!60!cyan,line width=3pt,rounded corners=8pt,fill=white] (-1.0,-0.9) rectangle (1.0,0.55);
-    \draw[blue!25!white,line width=1pt,rounded corners=6pt] (-0.9,-0.8) rectangle (0.9,0.45);
-    \begin{scope}[shift={(-0.1,0.2)}]\TTmeo\end{scope}
-    \node[font=\Large\bfseries,blue!70!black] at (0,-0.5) {#2};
+    \draw[blue!65!cyan,line width=3.2pt,rounded corners=9pt,fill=white] (-1.0,-0.9) rectangle (1.0,0.55);
+    \draw[blue!20!white,line width=1.2pt,rounded corners=7pt] (-0.88,-0.78) rectangle (0.88,0.43);
+    \begin{scope}[shift={(-0.1,0.2)}]\KTmeo\end{scope}
+    \node[font=\Large,blue!70!black] at (0,-0.5) {#2};
   \end{scope}}
-\providecommand{\TTchuoimeo}{}\renewcommand{\TTchuoimeo}{%
+\newcommand{\KTchuoimeo}{%
   \begin{tikzpicture}[scale=0.82,font=\Large]
-    \TToso{0,0}{}\TToso{4.6,0}{}\TToso{9.2,0}{}\TToso{13.8,0}{5}
+    \KToso{0,0}{}\KToso{4.6,0}{}\KToso{9.2,0}{}\KToso{13.8,0}{5}
     \foreach \x/\t in {1.2/{$\times 4$},5.8/{$+12$},10.4/{$:\,8$}}{
-      \draw[->,>=Stealth,line width=2pt,blue!70!cyan] (\x,-0.45)--(\x+2.2,-0.45);
+      \draw[->,>=Stealth,line width=2.2pt,blue!65!cyan] (\x,-0.45)--(\x+2.2,-0.45);
       \node[blue!60!black,above] at (\x+1.1,-0.3) {\t};}
   \end{tikzpicture}}
 
-%---------- Câu 9a: tam giác chia thành 3 phần ----------
-\providecommand{\TTtamgiacchia}{}\renewcommand{\TTtamgiacchia}{%
+% ---- Câu 9a: tam giác chia 3 phần ----
+\newcommand{\KTtamgiacchia}{%
   \begin{tikzpicture}[scale=0.62,font=\large]
     \coordinate (A) at (3.2,4.3);\coordinate (B) at (0,0);\coordinate (M) at (2.7,0);
     \coordinate (N) at (4.85,0);\coordinate (C) at (7.9,0);
-    \fill[orange!25] (A)--(B)--(M)--cycle;
-    \fill[green!25] (A)--(M)--(N)--cycle;
-    \fill[cyan!22] (A)--(N)--(C)--cycle;
-    \draw[TTxanhtg,line width=2.6pt,line join=round] (A)--(B)--(C)--cycle (A)--(M) (A)--(N);
-    \foreach \p in {A,B,M,N,C}{\fill[TTxanhtg] (\p) circle (2.5pt);}
-    \node[above=3pt] at (A) {\bfseries A};
-    \foreach \p in {B,M,N,C}{\node[below=4pt] at (\p) {\bfseries \p};}
+    \begin{scope}[xshift=2.5pt,yshift=-2.5pt]\fill[black,opacity=0.12] (A)--(B)--(C)--cycle;\end{scope}
+    \shade[left color=orange!35,right color=orange!15] (A)--(B)--(M)--cycle;
+    \shade[left color=green!30,right color=green!14] (A)--(M)--(N)--cycle;
+    \shade[left color=cyan!35,right color=cyan!15] (A)--(N)--(C)--cycle;
+    \draw[KTxanhtg,line width=2.6pt,line join=round] (A)--(B)--(C)--cycle (A)--(M) (A)--(N);
+    \foreach \p in {A,B,M,N,C}{\fill[white,draw=KTxanhtg,thick] (\p) circle (3pt);}
+    \node[above=4pt] at (A) {\bfseries A};
+    \foreach \p in {B,M,N,C}{\node[below=5pt] at (\p) {\bfseries \p};}
   \end{tikzpicture}}
 
-%---------- Câu 9b: áo và quần ----------
-\providecommand{\TTao}{}\renewcommand{\TTao}[3]{% vị trí, màu nền, màu viền
+% ---- Câu 9b: áo và quần ----
+\newcommand{\KTao}[3]{% vị trí, màu nền, màu viền
   \begin{scope}[shift={(#1)},line join=round]
-    \fill[#2,draw=#3,line width=1.4pt] (0.0,0.95)--(0.35,1.4)--(0.5,1.4) .. controls (0.55,1.2) and (0.75,1.2) .. (0.8,1.4)--(0.95,1.4)--(1.3,0.95)--(1.05,0.7)--(0.95,0.8)--(0.95,0)--(0.35,0)--(0.35,0.8)--(0.25,0.7)--cycle;
-    \fill[#3] (0.65,0.6) circle (0.03) (0.65,0.4) circle (0.03);
+    \fill[black,opacity=0.15] (0.05,0.0)--(1.35,0.0)--(1.35,-0.06)--(0.05,-0.06)--cycle;
+    \path[top color=#2!70!white,bottom color=#2,draw=#3,line width=1.4pt] (0.0,0.95)--(0.35,1.4)--(0.5,1.4) .. controls (0.55,1.2) and (0.75,1.2) .. (0.8,1.4)--(0.95,1.4)--(1.3,0.95)--(1.05,0.7)--(0.95,0.8)--(0.95,0)--(0.35,0)--(0.35,0.8)--(0.25,0.7)--cycle;
+    \fill[#3,opacity=0.55] (0.5,1.4) .. controls (0.55,1.2) and (0.75,1.2) .. (0.8,1.4) .. controls (0.75,1.32) and (0.55,1.32) .. cycle;
+    \draw[#3,thin] (0.35,0.8)--(0.35,0.95) (0.95,0.8)--(0.95,0.95);
+    \fill[#3] (0.65,0.62) circle (0.03) (0.65,0.42) circle (0.03);
     \draw[#3,dashed,thin] (0.4,0.12)--(0.9,0.12);
+    \fill[white,opacity=0.25] (0.4,1.3)--(0.15,0.98)--(0.25,0.92)--(0.42,1.1)--cycle;
   \end{scope}}
-\providecommand{\TTquan}{}\renewcommand{\TTquan}[3]{%
+\newcommand{\KTquan}[3]{%
   \begin{scope}[shift={(#1)},line join=round]
-    \fill[#2,draw=#3,line width=1.4pt] (0,0)--(0,1.4)--(0.95,1.4)--(0.95,0)--(0.65,0)--(0.5,0.75)--(0.35,0)--cycle;
-    \fill[#3,opacity=0.5] (0,1.15) rectangle (0.95,1.4);
-    \draw[#3,thin] (0.1,1.0) rectangle (0.27,1.17);
+    \fill[black,opacity=0.15] (0.0,0.0)--(0.98,0.0)--(0.98,-0.06)--(0.0,-0.06)--cycle;
+    \path[top color=#2!85!white,bottom color=#2,draw=#3,line width=1.4pt] (0,0)--(0,1.4)--(0.95,1.4)--(0.95,0)--(0.65,0)--(0.5,0.75)--(0.35,0)--cycle;
+    \fill[#3,opacity=0.55] (0,1.15) rectangle (0.95,1.4);
+    \foreach \x in {0.12,0.45,0.78}{\fill[#2!60!black] (\x,1.1) rectangle (\x+0.07,1.4);}
+    \draw[#3,thin] (0.12,0.95) rectangle (0.3,0.78);
+    \draw[#3,dashed,thin] (0.08,0.05)--(0.08,0.9) (0.87,0.05)--(0.87,0.9);
   \end{scope}}
-\providecommand{\TTaoquan}{}\renewcommand{\TTaoquan}{%
-  \begin{tikzpicture}[scale=0.78,font=\large]
-    \TTao{0,0}{red!70!orange!90}{red!55!black}\TTao{1.55,0}{yellow!85!orange}{yellow!50!orange!75!black}\TTao{3.1,0}{blue!65!cyan!85}{blue!55!black}
-    \node at (2.15,-0.45) {3 chiếc áo};
-    \TTquan{6.4,0}{gray!50!black!85}{black!80}\TTquan{7.9,0}{brown!70!orange!50}{brown!50!black}\TTquan{9.4,0}{blue!55!violet!80}{blue!50!violet!50!black}
-    \node at (8.35,-0.45) {3 chiếc quần};
+\newcommand{\KTaoquan}{%
+  \begin{tikzpicture}[scale=0.8,font=\large]
+    \KTao{0,0}{KTaodo}{KTaododam}\KTao{1.6,0}{KTaovang}{KTaovangdam}\KTao{3.2,0}{KTaoxanh}{KTaoxanhdam}
+    \node at (2.3,-0.55) {3 chiếc áo};
+    \KTquan{6.5,0}{KTquanden}{KTquandenD}\KTquan{8.1,0}{KTquannau}{KTquannauD}\KTquan{9.7,0}{KTquantim}{KTquantimD}
+    \node at (8.55,-0.55) {3 chiếc quần};
   \end{tikzpicture}}
 
-%---------- Câu 10: sơ đồ Mai - Lan ----------
-\providecommand{\TTsodosao}{}\renewcommand{\TTsodosao}{%
+% ---- Biểu tượng ngôi sao giấy và thuyền giấy ----
+\newcommand{\KTsao}[1]{\node[star,star points=5,star point ratio=2.3,top color=yellow!60,bottom color=orange!80,draw=orange!80!black,thick,minimum size=0.75cm,inner sep=0pt] at (#1) {};}
+\newcommand{\KTthuyen}[1]{\begin{scope}[shift={(#1)},line join=round]
+  \fill[black,opacity=0.15] (-0.3,-0.18) ellipse (0.4 and 0.05);
+  \path[top color=orange!35,bottom color=orange!75!red,draw=red!50!brown,thick] (-0.46,-0.02)--(0.46,-0.02)--(0.3,-0.2)--(-0.3,-0.2)--cycle;
+  \fill[yellow!35,draw=orange!70!brown,thick] (-0.35,0)--(0.05,0.55)--(0.05,0)--cycle;
+  \fill[orange!60,draw=orange!70!brown,thick] (0.12,0)--(0.12,0.4)--(0.42,0)--cycle;\end{scope}}
+
+% ---- Câu 10: sơ đồ Mai - Lan ----
+\newcommand{\KTsodosao}{%
   \begin{tikzpicture}[font=\large]
     \node[anchor=east,font=\bfseries\large] at (-0.2,2.7) {Mai};
     \node[anchor=east,font=\bfseries\large] at (-0.2,0.4) {Lan};
-    \draw[very thick] (0,2.7)--(5.6,2.7); \TTmoc{0}{2.7}\TTmoc{5.6}{2.7}
+    \KTsao{-1.9,2.7}\KTsao{-1.9,0.4}
+    \fill[yellow!35] (0,2.58) rectangle (5.6,2.82);
+    \fill[yellow!35] (0,0.28) rectangle (3.7,0.52);
+    \draw[very thick] (0,2.7)--(5.6,2.7); \KTmoc{0}{2.7}\KTmoc{5.6}{2.7}
     \draw[very thick] (0,0.4)--(3.7,0.4); \draw[very thick,dashed] (3.7,0.4)--(5.6,0.4);
-    \TTmoc{0}{0.4}\TTmoc{3.7}{0.4}\TTmoc{5.6}{0.4}
-    \draw[TTnet] (0,2.55)--(0,0.55) (5.6,2.55)--(5.6,1.6);
-    \draw[TTngoac] (0,2.95)--(5.6,2.95) node[midway,above=11pt] {\TTcham[1.6cm]\ ngôi sao};
-    \draw[TTngoac] (3.7,0.7)--(5.6,0.7) node[midway,above=11pt,xshift=-0.8cm] {\TTcham[1.1cm]\ ngôi sao};
-    \draw[TTngoac] (3.7,0.15)--(0,0.15) node[midway,below=11pt] {? ngôi sao};
-    \draw[TTngoac] (5.95,2.8)--(5.95,0.3) node[midway,right=11pt] {? ngôi sao};
+    \KTmoc{0}{0.4}\KTmoc{3.7}{0.4}\KTmoc{5.6}{0.4}
+    \draw[KTnet] (0,2.55)--(0,0.55) (5.6,2.55)--(5.6,1.6);
+    \draw[KTngoac] (0,2.95)--(5.6,2.95) node[midway,above=11pt] {\KTcham[1.6cm]\ ngôi sao};
+    \draw[KTngoac] (3.7,0.7)--(5.6,0.7) node[midway,above=11pt,xshift=-0.8cm] {\KTcham[1.1cm]\ ngôi sao};
+    \draw[KTngoac] (3.7,0.15)--(0,0.15) node[midway,below=11pt] {? ngôi sao};
+    \draw[KTngoac] (5.95,2.8)--(5.95,0.3) node[midway,right=11pt] {? ngôi sao};
   \end{tikzpicture}}
 
-%---------- Câu 11: mảnh vườn chữ nhật ----------
-\providecommand{\TTvuonhcn}{}\renewcommand{\TTvuonhcn}{%
+% ---- Câu 11: mảnh vườn chữ nhật ----
+\newcommand{\KTvuon}[1]{% #1 = 0: chưa mở rộng, 1: mở rộng
   \begin{tikzpicture}[font=\large]
-    \draw[line width=1.8pt] (0,0) rectangle (4.4,2.6);
-    \node[above] at (2.2,2.7) {14 m};
+    \fill[black,opacity=0.12] (0.1,-0.1) rectangle (4.5,2.7);
+    \shade[top color=green!35!lime!45,bottom color=green!45!lime!70] (0,0) rectangle (4.4,2.6);
+    \foreach \x in {0.55,1.1,...,4.2}{\draw[white,opacity=0.18,line width=3pt] (\x,0.05)--(\x,2.55);}
+    \draw[KTgo,line width=2.2pt] (0,0) rectangle (4.4,2.6);
+    \draw[KTgosang,dash pattern=on 1.4pt off 5pt,line width=5pt] (0,0) rectangle (4.4,2.6);
+    \if#1 0 \node[above] at (2.2,2.75) {14 m};\fi
     \node[rotate=90,above] at (-0.1,1.3) {8 m};
-  \end{tikzpicture}}
-\providecommand{\TTvuonmorong}{}\renewcommand{\TTvuonmorong}{%
-  \begin{tikzpicture}[font=\large]
-    \draw[line width=1.8pt] (0,0) rectangle (4.4,2.6);
-    \draw[line width=1.8pt,dash pattern=on 5pt off 3.5pt] (4.4,0)--(6.0,0)--(6.0,2.6)--(4.4,2.6);
-    \node[above] at (5.2,2.7) {5 m};
-    \node[rotate=90,above] at (-0.1,1.3) {8 m};
+    \if#1 1
+      \shade[left color=green!30!lime!25,right color=green!30!lime!15,opacity=0.9] (4.4,0) rectangle (6.0,2.6);
+      \draw[KTgo,line width=2pt,dash pattern=on 5pt off 3.5pt] (4.4,0)--(6.0,0)--(6.0,2.6)--(4.4,2.6);
+      \node[above] at (5.2,2.75) {5 m};
+    \fi
   \end{tikzpicture}}
 
-%---------- Câu 12: hình vuông 2x2 ----------
-\providecommand{\TTvuonghai}{}\renewcommand{\TTvuonghai}{%
+% ---- Câu 12: hình vuông ghép từ 4 hình vuông nhỏ ----
+\newcommand{\KTvuonghai}{%
   \begin{tikzpicture}
-    \fill[gray!35] (0.12,-0.12) rectangle (3.12,2.88);
-    \fill[cyan!45] (0,1.5) rectangle (1.5,3); \fill[orange!50!yellow!70] (1.5,1.5) rectangle (3,3);
-    \fill[orange!50!yellow!70] (0,0) rectangle (1.5,1.5); \fill[cyan!45] (1.5,0) rectangle (3,1.5);
+    \fill[black,opacity=0.2] (0.14,-0.14) rectangle (3.14,2.86);
+    \shade[top color=cyan!35,bottom color=cyan!60] (0,1.5) rectangle (1.5,3);
+    \shade[top color=yellow!60!orange!60,bottom color=orange!60!yellow!80] (1.5,1.5) rectangle (3,3);
+    \shade[top color=yellow!60!orange!60,bottom color=orange!60!yellow!80] (0,0) rectangle (1.5,1.5);
+    \shade[top color=cyan!35,bottom color=cyan!60] (1.5,0) rectangle (3,1.5);
+    \foreach \x/\y in {0/1.5,1.5/1.5,0/0,1.5/0}{\fill[white,opacity=0.3] (\x+0.08,\y+1.35) rectangle (\x+1.42,\y+1.42);}
     \draw[blue!30!black,line width=2.6pt] (0,0) rectangle (3,3) (1.5,0)--(1.5,3) (0,1.5)--(3,1.5);
   \end{tikzpicture}}
 
-%---------- Câu 13: sơ đồ thuyền ----------
-\providecommand{\TTsodothuyen}{}\renewcommand{\TTsodothuyen}{%
+% ---- Câu 13: sơ đồ thuyền ----
+\newcommand{\KTsodothuyen}{%
   \begin{tikzpicture}[font=\large]
     \node[anchor=east,font=\bfseries\large] at (-0.2,2.6) {Nam};
     \node[anchor=east,font=\bfseries\large] at (-0.2,0.5) {Bình};
-    \draw[very thick] (0,2.6)--(6,2.6); \foreach \x in {0,2,4,6}{\TTmoc{\x}{2.6}}
-    \draw[very thick] (0,0.5)--(2,0.5); \TTmoc{0}{0.5}\TTmoc{2}{0.5}
-    \draw[TTnet] (0,2.45)--(0,0.65) (2,2.45)--(2,0.65);
-    \draw[TTngoac] (0,2.85)--(6,2.85) node[midway,above=11pt] {? chiếc};
-    \draw[TTngoac] (2,0.25)--(0,0.25) node[midway,below=11pt] {? chiếc};
-    \draw[TTngoac] (6.4,2.7)--(6.4,0.35) node[midway,right=11pt] {40 chiếc};
+    \KTthuyen{-1.9,2.5}\KTthuyen{-2.0,0.4}
+    \fill[cyan!22] (0,2.48) rectangle (6,2.72);\fill[cyan!22] (0,0.38) rectangle (2,0.62);
+    \draw[very thick] (0,2.6)--(6,2.6); \foreach \x in {0,2,4,6}{\KTmoc{\x}{2.6}}
+    \draw[very thick] (0,0.5)--(2,0.5); \KTmoc{0}{0.5}\KTmoc{2}{0.5}
+    \draw[KTnet] (0,2.45)--(0,0.65) (2,2.45)--(2,0.65);
+    \draw[KTngoac] (0,2.85)--(6,2.85) node[midway,above=11pt] {? chiếc};
+    \draw[KTngoac] (2,0.25)--(0,0.25) node[midway,below=11pt] {? chiếc};
+    \draw[KTngoac] (6.4,2.7)--(6.4,0.35) node[midway,right=11pt] {40 chiếc};
   \end{tikzpicture}}
 
-%---------- Câu 14: mảnh vườn có ao ----------
-\providecommand{\TTcay}{}\renewcommand{\TTcay}[2]{% vị trí, bán kính
+% ---- Câu 14: mảnh vườn có ao ----
+\newcommand{\KTcay}[2]{% vị trí, bán kính
   \begin{scope}[shift={(#1)}]
-    \fill[green!30!black,opacity=0.3] (0.12*#2,-0.75*#2) ellipse (1.0*#2 and 0.3*#2);
-    \fill[brown!60!black] (-0.05*#2,-1.0*#2) rectangle (0.05*#2,-0.6*#2);
-    \shade[ball color=green!55!black] (0,0) circle (#2);
-    \fill[white,opacity=0.35] (-0.35*#2,0.35*#2) circle (0.22*#2);
+    \fill[black,opacity=0.18] (0.25*#2,-0.95*#2) ellipse (1.05*#2 and 0.3*#2);
+    \shade[left color=brown!70!black,right color=brown!40] (-0.09*#2,-1.0*#2) rectangle (0.09*#2,-0.2*#2);
+    \shade[ball color=green!60!black] (0,0) circle (#2);
+    \shade[ball color=green!45!lime] (0.12*#2,0.18*#2) circle (0.62*#2);
+    \fill[white,opacity=0.3] (-0.4*#2,0.4*#2) ellipse (0.2*#2 and 0.12*#2);
   \end{scope}}
-\providecommand{\TThoa}{}\renewcommand{\TThoa}[2]{\fill[#2] (#1) circle (0.07) ++(0.08,0.05) circle (0.07) ++(-0.04,0.09) circle (0.07);\fill[yellow] (#1) circle (0.03);}
-\providecommand{\TTvuonao}{}\renewcommand{\TTvuonao}{%
-  \begin{tikzpicture}[font=\large,x=0.68cm,y=0.68cm]
-    % mặt cỏ (hình chữ nhật 12 x 8, khuyết ao 3 x 2)
-    \path[fill=green!45!lime!55] (0,0) -- (12,0) -- (12,8) -- (7.5,8) -- (7.5,6) -- (4.5,6) -- (4.5,8) -- (0,8) -- cycle;
-    \foreach \i in {1,...,11}{\draw[white,opacity=0.07,line width=2pt] (\i,0)--(\i,8);}
+\newcommand{\KThoa}[2]{\begin{scope}[shift={(#1)}]
+  \foreach \a in {0,72,...,288}{\fill[#2,draw=gray!55,very thin] (\a:0.085) circle (0.065);}
+  \fill[yellow!90!orange] (0,0) circle (0.04);\end{scope}}
+\newcommand{\KTvuonao}{%
+  \begin{tikzpicture}[font=\large,x=0.76cm,y=0.76cm]
+    \def\duong{(0,0)--(12,0)--(12,8)--(7.5,8)--(7.5,6)--(4.5,6)--(4.5,8)--(0,8)--cycle}
+    \begin{scope}[xshift=4pt,yshift=-4pt]\fill[black,opacity=0.13] \duong;\end{scope}
+    \begin{scope}
+      \clip \duong;
+      \fill[green!55!lime!60] (0,0) rectangle (12,8);
+      \foreach \i in {0,2,...,10}{\fill[green!40!lime!55,opacity=0.55] (\i,0) rectangle (\i+1,8);}
+      \shade[top color=white,bottom color=green!40!black,opacity=0.18] (0,0) rectangle (12,8);
+      \foreach \x/\y/\c in {1.2/3.1/pink,3.4/6.8/white,5.6/4.2/yellow,8.3/5.6/pink,2.5/0.7/white,9.5/7.3/yellow,7.2/0.9/pink,0.8/6.2/yellow}{\fill[\c] (\x,\y) circle (0.06);}
+    \end{scope}
     % ao
-    \shade[top color=cyan!25,bottom color=cyan!70!blue] (4.5,6) rectangle (7.5,8);
-    \draw[white,thick] (4.8,7.4) .. controls (5.1,7.55) and (5.4,7.25) .. (5.7,7.4);
-    \draw[white,thick] (5.9,6.7) .. controls (6.2,6.85) and (6.4,6.6) .. (6.6,6.7);
-    \fill[pink!90!red] (5.0,6.55) ellipse (0.15 and 0.2);\fill[yellow] (5.0,6.5) circle (0.05);
-    \fill[green!55!black] (7.1,6.65) circle (0.3);\fill[green!55!black] (6.5,6.6)--(6.85,6.75)--(6.85,6.5)--cycle;
-    \node[blue!60!black,font=\itshape\large] at (6.1,6.45) {ao};
-    % cây, đất trồng hoa
-    \TTcay{2.0,5.3}{0.55}\TTcay{11.0,6.8}{0.4}\TTcay{3.0,1.7}{0.4}\TTcay{6.8,2.4}{0.42}
-    \fill[TTdat] (10.0,2.5) ellipse (1.6 and 0.75);
-    \foreach \x/\y/\c in {9.0/2.6/pink,9.5/2.9/yellow,10.0/2.7/violet!50,10.4/3.0/white,10.7/2.4/orange!80,9.6/2.2/red!60,10.2/2.1/pink,11.0/2.8/yellow}{\TThoa{\x,\y}{\c}}
-    % hàng rào (gỗ) bao quanh, vẽ đậm + các cọc nhỏ
-    \draw[TTgo!90!orange,line width=2.4pt,line join=round] (0,0)--(12,0)--(12,8)--(7.5,8)--(7.5,6)--(4.5,6)--(4.5,8)--(0,8)--cycle;
-    \draw[TTgo!50!black,line width=3pt,dash pattern=on 1.2pt off 4.5pt] (0,0)--(12,0)--(12,8)--(7.5,8)--(7.5,6)--(4.5,6)--(4.5,8)--(0,8)--cycle;
+    \shade[top color=cyan!25,bottom color=blue!55!cyan] (4.5,6) rectangle (7.5,8);
+    \draw[white,line width=1.1pt,line cap=round] (4.85,7.45) .. controls (5.1,7.6) and (5.4,7.3) .. (5.7,7.45);
+    \draw[white,line width=1.1pt,line cap=round] (5.9,6.75) .. controls (6.15,6.9) and (6.4,6.65) .. (6.65,6.75);
+    \draw[white,opacity=0.7,thin] (5.1,7.0) ellipse (0.5 and 0.15);
+    \fill[green!55!black,draw=green!30!black,thin] (5.1,6.55) ellipse (0.45 and 0.2);
+    \fill[pink!90!red,draw=pink!50!red,thin] (5.1,6.7) circle (0.13);
+    \fill[orange!85!yellow,draw=orange!60!brown,thin] (6.7,7.25) ellipse (0.28 and 0.14);
+    \fill[orange!85!yellow,draw=orange!60!brown,thin] (6.95,7.25)--(7.18,7.4)--(7.18,7.1)--cycle;
+    \fill[white] (6.55,7.3) circle (0.03);
+    \node[blue!60!black,font=\itshape\large] at (6.05,6.35) {ao};
+    % cây và bồn hoa
+    \KTcay{2.0,5.3}{0.6}\KTcay{11.0,6.8}{0.45}\KTcay{3.0,1.8}{0.45}\KTcay{6.8,2.5}{0.5}
+    \path[inner color=KTdat!70!white,outer color=KTdat!85!black] (10,2.5) ellipse (1.6 and 0.75);
+    \foreach \x/\y/\c in {9.0/2.6/pink,9.45/2.95/yellow,9.9/2.7/violet!50!pink,10.3/3.0/white,10.7/2.45/orange,9.6/2.2/red!70!pink,10.15/2.1/pink,11.0/2.8/yellow,9.3/2.35/white,10.6/2.8/pink}{\KThoa{\x,\y}{\c}}
+    % hàng rào: ray + cọc
+    \draw[KTgosang!70!yellow,line width=2.2pt,line join=round] \duong;
+    \draw[KTgo!60!black,line width=6pt,dash pattern=on 1.8pt off 5.5pt,line join=round] \duong;
+    \draw[KTgosang!60!white,line width=1pt,line join=round] \duong;
     % kích thước
     \draw[<->,>=Stealth,thick] (-0.9,0)--(-0.9,8) node[midway,left=2pt,font=\Large] {8 m};
     \draw[<->,>=Stealth,thick] (0,-0.9)--(12,-0.9) node[midway,below=2pt,font=\Large] {12 m};
     \draw[<->,>=Stealth,thick] (4.5,8.7)--(7.5,8.7) node[midway,above=2pt,font=\Large] {3 m};
-    \draw[gray,thin] (4.5,8.05)--(4.5,8.9) (7.5,8.05)--(7.5,8.9);
-    \draw[<->,>=Stealth,thick] (8.1,8)--(8.1,6) node[midway,right=2pt,font=\Large,fill=white,fill opacity=0.8,text opacity=1,rounded corners=2pt,inner sep=1.5pt] {2 m};
+    \draw[gray,thin] (4.5,8.1)--(4.5,8.9) (7.5,8.1)--(7.5,8.9);
+    \draw[<->,>=Stealth,thick] (8.2,8)--(8.2,6) node[midway,right=2pt,font=\Large,fill=white,fill opacity=0.85,text opacity=1,rounded corners=2pt,inner sep=1.5pt] {2 m};
   \end{tikzpicture}}
 
-%---------- Câu 15: ba chiếc cân thăng bằng ----------
-\providecommand{\TTdua}{}\renewcommand{\TTdua}[1]{\begin{scope}[shift={(#1)}]% dưa hấu
+% ---- Câu 15: ba chiếc cân thăng bằng ----
+\newcommand{\KTdua}[1]{\begin{scope}[shift={(#1)}]% dưa hấu
+  \fill[black,opacity=0.15] (0.1,-0.5) ellipse (0.45 and 0.07);
   \shade[ball color=green!60!black] (0,0) circle (0.5);
-  \foreach \a in {-0.3,-0.12,0.06,0.24}{\draw[green!25!black,opacity=0.4,thin] (\a,0.46) .. controls (\a+0.07,0.1) and (\a+0.07,-0.1) .. (\a,-0.46);}
-  \draw[green!30!black,thick] (0,0.5)--(0.06,0.68);
-  \fill[white,opacity=0.35] (-0.2,0.2) ellipse (0.07 and 0.14);\end{scope}}
-\providecommand{\TToi}{}\renewcommand{\TToi}[1]{\begin{scope}[shift={(#1)}]% ổi
-  \shade[ball color=lime!60!yellow] (0,0) circle (0.38);
-  \draw[brown,thick] (0,0.36)--(0.02,0.46);\fill[green!60!black] (0.02,0.44)..controls (0.15,0.55) and (0.25,0.5)..(0.3,0.44)..controls (0.2,0.4) and (0.1,0.4)..cycle;
-  \fill[white,opacity=0.4] (-0.15,0.15) ellipse (0.05 and 0.08);\end{scope}}
-\providecommand{\TTcam}{}\renewcommand{\TTcam}[1]{\begin{scope}[shift={(#1)}]% cam
+  \begin{scope}\clip (0,0) circle (0.5);
+    \foreach \a in {-0.38,-0.19,0,0.19,0.38}{\draw[green!15!black,opacity=0.45,line width=1.6pt] (\a,0.5) .. controls (\a*1.6,0.15) and (\a*1.6,-0.15) .. (\a,-0.5);}
+  \end{scope}
+  \draw[green!30!black,line width=1.4pt,line cap=round] (0,0.5) .. controls (0.02,0.62) and (0.06,0.66) .. (0.12,0.72);
+  \fill[white,opacity=0.4] (-0.2,0.2) ellipse (0.07 and 0.14);\end{scope}}
+\newcommand{\KToi}[1]{\begin{scope}[shift={(#1)}]% ổi
+  \fill[black,opacity=0.15] (0.08,-0.38) ellipse (0.36 and 0.06);
+  \shade[ball color=lime!65!yellow] (0,0) circle (0.38);
+  \foreach \x/\y in {-0.12/-0.05,0.1/0.08,0.15/-0.15,-0.05/0.18,-0.2/0.1}{\fill[olive!70!black,opacity=0.5] (\x,\y) circle (0.016);}
+  \draw[brown,thick] (0,0.36)--(0.02,0.46);
+  \fill[green!55!black] (0.02,0.44) .. controls (0.15,0.56) and (0.25,0.5) .. (0.3,0.44) .. controls (0.2,0.4) and (0.1,0.4) .. cycle;
+  \fill[white,opacity=0.45] (-0.15,0.15) ellipse (0.05 and 0.09);\end{scope}}
+\newcommand{\KTcamq}[1]{\begin{scope}[shift={(#1)}]% cam
+  \fill[black,opacity=0.15] (0.06,-0.3) ellipse (0.28 and 0.05);
   \shade[ball color=orange] (0,0) circle (0.3);
-  \fill[green!55!black] (0.0,0.28)..controls (0.12,0.4) and (0.22,0.36)..(0.26,0.3)..controls (0.15,0.26) and (0.08,0.26)..cycle;
-  \fill[white,opacity=0.4] (-0.1,0.1) ellipse (0.04 and 0.07);\end{scope}}
-\providecommand{\TTcanmot}{}\renewcommand{\TTcanmot}[3]{% vị trí, nhãn, nội dung 2 đĩa: macro trái, macro phải
+  \foreach \x/\y in {-0.1/-0.08,0.08/0.0,0.0/0.12,-0.14/0.08,0.14/-0.12}{\fill[orange!40!red,opacity=0.5] (\x,\y) circle (0.012);}
+  \fill[green!50!black] (0.0,0.28) .. controls (0.12,0.4) and (0.22,0.36) .. (0.26,0.3) .. controls (0.15,0.26) and (0.08,0.26) .. cycle;
+  \fill[white,opacity=0.45] (-0.1,0.1) ellipse (0.04 and 0.07);\end{scope}}
+\newcommand{\KTcan}[3]{% vị trí, nhãn, các vật trên hai đĩa
   \begin{scope}[shift={(#1)}]
-    % chân đế
-    \fill[TTgo!80!black,draw=TTgo!50!black,thick] (-0.9,-2.0) .. controls (-0.7,-1.35) and (0.7,-1.35) .. (0.9,-2.0) -- cycle;
-    \shade[left color=TTgo!70!black,right color=TTgosang,middle color=TTgosang!70!yellow] (-0.1,-1.7) rectangle (0.1,0.05);
-    % đòn cân
-    \shade[top color=TTgosang,bottom color=TTgo,draw=TTgo!50!black,rounded corners=2pt] (-2.0,-0.07) rectangle (2.0,0.07);
-    \fill[yellow!70!orange!70,draw=orange!50!brown] (-1.95,0) circle (0.07) (1.95,0) circle (0.07);
-    \fill[yellow!80!orange!80,draw=orange!50!brown,thick] (0,0.05) circle (0.17);
-    % hai đĩa
+    % chân đế và trụ
+    \fill[black,opacity=0.15] (0,-2.05) ellipse (1.1 and 0.1);
+    \shade[left color=KTgo!55!black,right color=KTgosang,draw=KTgo!50!black,thick] (-0.9,-2.0) .. controls (-0.7,-1.35) and (0.7,-1.35) .. (0.9,-2.0) -- cycle;
+    \shade[left color=KTgo!70!black,right color=KTgosang!85!yellow,middle color=KTgosang] (-0.12,-1.75) rectangle (0.12,0.05);
+    % dây treo và đĩa
     \foreach \x in {-1.95,1.95}{
-      \draw[gray!70!black,thin] (\x,0) -- (\x-0.85,-1.25) (\x,0) -- (\x+0.85,-1.25);
-      \shade[top color=white,bottom color=gray!40,draw=gray!60!black,thick] (\x-0.95,-1.25) -- (\x+0.95,-1.25) .. controls (\x+0.8,-1.6) and (\x-0.8,-1.6) .. (\x-0.95,-1.25);}
+      \draw[gray!60!black,thin] (\x,0)--(\x-0.88,-1.25) (\x,0)--(\x+0.88,-1.25);
+      \path[top color=white,bottom color=gray!45,draw=gray!60!black,thick] (\x-0.98,-1.25) .. controls (\x-0.82,-1.66) and (\x+0.82,-1.66) .. (\x+0.98,-1.25) -- cycle;
+      \draw[gray!55!black,line width=1.4pt,line cap=round] (\x-0.98,-1.25)--(\x+0.98,-1.25);
+      \draw[white,opacity=0.8,thin] (\x-0.7,-1.4) .. controls (\x-0.4,-1.52) .. (\x-0.1,-1.54);}
+    % đòn cân
+    \shade[top color=KTgosang!85!white,bottom color=KTgo,draw=KTgo!50!black,rounded corners=2.5pt] (-2.05,-0.08) rectangle (2.05,0.08);
+    \fill[yellow!75!orange,draw=orange!50!brown] (-1.95,0) circle (0.075) (1.95,0) circle (0.075);
+    \shade[ball color=yellow!80!orange] (0,0.02) circle (0.19);
     #3
-    \node[font=\bfseries\Large] at (0,-2.4) {#2};
+    \node[font=\bfseries\Large] at (0,-2.5) {#2};
   \end{scope}}
-\providecommand{\TTbacan}{}\renewcommand{\TTbacan}{%
-  \begin{tikzpicture}[scale=0.82,font=\large]
-    % Cân 1: 1 dưa hấu = 2 ổi + 1 cam
-    \TTcanmot{0,0}{Cân 1}{\TTdua{-1.95,-0.75}\TToi{1.55,-0.9}\TToi{2.35,-0.9}\TTcam{1.95,-0.5}}
-    % Cân 2: 1 ổi = 3 cam
-    \TTcanmot{6.6,0}{Cân 2}{\TToi{-1.95,-0.9}\TTcam{1.6,-1.0}\TTcam{2.3,-1.0}\TTcam{1.95,-0.55}}
-    % Cân 3: 2 dưa hấu = ? cam
-    \TTcanmot{13.2,0}{Cân 3}{\TTdua{-2.4,-0.75}\TTdua{-1.5,-0.75}%
+\newcommand{\KTbacan}{%
+  \begin{tikzpicture}[scale=0.86,font=\large]
+    \KTcan{0,0}{Cân 1}{\KTdua{-1.95,-0.73}\KToi{1.55,-0.85}\KToi{2.35,-0.85}\KTcamq{1.95,-0.42}}
+    \KTcan{6.6,0}{Cân 2}{\KToi{-1.95,-0.85}\KTcamq{1.6,-0.95}\KTcamq{2.3,-0.95}\KTcamq{1.95,-0.45}}
+    \KTcan{13.2,0}{Cân 3}{\KTdua{-2.45,-0.73}\KTdua{-1.45,-0.73}%
       \draw[orange,very thick,dash pattern=on 3pt off 2pt,fill=orange!10] (1.95,-0.6) circle (0.42);
       \node[orange,font=\bfseries\Large] at (1.95,-0.6) {?};}
   \end{tikzpicture}}
 
 %=========================================================
-%                      NỘI DUNG ĐỀ
-%=========================================================
-{\centering
-  {\color{mauchinh!120}\bfseries\large ĐỀ KIỂM TRA CUỐI HỌC KỲ I -- NĂM HỌC 2026 -- 2027}\\[4pt]
-  {\color{mauchinh!120}\bfseries\Large PHÁT TRIỂN TƯ DUY CẤP ĐỘ C}\\[4pt]
-  {\itshape Thời gian làm bài: 40 phút}\par}
-\vspace{8pt}
-\providecommand{\TTdemcau}{}
-\newcounter{TTcau}
-\newcommand{\TTcauso}[1]{\stepcounter{TTcau}\par\bigskip\noindent\textbf{Câu \theTTcau.} \textit{(#1 điểm)} }
+\de{}
+%======================Tựa đề ======================
+	\def\tieude{ĐỀ KIỂM TRA CUỐI HỌC KÌ I}
+	\def\lop{C}
+    \def\namhoc{NĂM HỌC 2026 - 2027}
+    \def\thoigian{40}
+	\def\x{01}%mã đề
+	%bật tắt tựa đề
+	\name{\x}
 
-\TTcauso{0,5}Giá trị của biểu thức $56 : (2 \times 4)$ là:
-\TTchonbon{7}{14}{28}{3}
+%%==========Câu 1
+\begin{ex}%[Giá trị biểu thức có dấu ngoặc]
+    \textit{(0,5 điểm)} Giá trị của biểu thức $56 : (2 \times 4)$ là:
+    \choice
+    {\True $7$}
+    {$14$}
+    {$28$}
+    {$3$}
+    \loigiai{
+        Thực hiện phép tính trong ngoặc trước: $2 \times 4 = 8$.\\
+        Sau đó: $56 : 8 = 7$.
+    }
+\end{ex}
 
-\TTcauso{0,5}Thực hiện phép chia $47 : 5$, ta được:
-\TTchonhai{thương là 9, số dư là 2}{thương là 8, số dư là 7}{thương là 9, số dư là 1}{thương là 10, số dư là 3}
+%%==========Câu 2
+\begin{ex}%[Phép chia có dư]
+    \textit{(0,5 điểm)} Thực hiện phép chia $47 : 5$, ta được:
+    \choice
+    {\True thương là $9$, số dư là $2$}
+    {thương là $8$, số dư là $7$}
+    {thương là $9$, số dư là $1$}
+    {thương là $10$, số dư là $3$}
+    \loigiai{
+        $47 : 5 = 9$ (dư $2$) vì $5 \times 9 = 45$ và $47 - 45 = 2$.
+    }
+\end{ex}
 
-\noindent\begin{minipage}{\linewidth}
-\TTcauso{0,5}Chu vi hình tam giác $ABC$ dưới đây là:
-\TThinh{\TThinhtamgiac}
-\end{minipage}
-\TTchonbon{17 cm}{19 cm}{20 cm}{21 cm}
+%%==========Câu 3
+\begin{ex}%[Chu vi hình tam giác]
+    \textit{(0,5 điểm)} Chu vi hình tam giác $ABC$ dưới đây là:
+    \begin{center}
+        \KThinhtamgiac
+    \end{center}
+    \choice
+    {$17$ cm}
+    {\True $19$ cm}
+    {$20$ cm}
+    {$21$ cm}
+    \loigiai{
+        Chu vi hình tam giác $ABC$ là: $5 + 6 + 8 = 19$ (cm).
+    }
+\end{ex}
 
-\noindent\begin{minipage}{\linewidth}
-\TTcauso{0,5}Từ ba tấm thẻ ghi chữ số $1$, $2$, $3$ như hình bên dưới, ta lập được bao nhiêu số có hai chữ số khác nhau?
-\TThinh{\TTbathe}
-\end{minipage}
-\TTchonbon{3 số}{4 số}{6 số}{9 số}
+%%==========Câu 4
+\begin{ex}%[Lập số có hai chữ số khác nhau]
+    \textit{(0,5 điểm)} Từ ba tấm thẻ ghi chữ số $1$, $2$, $3$ như hình bên dưới, ta lập được bao nhiêu số có hai chữ số khác nhau?
+    \begin{center}
+        \KTbathe
+    \end{center}
+    \choice
+    {$3$ số}
+    {$4$ số}
+    {\True $6$ số}
+    {$9$ số}
+    \loigiai{
+        Chọn chữ số hàng chục có $3$ cách, chọn chữ số hàng đơn vị khác chữ số hàng chục có $2$ cách.\\
+        Số các số lập được là $3 \times 2 = 6$ số: $12$, $13$, $21$, $23$, $31$, $32$.
+    }
+\end{ex}
 
-\noindent\begin{minipage}{\linewidth}
-\TTcauso{0,5}Bao gạo tẻ nặng $35$ kg, bao gạo nếp nặng $52$ kg. Quan sát sơ đồ, bao gạo nếp nặng hơn bao gạo tẻ:
-\TThinh{\TTsodogao}
-\end{minipage}
-\TTchonbon{17 kg}{27 kg}{87 kg}{7 kg}
+%%==========Câu 5
+\begin{ex}%[Sơ đồ đoạn thẳng, so sánh hơn kém]
+    \textit{(0,5 điểm)} Bao gạo tẻ nặng $35$ kg, bao gạo nếp nặng $52$ kg. Quan sát sơ đồ, bao gạo nếp nặng hơn bao gạo tẻ:
+    \begin{center}
+        \KTsodogao
+    \end{center}
+    \choice
+    {\True $17$ kg}
+    {$27$ kg}
+    {$87$ kg}
+    {$7$ kg}
+    \loigiai{
+        Bao gạo nếp nặng hơn bao gạo tẻ số ki-lô-gam là: $52 - 35 = 17$ (kg).
+    }
+\end{ex}
 
-\TTcauso{1}Một hộp có $6$ chiếc bút. Cô giáo có $9$ hộp bút.\par
-\noindent a. Viết biểu thức thể hiện số chiếc bút của cô giáo.\par
-\noindent b. Cô giáo tặng các bạn $14$ chiếc bút. Hỏi cô giáo còn lại bao nhiêu chiếc bút?
-\TTbaigiai{\TTluoi{13}{6}}
+%%==========Câu 6
+\begin{ex}%[Biểu thức và bài toán có lời văn]
+    \textit{(1 điểm)} Một hộp có $6$ chiếc bút. Cô giáo có $9$ hộp bút.\\
+    a. Viết biểu thức thể hiện số chiếc bút của cô giáo.\\
+    b. Cô giáo tặng các bạn $14$ chiếc bút. Hỏi cô giáo còn lại bao nhiêu chiếc bút?
+    \begin{center}
+        \textbf{Bài giải}
+        \vspace{0.3cm}
+        \\
+        \khungotap{17}{5}
+    \end{center}
+    \loigiai{
+        a) Biểu thức thể hiện số chiếc bút của cô giáo là: $6 \times 9$.\\
+        b) Cô giáo có tất cả $6 \times 9 = 54$ (chiếc bút).\\
+        Cô giáo còn lại số chiếc bút là: $54 - 14 = 40$ (chiếc).\\
+        Đáp số: $40$ chiếc bút.
+    }
+\end{ex}
 
-\TTcauso{1}Một khung ảnh hình vuông $ABCD$ có chu vi là $36$ cm. Hỏi cạnh của khung ảnh dài bao nhiêu xăng-ti-mét?\par\medskip
-\noindent\begin{minipage}[c]{0.4\linewidth}\centering\TTkhunganh\end{minipage}\hfill
-\begin{minipage}[c]{0.55\linewidth}Cạnh của khung ảnh dài: \TTcham[2cm] cm\end{minipage}
+%%==========Câu 7
+\begin{ex}%[Chu vi hình vuông]
+    \textit{(1 điểm)} Một khung ảnh hình vuông $ABCD$ có chu vi là $36$ cm. Hỏi cạnh của khung ảnh dài bao nhiêu xăng-ti-mét?
+    \begin{center}
+        \begin{minipage}[c]{0.42\linewidth}\centering\KTkhunganh\end{minipage}\hfill
+        \begin{minipage}[c]{0.55\linewidth}Cạnh của khung ảnh dài: \KTcham[2cm] cm\end{minipage}
+    \end{center}
+    \loigiai{
+        Hình vuông có $4$ cạnh bằng nhau nên cạnh của khung ảnh dài là: $36 : 4 = 9$ (cm).
+    }
+\end{ex}
 
-\TTcauso{1}\par\smallskip
-\noindent a. Điền số thích hợp vào chỗ trống:
-\TThinh{\TTchuoimeo}
-\noindent b. Mai có một số cái kẹo. Mai cho bạn $8$ cái, sau đó mẹ cho Mai thêm $5$ cái. Bây giờ Mai có $20$ cái kẹo. Hỏi lúc đầu Mai có bao nhiêu cái kẹo?
-\TTbaigiai{\TTluoi{13}{4}}
+%%==========Câu 8
+\begin{ex}%[Tính ngược và bài toán ít hơn, nhiều hơn]
+    \textit{(1 điểm)}\\
+    a. Điền số thích hợp vào chỗ trống:
+    \begin{center}
+        \KTchuoimeo
+    \end{center}
+    b. Mai có một số cái kẹo. Mai cho bạn $8$ cái, sau đó mẹ cho Mai thêm $5$ cái. Bây giờ Mai có $20$ cái kẹo. Hỏi lúc đầu Mai có bao nhiêu cái kẹo?
+    \begin{center}
+        \textbf{Bài giải}
+        \vspace{0.3cm}
+        \\
+        \khungotap{17}{4}
+    \end{center}
+    \loigiai{
+        a) Tính ngược từ số $5$: $5 \times 8 = 40$; $40 - 12 = 28$; $28 : 4 = 7$.\\
+        Các số cần điền từ trái sang phải là: $7$; $28$; $40$.\\
+        b) Trước khi mẹ cho thêm, Mai có: $20 - 5 = 15$ (cái kẹo).\\
+        Lúc đầu Mai có: $15 + 8 = 23$ (cái kẹo).\\
+        Đáp số: $23$ cái kẹo.
+    }
+\end{ex}
 
-\TTcauso{1}\par\smallskip
-\noindent a. Đếm số hình tam giác có trong hình dưới đây:
-\TThinh{\TTtamgiacchia}
-\noindent Có tất cả \TTcham[2cm] hình tam giác.\par\smallskip
-\noindent b. Lan có $3$ chiếc áo và $3$ chiếc quần với màu sắc khác nhau như hình vẽ. Hỏi Lan có bao nhiêu cách chọn một bộ quần áo gồm một áo và một quần?
-\TThinh{\TTaoquan}
-\noindent Lan có \TTcham[2cm] cách chọn.
+%%==========Câu 9
+\begin{ex}%[Đếm hình và quy tắc nhân]
+    \textit{(1 điểm)}\\
+    a. Đếm số hình tam giác có trong hình dưới đây:
+    \begin{center}
+        \KTtamgiacchia
+    \end{center}
+    Có tất cả \KTcham[2cm] hình tam giác.\\[6pt]
+    b. Lan có $3$ chiếc áo và $3$ chiếc quần với màu sắc khác nhau như hình vẽ. Hỏi Lan có bao nhiêu cách chọn một bộ quần áo gồm một áo và một quần?
+    \begin{center}
+        \KTaoquan
+    \end{center}
+    Lan có \KTcham[2cm] cách chọn.
+    \loigiai{
+        a) Các đoạn thẳng trên đáy là $BM$, $MN$, $NC$. Mỗi hình tam giác có đỉnh $A$ và đáy là một đoạn gồm $1$, $2$ hoặc $3$ đoạn nhỏ liên tiếp: $3 + 2 + 1 = 6$.\\
+        Có tất cả $6$ hình tam giác.\\
+        b) Với mỗi chiếc áo có $3$ cách chọn quần. Số cách chọn là: $3 \times 3 = 9$ (cách).
+    }
+\end{ex}
 
-\TTcauso{1}Mai gấp được $35$ ngôi sao giấy để tặng cô giáo nhân ngày 20/11. Lan gấp được ít hơn Mai $12$ ngôi sao. Hỏi cả hai bạn gấp được tất cả bao nhiêu ngôi sao?\par\smallskip
-\noindent Viết số thích hợp vào chỗ chấm trên sơ đồ dưới đây:
-\TThinh{\TTsodosao}
-\TTbaigiai{\TTluoi{13}{6}}
+%%==========Câu 10
+\begin{ex}%[Bài toán ít hơn, tổng - sơ đồ đoạn thẳng]
+    \textit{(1 điểm)} Mai gấp được $35$ ngôi sao giấy để tặng cô giáo nhân ngày 20/11. Lan gấp được ít hơn Mai $12$ ngôi sao. Hỏi cả hai bạn gấp được tất cả bao nhiêu ngôi sao?\\
+    Viết số thích hợp vào chỗ chấm trên sơ đồ dưới đây:
+    \begin{center}
+        \KTsodosao
+    \end{center}
+    \begin{center}
+        \textbf{Bài giải}
+        \vspace{0.3cm}
+        \\
+        \khungotap{17}{5}
+    \end{center}
+    \loigiai{
+        Trên sơ đồ điền: Mai $35$ ngôi sao; phần ít hơn là $12$ ngôi sao.\\
+        Lan gấp được số ngôi sao là: $35 - 12 = 23$ (ngôi sao).\\
+        Cả hai bạn gấp được số ngôi sao là: $35 + 23 = 58$ (ngôi sao).\\
+        Đáp số: $58$ ngôi sao.
+    }
+\end{ex}
 
-\TTcauso{0,5}Bác Nam có một mảnh vườn hình chữ nhật có chiều dài $14$ m, chiều rộng $8$ m.
-\TThinh{\TTvuonhcn}
-\noindent Chu vi của mảnh vườn là: \TTcham[5cm]\par\smallskip
-\noindent Bác Nam mở rộng mảnh vườn bằng cách tăng chiều dài thêm $5$ m (phần nét đứt).
-\TThinh{\TTvuonmorong}
-\noindent Chu vi của mảnh vườn sau khi mở rộng là: \TTcham[5cm]
+%%==========Câu 11
+\begin{ex}%[Chu vi hình chữ nhật]
+    \textit{(0,5 điểm)} Bác Nam có một mảnh vườn hình chữ nhật có chiều dài $14$ m, chiều rộng $8$ m.
+    \begin{center}
+        \KTvuon{0}
+    \end{center}
+    Chu vi của mảnh vườn là: \KTcham[5cm]\\[4pt]
+    Bác Nam mở rộng mảnh vườn bằng cách tăng chiều dài thêm $5$ m (phần nét đứt).
+    \begin{center}
+        \KTvuon{1}
+    \end{center}
+    Chu vi của mảnh vườn sau khi mở rộng là: \KTcham[5cm]
+    \loigiai{
+        Chu vi mảnh vườn ban đầu là: $(14 + 8) \times 2 = 44$ (m).\\
+        Chiều dài mới là $14 + 5 = 19$ (m).\\
+        Chu vi mảnh vườn sau khi mở rộng là: $(19 + 8) \times 2 = 54$ (m).
+    }
+\end{ex}
 
-\TTcauso{0,5}Hình vuông bên dưới được ghép từ $4$ hình vuông nhỏ bằng nhau. Hỏi trong hình có tất cả bao nhiêu hình vuông (kể cả hình vuông nhỏ và hình vuông lớn)?
-\TThinh{\TTvuonghai}
-\noindent Đáp số: \TTcham[2cm] hình vuông
+%%==========Câu 12
+\begin{ex}%[Đếm hình vuông]
+    \textit{(0,5 điểm)} Hình vuông bên dưới được ghép từ $4$ hình vuông nhỏ bằng nhau. Hỏi trong hình có tất cả bao nhiêu hình vuông (kể cả hình vuông nhỏ và hình vuông lớn)?
+    \begin{center}
+        \KTvuonghai
+    \end{center}
+    Đáp số: \KTcham[2cm] hình vuông
+    \loigiai{
+        Có $4$ hình vuông nhỏ và $1$ hình vuông lớn.\\
+        Tổng số hình vuông là: $4 + 1 = 5$ (hình vuông).
+    }
+\end{ex}
 
-\noindent\begin{minipage}{\linewidth}
-\TTcauso{0,5}Hai bạn Bình và Nam cùng gấp thuyền giấy, cả hai bạn gấp được $40$ chiếc thuyền. Biết số thuyền của Nam gấp $3$ lần số thuyền của Bình. Hỏi mỗi bạn gấp được bao nhiêu chiếc thuyền?
-\TThinh{\TTsodothuyen}
-\end{minipage}
-\TTbaigiai{\TTluoi{13}{6}}
+%%==========Câu 13
+\begin{ex}%[Bài toán tổng - gấp một số lần]
+    \textit{(0,5 điểm)} Hai bạn Bình và Nam cùng gấp thuyền giấy, cả hai bạn gấp được $40$ chiếc thuyền. Biết số thuyền của Nam gấp $3$ lần số thuyền của Bình. Hỏi mỗi bạn gấp được bao nhiêu chiếc thuyền?
+    \begin{center}
+        \KTsodothuyen
+    \end{center}
+    \begin{center}
+        \textbf{Bài giải}
+        \vspace{0.3cm}
+        \\
+        \khungotap{17}{5}
+    \end{center}
+    \loigiai{
+        Theo sơ đồ, số thuyền của Bình là $1$ phần, số thuyền của Nam là $3$ phần.\\
+        Tổng số phần bằng nhau là: $1 + 3 = 4$ (phần).\\
+        Bình gấp được số chiếc thuyền là: $40 : 4 = 10$ (chiếc).\\
+        Nam gấp được số chiếc thuyền là: $40 - 10 = 30$ (chiếc).\\
+        Đáp số: Bình $10$ chiếc; Nam $30$ chiếc.
+    }
+\end{ex}
 
-\noindent\begin{minipage}{\linewidth}
-\TTcauso{0,5}Bác Ba muốn làm hàng rào bao quanh mảnh vườn có hình dạng như hình vẽ (tính cả phần rào dọc theo bờ ao). Hỏi hàng rào của bác Ba dài tất cả bao nhiêu mét?
-\TThinh{\TTvuonao}
-\end{minipage}
-\noindent Đáp số: \TTcham[2cm] m
+%%==========Câu 14
+\begin{ex}%[Chu vi hình ghép]
+    \textit{(0,5 điểm)} Bác Ba muốn làm hàng rào bao quanh mảnh vườn có hình dạng như hình vẽ (tính cả phần rào dọc theo bờ ao). Hỏi hàng rào của bác Ba dài tất cả bao nhiêu mét?
+    \begin{center}
+        \KTvuonao
+    \end{center}
+    Đáp số: \KTcham[2cm] m
+    \loigiai{
+        Hàng rào gồm: cạnh dưới $12$ m, hai cạnh bên $8 + 8$ m, cạnh trên $12 - 3 = 9$ m và ba cạnh bờ ao $2 + 3 + 2 = 7$ m.\\
+        Độ dài hàng rào là: $12 + 8 + 8 + 9 + 7 = 44$ (m).
+    }
+\end{ex}
 
-\noindent\begin{minipage}{\linewidth}
-\TTcauso{0,5}Quan sát ba chiếc cân thăng bằng dưới đây (các quả cùng loại có cân nặng bằng nhau). Hỏi cần đặt bao nhiêu quả cam vào đĩa bên phải của Cân 3 để cân thăng bằng?
-\TThinh{\TTbacan}
-\end{minipage}
-\noindent Đáp số: \TTcham[2cm] quả cam
+%%==========Câu 15
+\begin{ex}%[Cân thăng bằng]
+    \textit{(0,5 điểm)} Quan sát ba chiếc cân thăng bằng dưới đây (các quả cùng loại có cân nặng bằng nhau). Hỏi cần đặt bao nhiêu quả cam vào đĩa bên phải của Cân 3 để cân thăng bằng?
+    \begin{center}
+        \KTbacan
+    \end{center}
+    Đáp số: \KTcham[2cm] quả cam
+    \loigiai{
+        Cân 2: $1$ quả ổi nặng bằng $3$ quả cam.\\
+        Cân 1: $1$ quả dưa hấu nặng bằng $2$ quả ổi và $1$ quả cam, tức là $2 \times 3 + 1 = 7$ (quả cam).\\
+        Cân 3: $2$ quả dưa hấu nặng bằng $2 \times 7 = 14$ (quả cam).\\
+        Vậy cần đặt $14$ quả cam.
+    }
+\end{ex}
 
-\par\bigskip
-{\centering\bfseries ---HẾT---\par}
+\begin{center}
+       \faGg\faGg\quad \textbf{HẾT} \quad\faGg\faGg
+\end{center}
 \end{document}
