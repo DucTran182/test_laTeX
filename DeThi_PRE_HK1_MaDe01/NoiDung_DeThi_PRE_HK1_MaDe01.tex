@@ -1,5 +1,8 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
+\makeatletter
+\@ifundefined{ObjKeo}{\InputIfFileExists{hinhve}{}{\InputIfFileExists{DeThi_PRE_HK1_MaDe01/hinhve}{}{\InputIfFileExists{../hinhve}{}{}}}}{}
+\makeatother
 %=====================================================================
 % ĐÁNH GIÁ NĂNG LỰC CUỐI HỌC KỲ 1 - PHÁT TRIỂN TƯ DUY CẤP ĐỘ PRE - MÃ ĐỀ 01 (5 trang)
 % Nội dung đề (đã phản biện và sửa lỗi). Đầu/chân trang do main.tex đảm nhiệm.
@@ -26,13 +29,13 @@
   \vspace{9pt}\noindent\dotfill\par\vspace{9pt}\noindent\dotfill\par\vspace{2pt}}}
 \vspace{5pt}
 
-\noindent\colorbox{black}{\color{white}\sffamily\bfseries\large\ MÃ ĐỀ 01\ }\ {\itshape (Đề thi gồm \pageref{LastPage} trang)}
+\noindent\colorbox{black}{\color{white}\sffamily\bfseries\large\ MÃ ĐỀ 01\ }\ {\itshape (Đề thi gồm 5 trang)}
 
 %---------------- Câu 1
 \DTCau{1} Có \DTbl{4} chiếc kẹo, bạn Bi đã ăn \DTbl{1} chiếc kẹo. Phép tính nào dưới đây biểu diễn đúng số kẹo còn lại?
 \DTHinh{\scalebox{.8}{\begin{tikzpicture}
   \DTKhung{-4.4}{-1.0}{4.4}{1.0}{red}
-  \foreach \x/\c in {-3.15/cDo,-1.05/cXanh,1.05/cCam,3.15/cLaSang}{\begin{scope}[shift={(\x,0)},scale=1.05]\ObjKeo{\c}\end{scope}}
+  \foreach \x/\c in {-3.15/dtcDo,-1.05/dtcXanh,1.05/dtcCam,3.15/dtcLaSang}{\begin{scope}[shift={(\x,0)},scale=1.05]\ObjKeo{\c}\end{scope}}
   \DTGach{3.15}{0}
 \end{tikzpicture}}}
 \DTOpts{\DTbl{$4+1$.}}{\DTbl{$4-1$.}}{\DTbl{$3+1$.}}{\DTbl{$4+0$.}}
@@ -42,8 +45,8 @@
 \DTHinh{\scalebox{.74}{\begin{tikzpicture}
   \DTKhung{-4.3}{-.1}{-.6}{2.7}{red}
   \DTKhung{.6}{-.1}{4.3}{2.7}{blue}
-  \foreach \x/\c in {-2.95/cHong,-1.95/cDo}{\begin{scope}[shift={(\x,1.55)},scale=.95]\ObjBongBay{\c}\end{scope}}
-  \foreach \x/\c in {1.5/cXanh,2.45/cXanh,3.4/cXanh}{\begin{scope}[shift={(\x,1.55)},scale=.95]\ObjBongBay{\c}\end{scope}}
+  \foreach \x/\c in {-2.95/dtcHong,-1.95/dtcDo}{\begin{scope}[shift={(\x,1.55)},scale=.95]\ObjBongBay{\c}\end{scope}}
+  \foreach \x/\c in {1.5/dtcXanh,2.45/dtcXanh,3.4/dtcXanh}{\begin{scope}[shift={(\x,1.55)},scale=.95]\ObjBongBay{\c}\end{scope}}
   \draw[-{Stealth[length=7pt]},orange!80!brown,line width=1.5pt] (-2.45,-.2) .. controls (-2.4,-.55) and (-1,-.75) .. (-.35,-.75);
   \draw[-{Stealth[length=7pt]},orange!80!brown,line width=1.5pt] (2.45,-.2) .. controls (2.4,-.55) and (1,-.75) .. (.35,-.75);
   \node[draw=orange!80!brown,fill=yellow!35,rounded corners=6pt,font=\sffamily\bfseries,inner sep=4pt,line width=.8pt] at (0,-.75) {Gộp lại};
@@ -55,7 +58,7 @@
 \DTCau{3} Quan sát hình vẽ các bông hoa và ngôi sao rồi điền số thích hợp vào mỗi ô trống:
 \DTHinh{\scalebox{.7}{\begin{tikzpicture}
   \DTKhung{-4.3}{-1.95}{4.3}{1.85}{green!60!black}
-  \foreach \x/\c in {-3.0/cHong,-1.5/cDo,0/cHong,1.5/orange,3.0/cHong}{\begin{scope}[shift={(\x,.85)},scale=1.15]\ObjHoa{\c}\end{scope}}
+  \foreach \x/\c in {-3.0/dtcHong,-1.5/dtcDo,0/dtcHong,1.5/orange,3.0/dtcHong}{\begin{scope}[shift={(\x,.85)},scale=1.15]\ObjHoa{\c}\end{scope}}
   \foreach \x in {-2.25,-.75,.75,2.25}{\begin{scope}[shift={(\x,-1.1)},scale=1.35]\ObjSao\end{scope}}
 \end{tikzpicture}}}
 \vspace{2pt}
@@ -71,7 +74,7 @@
 \vspace*{-4pt}
 \DTCau{4} Quan sát hình vẽ và điền số thích hợp vào mỗi ô trống:
 \DTHinh{\begin{tikzpicture}[x=1cm,y=1cm]
-  \tikzset{eq/.style={font=\Large,text=cXanhSo}}
+  \tikzset{eq/.style={font=\Large,text=dtcXanhSo}}
   % ô A: 2 + 3
   \begin{scope}[shift={(-8.3,2.4)}]
     \DTKhung{0}{0}{8.1}{2.1}{red}
@@ -107,7 +110,7 @@
 
 \DTCau{5} Điền số thích hợp vào mỗi ô trống \textit{(thêm cho đủ hoặc tìm số đã bớt đi)}:
 \DTHinh{\begin{tikzpicture}[x=1cm,y=1cm]
-  \tikzset{eq/.style={font=\Large,text=cXanhSo}}
+  \tikzset{eq/.style={font=\Large,text=dtcXanhSo}}
   \begin{scope}[shift={(-8.3,2.4)}]
     \DTKhung{0}{0}{8.1}{2.1}{red}
     \foreach \x in {.7,1.45}{\begin{scope}[shift={(\x,1.05)},scale=.85]\ObjDau\end{scope}}
@@ -144,7 +147,7 @@
 \hspace{1em}a) Dãy số trên các toa tàu:
 \DTHinh{\begin{tikzpicture}
   \begin{scope}[shift={(-5.2,0)}]\ObjDauTau\end{scope}
-  \foreach \x/\c/\n in {-2.75/cVang/5,-.95/cLaSang/4,.85/cXanh!50!white/3,2.65/cHong!50!white/\textcolor{red!75!black}{?},4.45/cCam!60!white/1}{%
+  \foreach \x/\c/\n in {-2.75/dtcVang/5,-.95/dtcLaSang/4,.85/dtcXanh!50!white/3,2.65/dtcHong!50!white/\textcolor{red!75!black}{?},4.45/dtcCam!60!white/1}{%
     \begin{scope}[shift={(\x,0)}]\ObjToaTau{\c}{\n}\end{scope}}
 \end{tikzpicture}}
 \vspace{2pt}
@@ -170,10 +173,10 @@
   \DTKhung{-6.6}{-.6}{6.6}{4.4}{gray}
   \begin{scope}[shift={(0,0)}]\ObjCan\end{scope}
   % đĩa trái: 8 khối (2 hàng x 4)
-  \foreach \i in {0,...,3}{\foreach \j in {0,1}{\begin{scope}[shift={({-5.5+\i*.69},{1.05+.11+\j*.69})},scale=1.15]\ObjKhoi{cXanh}\end{scope}}}
+  \foreach \i in {0,...,3}{\foreach \j in {0,1}{\begin{scope}[shift={({-5.5+\i*.69},{1.05+.11+\j*.69})},scale=1.15]\ObjKhoi{dtcXanh}\end{scope}}}
   % đĩa phải: 5 khối + túi
-  \foreach \i in {0,1,2}{\begin{scope}[shift={({3.0+\i*.69},1.16)},scale=1.15]\ObjKhoi{cVang}\end{scope}}
-  \foreach \i in {0,1}{\begin{scope}[shift={({3.0+\i*.69},{1.16+.69})},scale=1.15]\ObjKhoi{cVang}\end{scope}}
+  \foreach \i in {0,1,2}{\begin{scope}[shift={({3.0+\i*.69},1.16)},scale=1.15]\ObjKhoi{dtcVang}\end{scope}}
+  \foreach \i in {0,1}{\begin{scope}[shift={({3.0+\i*.69},{1.16+.69})},scale=1.15]\ObjKhoi{dtcVang}\end{scope}}
   \begin{scope}[shift={(5.75,1.1)},scale=1.2]\ObjTui\end{scope}
 \end{tikzpicture}}}
 \DTDapSo
@@ -229,7 +232,7 @@
   \fill[yellow!70!white,path fading=circle with fuzzy edge 15 percent,opacity=.45] (-.2,1.15) circle (.95);
   \begin{scope}[shift={(-.2,1.15)},even odd rule]
     \clip (-1,-1) rectangle (1,1) (.28,.12) circle (.5);
-    \path[inner color=yellow!40!white,outer color=cVang] (0,0) circle (.6);
+    \path[inner color=yellow!40!white,outer color=dtcVang] (0,0) circle (.6);
   \end{scope}
   \foreach \x/\y/\s in {-2.0/1.8/.1,1.8/1.9/.12,1.3/.9/.08,-1.6/.6/.08,2.2/.3/.07,-.2/2.05/.06}{
     \fill[yellow!15!white] (\x,\y) -- (\x+.2*\s/.1*.2,\y+.05) -- (\x,\y+\s*3) -- (\x-.2*\s/.1*.2,\y+.05) -- cycle (\x-\s*3,\y+.05) -- (\x-.05,\y+.06) -- (\x+\s*3,\y+.05) -- (\x+.05,\y+.04) -- cycle;}
@@ -252,12 +255,12 @@
 
 \DTCau{12} Trong các hình dưới đây, hình nào \textbf{nối đúng} với chữ cái đầu tiên của tên gọi?
 \DTHinh{\begin{tikzpicture}[x=1cm,y=1cm,
-  bub/.style={circle,draw=cXanhSo,fill=white,line width=.9pt,font=\sffamily\bfseries\Large,minimum size=.95cm,inner sep=0pt}]
+  bub/.style={circle,draw=dtcXanhSo,fill=white,line width=.9pt,font=\sffamily\bfseries\Large,minimum size=.95cm,inner sep=0pt}]
   \foreach \ox/\oy/\col/\lab in {-8.3/2.5/green!60!black/A,.2/2.5/orange/B,-8.3/0/red/C,.2/0/blue/D}{%
     \begin{scope}[shift={(\ox,\oy)}]
       \DTKhung{0}{0}{8.1}{2.2}{\col}
       \node[font=\sffamily\bfseries\large,anchor=north west] at (.2,2.1) {\lab.};
-      \draw[-{Stealth[length=7pt]},slate!75,line width=1.1pt] (4.3,1.1) -- (5.7,1.1);
+      \draw[-{Stealth[length=7pt]},dtslate!75,line width=1.1pt] (4.3,1.1) -- (5.7,1.1);
     \end{scope}}
   \begin{scope}[shift={(-5.2,3.6)},scale=.95]\ObjSau\end{scope}  \node[bub] at (-1.6,3.6) {x};
   \begin{scope}[shift={(3.4,3.6)},scale=.95]\ObjRua\end{scope}   \node[bub] at (6.9,3.6) {tr};
