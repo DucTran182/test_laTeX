@@ -862,6 +862,9 @@
 \newcommand{\DTgA}[1]{\DTgBowl{#1}\DTgStemTail{#1}{1.45}{1.97}{}}
 \newcommand{\DTgC}[1]{\draw[#1] (1.28,1.61) arc[x radius=.725,y radius=.95,start angle=40,end angle=320];}
 \newcommand{\DTgI}[1]{\DTgStemTail{#1}{.05}{1.97}{}\draw[#1] (.05,2.7) circle (.03);}
+\newcommand{\DTgAj}[1]{% chữ a có nét xiên thẳng nối lên thân chữ i (cách thân a 1.5 ô)
+  \DTgBowl{#1}\draw[#1] (1.45,1.97) -- (1.45,.45) .. controls (1.45,.12) and (1.65,.04) .. (1.8,.1)
+    .. controls (1.85,.13) and (1.88,.2) .. (1.92,.3) -- (2.95,1.97);}
 \newcommand{\DTgIe}[1]{\draw[#1] (-.4,1) .. controls (-.3,1.4) and (-.1,1.75) .. (.05,1.97);\DTgI{#1}}
 \newcommand{\DTgN}[1]{% chữ n viết liền nét (đo từ ảnh mẫu)
   \draw[#1] (0,1.45) .. controls (.25,1.95) and (.7,2.0) .. (.92,1.88) -- (.9,.05);
@@ -885,8 +888,8 @@
   \begin{scope}[shift={(5.5,0)}]\DTgC{#1}\end{scope}%
   \begin{scope}[shift={(7.05,0)}]\DTgO{#1}\DTgHorn{#1}\DTgGrave{#1}\end{scope}}
 \newcommand{\DTsCaiNo}[1]{\DTgC{#1}%
-  \begin{scope}[shift={(1.55,0)}]\DTgA{#1}\DTgAcute{#1}\end{scope}%
-  \begin{scope}[shift={(4.45,0)}]\DTgIe{#1}\end{scope}%
+  \begin{scope}[shift={(1.55,0)}]\DTgAj{#1}\DTgAcute{#1}\end{scope}%
+  \begin{scope}[shift={(4.45,0)}]\DTgI{#1}\end{scope}%
   \begin{scope}[shift={(7.05,0)}]\DTgN{#1}\end{scope}%
   \begin{scope}[shift={(10.7,0)}]\DTgO{#1}\DTgHorn{#1}\end{scope}}
 
