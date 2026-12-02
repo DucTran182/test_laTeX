@@ -1,0 +1,531 @@
+%=====================================================================
+% THƯ VIỆN HÌNH VẼ + LỆNH DÙNG CHUNG cho đề PRE - HK1 (mã đề 01)
+% Cách dùng: \input{hinhve} trong phần khai báo (preamble) của main.tex.
+% Cần các gói:  tikz, xcolor, tabularx, amssymb, fontawesome5, tgadventor (tuỳ chọn)
+% Tên lệnh dùng tiền tố DT và Obj để không đụng lệnh có sẵn trong main.tex
+%=====================================================================
+\usetikzlibrary{shapes.geometric,fadings,shadings,calc,arrows.meta}
+
+\definecolor{cTim}{RGB}{140,30,115}
+\definecolor{cXanhSo}{RGB}{30,50,200}
+\definecolor{cCamTitle}{RGB}{245,130,20}
+\definecolor{cVangChu}{RGB}{205,150,10}
+%=====================================================================
+% Thư viện hình vẽ TikZ cho đề PRE - HK1 (vẽ mềm, có đổ bóng, bóng sáng)
+% Mọi hình đều vẽ quanh gốc (0,0), cao khoảng 1 đơn vị (= 1 cm); thu phóng bằng scale.
+%=====================================================================
+\definecolor{cDo}{RGB}{240,112,112}
+\definecolor{cDoDam}{RGB}{190,70,80}
+\definecolor{cCam}{RGB}{252,175,100}
+\definecolor{cVang}{RGB}{255,222,110}
+\definecolor{cLaSang}{RGB}{168,222,140}
+\definecolor{cLa}{RGB}{110,184,120}
+\definecolor{cLaDam}{RGB}{70,140,95}
+\definecolor{cXanh}{RGB}{125,185,240}
+\definecolor{cXanhDam}{RGB}{80,130,200}
+\definecolor{cNau}{RGB}{185,135,95}
+\definecolor{cHong}{RGB}{248,170,200}
+\definecolor{slate}{RGB}{95,105,130}
+\definecolor{cDa}{RGB}{255,236,214}
+
+\tikzset{
+  bong/.style={fill=slate,path fading=circle with fuzzy edge 20 percent,opacity=.30},
+  sang/.style={fill=white,opacity=.65},
+  vien/.style={line width=.5pt,line join=round,line cap=round},
+}
+% đổ bóng mềm dưới vật: \DTBong{x}{y}{rộng}
+\newcommand{\DTBong}[3]{\fill[bong] (#1,#2) ellipse (#3 and {0.22*#3});}
+
+%---------------- Kẹo: \ObjKeo{màu}
+\newcommand{\ObjKeo}[1]{%
+  \DTBong{0}{-.33}{.72}
+  % giấy gói hai đầu
+  \foreach \s in {1,-1}{%
+    \begin{scope}[xscale=\s]
+      \shade[left color=#1!70!white,right color=#1!95!black] (.42,0) -- (.82,.3) .. controls (.76,.1) and (.76,-.1) .. (.82,-.3) -- cycle;
+      \draw[vien,#1!60!black] (.42,0) -- (.82,.3) .. controls (.76,.1) and (.76,-.1) .. (.82,-.3) -- cycle;
+      \draw[#1!50!black,line width=.3pt] (.5,0)--(.8,.15) (.5,0)--(.8,-.15);
+    \end{scope}}
+  % thân kẹo
+  \shade[top color=#1!35!white,bottom color=#1!95!black] (0,0) ellipse (.5 and .31);
+  \begin{scope}
+    \clip (0,0) ellipse (.5 and .31);
+    \foreach \x in {-.4,-.2,0,.2,.4}{\draw[white,opacity=.55,line width=1.6pt] (\x-.07,.34)--(\x+.07,-.34);}
+  \end{scope}
+  \draw[vien,#1!55!black] (0,0) ellipse (.5 and .31);
+  \fill[sang] (-.14,.17) ellipse (.2 and .06);}
+
+%---------------- Bóng bay: \ObjBongBay{màu}
+\newcommand{\ObjBongBay}[1]{%
+  \draw[gray!65,line width=.5pt] (0,-.52) .. controls (.07,-.72) and (-.09,-.9) .. (-.01,-1.1) .. controls (.05,-1.22) and (-.04,-1.3) .. (0,-1.38);
+  \path[inner color=#1!25!white,outer color=#1] (0,-.5) .. controls (-.42,-.32) and (-.6,.12) .. (-.5,.38) .. controls (-.4,.68) and (-.12,.78) .. (0,.78) .. controls (.12,.78) and (.4,.68) .. (.5,.38) .. controls (.6,.12) and (.42,-.32) .. (0,-.5) -- cycle;
+  \draw[vien,#1!50!black] (0,-.5) .. controls (-.42,-.32) and (-.6,.12) .. (-.5,.38) .. controls (-.4,.68) and (-.12,.78) .. (0,.78) .. controls (.12,.78) and (.4,.68) .. (.5,.38) .. controls (.6,.12) and (.42,-.32) .. (0,-.5) -- cycle;
+  \fill[#1!60!black] (0,-.49) -- (-.09,-.62) .. controls (-.03,-.6) and (.03,-.6) .. (.09,-.62) -- cycle;
+  \fill[sang,rotate=35] (-.3,.38) ellipse (.1 and .2);}
+
+%---------------- Ngôi sao: \ObjSao
+\newcommand{\ObjSao}{%
+  \DTBong{0}{-.42}{.45}
+  \path[rounded corners=1.6pt,inner color=yellow!35!white,outer color=cVang]
+    (90:.5)--(126:.21)--(162:.5)--(198:.21)--(234:.5)--(270:.21)--(306:.5)--(342:.21)--(18:.5)--(54:.21)--cycle;
+  \draw[vien,rounded corners=1.6pt,orange!85!brown]
+    (90:.5)--(126:.21)--(162:.5)--(198:.21)--(234:.5)--(270:.21)--(306:.5)--(342:.21)--(18:.5)--(54:.21)--cycle;
+  \fill[sang] (-.06,.2) ellipse (.07 and .13);}
+
+%---------------- Bông hoa (có cuống và lá): \ObjHoa{màu cánh}
+\newcommand{\ObjHoa}[1]{%
+  \DTBong{0}{-.62}{.4}
+  \draw[cLa!85!black,line width=1.4pt,line cap=round] (0,-.06) .. controls (.08,-.28) and (-.06,-.45) .. (0,-.62);
+  \shade[left color=cLaSang,right color=cLa] (.02,-.34) .. controls (.2,-.28) and (.4,-.3) .. (.5,-.2) .. controls (.34,-.1) and (.14,-.12) .. (.02,-.34);
+  \shade[left color=cLaSang,right color=cLa] (-.02,-.46) .. controls (-.2,-.4) and (-.38,-.42) .. (-.46,-.32) .. controls (-.32,-.22) and (-.14,-.26) .. (-.02,-.46);
+  \foreach \a in {90,150,210,270,330,30}{%
+    \begin{scope}[rotate=\a]
+      \path[inner color=#1!15!white,outer color=#1!90!white] (.2,0) ellipse (.2 and .13);
+      \draw[vien,#1!60!black,line width=.4pt] (.2,0) ellipse (.2 and .13);
+    \end{scope}}
+  \path[inner color=yellow!90!orange!25!white,outer color=yellow!90!orange] (0,.0) circle (.14);
+  \fill[orange!70!brown,opacity=.7] (.04,.03) circle (.015) (-.04,-.03) circle (.015) (.03,-.05) circle (.012);}
+
+%---------------- Táo đỏ: \ObjTao
+\newcommand{\ObjTao}{%
+  \DTBong{0}{-.46}{.5}
+  \path[inner color=cDo!25!white,outer color=cDo] (0,.34) .. controls (.2,.5) and (.5,.46) .. (.52,.08) .. controls (.54,-.3) and (.26,-.5) .. (0,-.4) .. controls (-.26,-.5) and (-.54,-.3) .. (-.52,.08) .. controls (-.5,.46) and (-.2,.5) .. (0,.34) -- cycle;
+  \draw[vien,cDoDam] (0,.34) .. controls (.2,.5) and (.5,.46) .. (.52,.08) .. controls (.54,-.3) and (.26,-.5) .. (0,-.4) .. controls (-.26,-.5) and (-.54,-.3) .. (-.52,.08) .. controls (-.5,.46) and (-.2,.5) .. (0,.34) -- cycle;
+  \draw[cNau!80!black,line width=1.1pt,line cap=round] (0,.33) .. controls (.02,.45) and (.05,.52) .. (.08,.6);
+  \shade[left color=cLaSang,right color=cLa] (.07,.52) .. controls (.2,.7) and (.42,.68) .. (.46,.62) .. controls (.36,.44) and (.18,.44) .. (.07,.52);
+  \fill[sang,rotate=20] (-.3,.12) ellipse (.07 and .17);}
+
+%---------------- Cam: \ObjCam
+\newcommand{\ObjCam}{%
+  \DTBong{0}{-.46}{.5}
+  \path[inner color=cCam!60!yellow!30!white,outer color=cCam!95!red!25!white] (0,0) circle (.46);
+  \draw[vien,orange!60!brown] (0,0) circle (.46);
+  \foreach \x/\y in {-.2/.15,.05/.25,.25/.05,-.05/-.05,.15/-.22,-.28/-.12,.0/-.32}{\fill[orange!55!brown,opacity=.45] (\x,\y) circle (.012);}
+  \fill[cLaDam] (0,.44) circle (.04);
+  \shade[left color=cLaSang,right color=cLa] (.02,.46) .. controls (.14,.62) and (.34,.62) .. (.4,.56) .. controls (.3,.42) and (.14,.4) .. (.02,.46);
+  \fill[sang,rotate=30] (-.22,.2) ellipse (.07 and .16);}
+
+%---------------- Miếng dưa hấu: \ObjDuaHau
+\newcommand{\ObjDuaHau}{%
+  \DTBong{0}{-.3}{.6}
+  \path[top color=cLa,bottom color=cLaDam] (-.6,.2) arc (180:360:.6) -- cycle;
+  \path[top color=white,bottom color=lime!25!white] (-.54,.2) arc (180:360:.54) -- cycle;
+  \path[top color=red!65!pink,bottom color=red!85!black] (-.46,.2) arc (180:360:.46) -- cycle;
+  \draw[vien,cLaDam] (-.6,.2) arc (180:360:.6) -- cycle;
+  \foreach \x/\y/\r in {-.25/.0/12,0/-.08/0,.25/.0/-12,-.12/-.27/10,.14/-.27/-10}{%
+    \fill[slate!85,rotate around={\r:(\x,\y)}] (\x,\y) ellipse (.025 and .045);}
+  \fill[sang] (-.3,.1) ellipse (.1 and .025);}
+
+%---------------- Quả việt quất: \ObjViet
+\newcommand{\ObjViet}{%
+  \DTBong{0}{-.4}{.42}
+  \path[inner color=blue!45!violet!85!black!25!white,outer color=blue!45!violet!85!black] (0,0) circle (.38);
+  \draw[vien,blue!30!black] (0,0) circle (.38);
+  \fill[white,opacity=.28] (0,0) circle (.33);
+  \path[inner color=blue!45!violet!85!black!25!white,outer color=blue!45!violet!85!black] (0,0) circle (.38);
+  \fill[blue!20!black] (0,.24) -- (.045,.13) -- (.16,.15) -- (.08,.07) -- (.13,-.03) -- (.04,.03) -- (0,-.07) -- (-.04,.03) -- (-.13,-.03) -- (-.08,.07) -- (-.16,.15) -- (-.045,.13) -- cycle;
+  \fill[sang,rotate=35] (-.2,.2) ellipse (.06 and .12);}
+
+%---------------- Dâu tây: \ObjDau
+\newcommand{\ObjDau}{%
+  \DTBong{0}{-.46}{.42}
+  \path[inner color=red!85!black!25!white,outer color=red!85!black] (0,-.42) .. controls (-.42,-.18) and (-.4,.24) .. (-.18,.3) .. controls (-.08,.33) and (.08,.33) .. (.18,.3) .. controls (.4,.24) and (.42,-.18) .. (0,-.42);
+  \draw[vien,red!45!black] (0,-.42) .. controls (-.42,-.18) and (-.4,.24) .. (-.18,.3) .. controls (-.08,.33) and (.08,.33) .. (.18,.3) .. controls (.4,.24) and (.42,-.18) .. (0,-.42);
+  \foreach \x/\y in {-.18/.14,0/.17,.18/.14,-.24/-.02,-.08/0,.1/0,.24/-.02,-.14/-.18,.04/-.17,.16/-.18,-.02/-.3}{%
+    \fill[yellow!75!orange] (\x,\y) ellipse (.02 and .03);}
+  \fill[cLa!90!black] (0,.3) -- (-.28,.38) -- (-.1,.4) -- (-.15,.52) -- (0,.42) -- (.15,.52) -- (.1,.4) -- (.28,.38) -- cycle;
+  \draw[cLaDam,line width=1pt,line cap=round] (0,.42) -- (.03,.58);
+  \fill[sang,rotate=15] (-.2,.1) ellipse (.05 and .12);}
+
+%---------------- Củ cà rốt (đầu xanh ở trên): \ObjCuRot
+\newcommand{\ObjCuRot}{%
+  \DTBong{0}{-.58}{.22}
+  \foreach \a/\l in {-28/.34,0/.42,28/.34}{%
+    \begin{scope}[rotate=\a]
+      \shade[left color=cLaSang,right color=cLa] (0,.4) .. controls (-.1,.6) and (-.07,.8) .. (0,.4+\l+.3) .. controls (.07,.8) and (.1,.6) .. (0,.4);
+    \end{scope}}
+  \shade[left color=orange!95!yellow,right color=orange!85!red!80!black] (-.17,.42) .. controls (-.2,.3) and (-.1,-.2) .. (0,-.6) .. controls (.1,-.2) and (.2,.3) .. (.17,.42) .. controls (.08,.5) and (-.08,.5) .. (-.17,.42);
+  \draw[vien,orange!50!brown] (-.17,.42) .. controls (-.2,.3) and (-.1,-.2) .. (0,-.6) .. controls (.1,-.2) and (.2,.3) .. (.17,.42) .. controls (.08,.5) and (-.08,.5) .. (-.17,.42);
+  \foreach \y/\w in {.28/.1,.1/.09,-.1/.07,-.28/.05}{\draw[orange!45!brown,line width=.5pt] (-\w,\y)--(0,\y-.03) (\w,\y)--(.02,\y-.04);}
+  \fill[sang] (-.08,.2) ellipse (.025 and .15);}
+
+%---------------- Quả bơ cắt đôi: \ObjBo
+\newcommand{\ObjBo}{%
+  \DTBong{0}{-1.0}{.6}
+  \path[top color=cLaDam!85!black,bottom color=cLaDam] (0,.95) .. controls (.3,.95) and (.36,.55) .. (.56,.12) .. controls (.88,-.45) and (.46,-1) .. (0,-1) .. controls (-.46,-1) and (-.88,-.45) .. (-.56,.12) .. controls (-.36,.55) and (-.3,.95) .. (0,.95);
+  \path[inner color=yellow!55!lime!30!white,outer color=lime!65!green!85!black] (0,.86) .. controls (.26,.86) and (.31,.52) .. (.5,.13) .. controls (.8,-.42) and (.42,-.92) .. (0,-.92) .. controls (-.42,-.92) and (-.8,-.42) .. (-.5,.13) .. controls (-.31,.52) and (-.26,.86) .. (0,.86);
+  \path[inner color=cNau!25!white,outer color=cNau] (0,-.38) circle (.3);
+  \fill[sang,rotate=30] (-.16,-.25) ellipse (.05 and .1);
+  \fill[white,opacity=.35,rotate=-12] (.2,.3) ellipse (.05 and .3);}
+
+%---------------- Bé Thỏ (đầu thỏ): \ObjTho
+\newcommand{\ObjTho}{%
+  \foreach \s in {-1,1}{\begin{scope}[xscale=\s]
+    \path[inner color=white,outer color=gray!35] (.16,.35) .. controls (.3,.6) and (.34,1.0) .. (.22,1.18) .. controls (.08,1.2) and (.0,.8) .. (.02,.38) -- cycle;
+    \draw[vien,gray!60] (.16,.35) .. controls (.3,.6) and (.34,1.0) .. (.22,1.18) .. controls (.08,1.2) and (.0,.8) .. (.02,.38);
+    \fill[pink!70!cHong] (.15,.45) .. controls (.24,.65) and (.26,.95) .. (.2,1.08) .. controls (.12,1.0) and (.08,.7) .. (.1,.46);
+  \end{scope}}
+  \path[inner color=white,outer color=gray!30!white] (0,0) ellipse (.52 and .45);
+  \draw[vien,gray!60] (0,0) ellipse (.52 and .45);
+  \foreach \s in {-1,1}{\fill[pink!60,opacity=.7] (\s*.3,-.13) circle (.09);
+    \fill[slate!85] (\s*.2,.1) circle (.055); \fill[white] (\s*.2+.015,.12) circle (.018);
+    \draw[gray!70,line width=.3pt] (\s*.08,-.1)--(\s*.52,-.04) (\s*.08,-.14)--(\s*.52,-.16);}
+  \fill[cHong!90!red] (0,-.06) ellipse (.06 and .04);
+  \draw[gray!65,line width=.5pt,line cap=round] (0,-.1)--(0,-.16) (0,-.16) .. controls (-.04,-.22) and (-.1,-.2) .. (-.12,-.17) (0,-.16) .. controls (.04,-.22) and (.1,-.2) .. (.12,-.17);}
+
+%---------------- Nhím: \ObjNhim (nhìn nghiêng, mặt quay trái)
+\newcommand{\ObjNhim}{%
+  \DTBong{.05}{-.34}{.6}
+  \path[inner color=cNau!70!white,outer color=cNau!70!black] (-.2,-.3) .. controls (-.55,-.1) and (-.42,.2) .. (-.3,.34) .. controls (-.1,.7) and (.3,.72) .. (.45,.4) .. controls (.62,.1) and (.55,-.25) .. (.35,-.3) -- cycle;
+  \foreach \a in {5,20,...,170}{%
+    \draw[cNau!45!black,line width=.7pt,line cap=round] ({.02+.43*cos(\a)},{.02+.36*sin(\a)}) -- ({.02+.58*cos(\a)},{.02+.5*sin(\a)});
+    \draw[cNau!85!white,line width=.4pt,line cap=round] ({.02+.43*cos(\a)},{.02+.36*sin(\a)}) -- ({.02+.55*cos(\a)},{.02+.47*sin(\a)});}
+  \path[inner color=cDa!50!white,outer color=cDa!80!cNau] (-.78,-.22) .. controls (-.7,.1) and (-.4,.28) .. (-.25,.18) .. controls (-.15,.0) and (-.2,-.25) .. (-.3,-.3) .. controls (-.5,-.3) and (-.7,-.32) .. (-.78,-.22);
+  \draw[vien,cNau!70!black,line width=.4pt] (-.78,-.22) .. controls (-.7,.1) and (-.4,.28) .. (-.25,.18) .. controls (-.15,.0) and (-.2,-.25) .. (-.3,-.3);
+  \fill[black] (-.78,-.2) circle (.05);
+  \fill[black] (-.46,.02) circle (.04); \fill[white] (-.45,.035) circle (.012);
+  \fill[cNau!70!black] (-.22,.12) ellipse (.05 and .06);
+  \fill[cNau!60!black] (-.1,-.3) ellipse (.1 and .05) (.28,-.3) ellipse (.1 and .05);}
+
+%---------------- Tàu hỏa: đầu tàu \ObjDauTau, toa \ObjToaTau{màu}{nhãn}
+\newcommand{\Banh}[1]{% bánh xe tại (#1,0)
+  \path[inner color=slate!70!white!25!white,outer color=slate!70] (#1,0) circle (.16);
+  \fill[gray!35] (#1,0) circle (.075);
+  \fill[slate!70] (#1,0) circle (.025);}
+\newcommand{\ObjDauTau}{%
+  \DTBong{0}{-.2}{1.15}
+  % khói
+  \fill[gray!35,path fading=circle with fuzzy edge 20 percent,opacity=.8] (-.05,1.28) circle (.17) (.12,1.55) circle (.13);
+  % ống khói
+  \shade[left color=slate!65,right color=slate!85] (-.5,.62) -- (-.38,.62) -- (-.34,.9) -- (-.54,.9) -- cycle;
+  \fill[slate!80] (-.58,.9) rectangle (-.3,.97);
+  % thân nồi hơi
+  \shade[top color=cDo!70!white,bottom color=cDoDam] (-.78,-.02) rectangle (-.02,.62);
+  \draw[vien,cDoDam] (-.78,-.02) rectangle (-.02,.62);
+  \fill[cVang] (-.78,.14) rectangle (-.02,.2);
+  \fill[slate!75] (-.8,-.02) rectangle (-.74,.62);
+  % cabin
+  \shade[top color=cXanh!60!white,bottom color=cXanhDam] (-.02,-.02) rectangle (.78,.9);
+  \draw[vien,cXanhDam!80!black] (-.02,-.02) rectangle (.78,.9);
+  \fill[cDoDam] (-.08,.9) rectangle (.84,1.0);
+  \shade[top color=white,bottom color=cXanh!25!white] (.12,.42) rectangle (.62,.78);
+  \draw[vien,cXanhDam!80!black] (.12,.42) rectangle (.62,.78);
+  \fill[white,opacity=.7] (.16,.72) -- (.28,.72) -- (.2,.46) -- (.16,.46) -- cycle;
+  \fill[cVang] (-.78,.38) circle (.07);
+  % gầm + bánh
+  \fill[slate!70] (-.82,-.12) rectangle (.82,-.0);
+  \Banh{-.52}\Banh{-.12}\Banh{.5}
+  \fill[cVang!80!orange] (.78,.0) rectangle (.9,.07);}
+\newcommand{\ObjToaTau}[2]{%
+  \DTBong{0}{-.2}{.88}
+  \shade[top color=#1!35!white,bottom color=#1!95!slate!80!white] (-.75,-.02) rectangle (.75,.78);
+  \draw[vien,#1!45!black] (-.75,-.02) rectangle (.75,.78);
+  \fill[#1!55!black,opacity=.6] (-.75,.7) rectangle (.75,.78);
+  \fill[#1!55!black,opacity=.6] (-.75,-.02) rectangle (.75,.08);
+  \fill[slate!70] (-.8,-.12) rectangle (.8,0);
+  \Banh{-.4}\Banh{.4}
+  \fill[slate!70] (.75,.05) rectangle (.86,.12) (-.86,.05) rectangle (-.75,.12);
+  \shade[top color=white,bottom color=white!92!black] (-.3,.2) rectangle (.3,.64);
+  \draw[vien,#1!50!black] (-.3,.2) rectangle (.3,.64);
+  \node[font=\bfseries\Large,text=slate!80] at (0,.42) {#2};}
+
+%---------------- Bọ rùa: \ObjBoRua{số trái}{số phải}{số đầu}
+\newcommand{\ObjBoRua}[3]{%
+  \DTBong{0}{-.82}{.7}
+  % râu và chân
+  \draw[slate!75,line width=.8pt,line cap=round] (-.12,1.0) .. controls (-.2,1.2) and (-.32,1.22) .. (-.36,1.2) (.12,1.0) .. controls (.2,1.2) and (.32,1.22) .. (.36,1.2);
+  \foreach \y in {.35,0,-.35}{\draw[slate!75,line width=1pt,line cap=round] (-.58,\y)--(-.78,\y-.12) (.58,\y)--(.78,\y-.12);}
+  % cánh
+  \path[inner color=cDo!25!white,outer color=cDo] (0,.88) .. controls (-.5,.9) and (-.7,.4) .. (-.66,-.1) .. controls (-.62,-.55) and (-.3,-.8) .. (0,-.8) .. controls (.3,-.8) and (.62,-.55) .. (.66,-.1) .. controls (.7,.4) and (.5,.9) .. (0,.88);
+  \draw[vien,cDoDam,line width=.7pt] (0,.88) .. controls (-.5,.9) and (-.7,.4) .. (-.66,-.1) .. controls (-.62,-.55) and (-.3,-.8) .. (0,-.8) .. controls (.3,-.8) and (.62,-.55) .. (.66,-.1) .. controls (.7,.4) and (.5,.9) .. (0,.88);
+  \draw[slate!80,line width=1.1pt] (0,.88)--(0,-.8);
+  \fill[sang,rotate=15] (-.38,.45) ellipse (.07 and .2);
+  % đầu
+  \path[inner color=slate!70!black!60,outer color=slate!60!black!85] (0,.95) ellipse (.32 and .28);
+  \fill[white] (-.14,1.06) circle (.04) (.14,1.06) circle (.04);
+  % số
+  \node[font=\bfseries\normalsize,text=white] at (0,.94) {#3};
+  \node[font=\bfseries\Large,text=white] at (-.31,-.0) {#1};
+  \node[font=\bfseries\Large,text=white] at (.31,-.0) {#2};}
+
+%---------------- Khối lập phương: \ObjKhoi{màu} (cạnh 0.5, tâm trái-dưới tại (0,0))
+\newcommand{\ObjKhoi}[1]{%
+  \fill[#1!70!black] (.5,0) -- (.62,.1) -- (.62,.6) -- (.5,.5) -- cycle;
+  \fill[#1!40!white] (0,.5) -- (.12,.6) -- (.62,.6) -- (.5,.5) -- cycle;
+  \shade[top color=#1!85!white,bottom color=#1] (0,0) rectangle (.5,.5);
+  \draw[#1!45!black,line width=.4pt,line join=round] (0,0) rectangle (.5,.5) (0,.5)--(.12,.6)--(.62,.6)--(.62,.1)--(.5,0) (.5,.5)--(.62,.6);
+  \fill[white,opacity=.4] (.05,.4) rectangle (.14,.45);}
+
+%---------------- Túi bí mật: \ObjTui
+\newcommand{\ObjTui}{%
+  \DTBong{0}{0}{.5}
+  \path[inner color=violet!25!white,outer color=violet!75!slate!80!white] (-.15,.55) .. controls (-.5,.35) and (-.55,.0) .. (-.4,.02) .. controls (-.3,.0) and (-.2,.0) .. (0,.0) .. controls (.2,.0) and (.3,.0) .. (.4,.02) .. controls (.55,.0) and (.5,.35) .. (.15,.55) -- cycle;
+  \draw[vien,violet!50!black] (-.15,.55) .. controls (-.5,.35) and (-.55,.0) .. (-.4,.02) .. controls (-.3,.0) and (-.2,.0) .. (0,.0) .. controls (.2,.0) and (.3,.0) .. (.4,.02) .. controls (.55,.0) and (.5,.35) .. (.15,.55);
+  \path[inner color=violet!25!white,outer color=violet!65!black] (-.15,.55) -- (-.2,.74) .. controls (-.1,.68) and (.1,.68) .. (.2,.74) -- (.15,.55) -- cycle;
+  \draw[orange!85!yellow,line width=1.3pt,line cap=round] (-.15,.56) .. controls (-.05,.5) and (.05,.5) .. (.15,.56);
+  \node[font=\bfseries\Large,text=white] at (0,.27) {?};}
+
+%---------------- Cân thăng bằng: \ObjCan (rộng ~ 9.4, cao ~ 4)
+\newcommand{\ObjCan}{%
+  \DTBong{0}{.0}{1.7}
+  \path[top color=gray!55,bottom color=gray!85] (-1.3,0) -- (-.8,.55) -- (.8,.55) -- (1.3,0) -- cycle;
+  \draw[vien,gray!60!black] (-1.3,0) -- (-.8,.55) -- (.8,.55) -- (1.3,0) -- cycle;
+  \shade[left color=gray!80,right color=gray!45] (-.09,.55) rectangle (.09,3.6);
+  \draw[vien,gray!60!black,line width=.3pt] (-.09,.55) rectangle (.09,3.6);
+  % đòn cân
+  \path[top color=gray!35,bottom color=gray!70] (-4.4,3.62) rectangle (4.4,3.8);
+  \draw[vien,gray!60!black] (-4.4,3.62) rectangle (4.4,3.8);
+  \path[inner color=cVang!90!orange!25!white,outer color=cVang!90!orange] (0,3.71) circle (.2);
+  \foreach \x in {-4.4,4.4}{\path[inner color=gray!60!white!25!white,outer color=gray!60] (\x,3.71) circle (.11);}
+  % dây và đĩa
+  \foreach \x in {-4.4,4.4}{%
+    \draw[gray!60!black,line width=.6pt] (\x,3.66) -- (\x-1.6,1.15) (\x,3.66) -- (\x+1.6,1.15) (\x,3.66) -- (\x,1.15);
+    \path[top color=gray!25,bottom color=gray!75] (\x-1.75,1.15) .. controls (\x-1.5,.72) and (\x+1.5,.72) .. (\x+1.75,1.15) -- cycle;
+    \draw[vien,gray!60!black] (\x-1.75,1.15) .. controls (\x-1.5,.72) and (\x+1.5,.72) .. (\x+1.75,1.15);
+    \fill[white,opacity=.5] (\x-1.0,.97) .. controls (\x-.5,.88) and (\x+.5,.88) .. (\x+1.0,.97) .. controls (\x+.5,.93) and (\x-.5,.93) .. (\x-1.0,.97);
+  }}
+
+%---------------- Cảnh các hình tam giác (đúng 7 hình tam giác): \ObjCanhTamGiac (rộng 8, cao 4)
+\newcommand{\ObjCanhTamGiac}{%
+  % nền trời và biển
+  \path[top color=cXanh!35!white,bottom color=white] (-4,-1.8) rectangle (4,2.2);
+  \path[top color=cXanh!70!white,bottom color=cXanh] (-4,-1.8) rectangle (4,-.95);
+  % mặt trời và mây
+  \path[inner color=cVang!25!white,outer color=cVang] (.55,1.7) circle (.3);
+  \fill[white,opacity=.9,path fading=circle with fuzzy edge 20 percent] (3.0,1.65) ellipse (.8 and .22) (3.4,1.82) ellipse (.5 and .22);
+  \fill[white,opacity=.9,path fading=circle with fuzzy edge 20 percent] (-1.0,1.7) ellipse (.6 and .17);
+  % đồi cỏ
+  \path[top color=lime!70!green,bottom color=cLa] (-4,-.95) .. controls (-3,-.3) and (-1.6,-.2) .. (-.8,-.95) -- cycle;
+  \path[top color=lime!70!green,bottom color=cLa] (-4,-.95) rectangle (-.8,-1.05);
+  % ngôi nhà
+  \shade[top color=yellow!35!white,bottom color=cVang!65!white] (-3.55,-.78) rectangle (-1.85,.35);
+  \draw[vien,orange!60!brown] (-3.55,-.78) rectangle (-1.85,.35);
+  \shade[top color=cNau!60!white,bottom color=cNau] (-3.0,-.78) rectangle (-2.55,-.1);
+  \fill[cVang] (-2.66,-.45) circle (.03);
+  \path[top color=cXanh!30!white,bottom color=cXanh!70!white] (-3.4,-.15) rectangle (-3.1,.15);
+  \path[top color=cXanh!30!white,bottom color=cXanh!70!white] (-2.3,-.15) rectangle (-2.0,.15);
+  \draw[cNau!70!black,line width=.4pt] (-3.25,-.15)--(-3.25,.15) (-3.4,0)--(-3.1,0) (-2.15,-.15)--(-2.15,.15) (-2.3,0)--(-2.0,0);
+  \path[top color=cDo!70!white,bottom color=cDoDam] (-3.8,.35) -- (-2.7,1.35) -- (-1.6,.35) -- cycle;
+  \draw[vien,cDoDam!90!black] (-3.8,.35) -- (-2.7,1.35) -- (-1.6,.35) -- cycle;
+  % cờ trên nóc nhà
+  \draw[gray!60!black,line width=.8pt] (-2.7,1.35) -- (-2.7,1.85);
+  \path[top color=cVang,bottom color=orange] (-2.7,1.85) -- (-2.25,1.7) -- (-2.7,1.55) -- cycle;
+  \draw[vien,orange!70!brown,line width=.4pt] (-2.7,1.85) -- (-2.25,1.7) -- (-2.7,1.55) -- cycle;
+  % cây thông 3 tầng
+  \fill[bong] (.0,-.98) ellipse (.8 and .13);
+  \shade[left color=cNau!85!white,right color=cNau!85!black] (-.1,-.98) rectangle (.1,-.5);
+  \path[left color=cLa,right color=cLaDam] (-.8,-.45) -- (0,.35) -- (.8,-.45) -- cycle;
+  \draw[vien,cLaDam] (-.8,-.45) -- (0,.35) -- (.8,-.45) -- cycle;
+  \path[left color=cLa!90!lime,right color=cLaDam] (-.65,.0) -- (0,.8) -- (.65,.0) -- cycle;
+  \draw[vien,cLaDam] (-.65,.0) -- (0,.8) -- (.65,.0) -- cycle;
+  \path[left color=cLaSang,right color=cLa] (-.5,.45) -- (0,1.2) -- (.5,.45) -- cycle;
+  \draw[vien,cLaDam] (-.5,.45) -- (0,1.2) -- (.5,.45) -- cycle;
+  % thuyền buồm
+  \fill[bong] (2.5,-1.28) ellipse (1.2 and .14);
+  \draw[cNau!80!black,line width=1.4pt,line cap=round] (2.5,-.95) -- (2.5,.95);
+  \path[left color=cXanh!50!white,right color=cXanh] (2.42,.0) -- (2.42,.9) -- (1.4,.0) -- cycle;
+  \draw[vien,cXanhDam] (2.42,.0) -- (2.42,.9) -- (1.4,.0) -- cycle;
+  \path[left color=white,right color=cHong!60!white] (2.58,.0) -- (2.58,.65) -- (3.4,.0) -- cycle;
+  \draw[vien,cDoDam!60!cHong] (2.58,.0) -- (2.58,.65) -- (3.4,.0) -- cycle;
+  \path[top color=cCam!70!white,bottom color=cNau] (1.2,-.7) -- (3.8,-.7) -- (3.4,-1.15) -- (1.6,-1.15) -- cycle;
+  \draw[vien,cNau!70!black] (1.2,-.7) -- (3.8,-.7) -- (3.4,-1.15) -- (1.6,-1.15) -- cycle;
+  \draw[white,opacity=.8,line width=.8pt,line cap=round] (.9,-1.4) .. controls (1.2,-1.28) and (1.5,-1.5) .. (1.8,-1.4) .. controls (2.1,-1.3) and (2.4,-1.5) .. (2.7,-1.4) (3.0,-1.4) .. controls (3.3,-1.3) and (3.6,-1.5) .. (3.9,-1.4);
+}
+
+%---------------- Con sâu: \ObjSau
+\newcommand{\ObjSau}{%
+  \DTBong{0}{-.46}{1.3}
+  \path[top color=cLaSang,bottom color=cLa] (-1.25,-.5) .. controls (-.5,-.3) and (.8,-.3) .. (1.3,-.5) .. controls (.9,-.62) and (-.8,-.62) .. (-1.25,-.5);
+  \foreach \x/\r in {.9/.28,.6/.3,.28/.32,-.06/.34}{%
+    \path[inner color=lime!70!green!25!white,outer color=lime!70!green] (\x,-.12+.06*\x) circle (\r);
+    \draw[vien,cLaDam,line width=.35pt] (\x,-.12+.06*\x) circle (\r);}
+  \foreach \x in {-.1,.25,.58,.88}{\draw[cLaDam,line width=.9pt,line cap=round] (\x,-.38) -- (\x-.03,-.5);}
+  % đầu
+  \path[inner color=lime!60!green!25!white,outer color=lime!60!green] (-.5,.02) circle (.4);
+  \draw[vien,cLaDam,line width=.35pt] (-.5,.02) circle (.4);
+  \draw[cLaDam,line width=.8pt,line cap=round] (-.65,.38) .. controls (-.75,.6) and (-.85,.66) .. (-.9,.64) (-.38,.4) .. controls (-.34,.62) and (-.25,.7) .. (-.2,.68);
+  \fill[cDo] (-.9,.64) circle (.05) (-.2,.68) circle (.05);
+  \fill[white] (-.63,.1) circle (.095) (-.35,.1) circle (.095);
+  \fill[black] (-.61,.09) circle (.045) (-.37,.09) circle (.045);
+  \draw[cLaDam!70!black,line width=.7pt,line cap=round] (-.62,-.12) .. controls (-.5,-.2) and (-.4,-.2) .. (-.3,-.12);
+  \fill[cHong,opacity=.55] (-.76,-.05) circle (.05) (-.22,-.05) circle (.05);}
+
+%---------------- Con rùa: \ObjRua
+\newcommand{\ObjRua}{%
+  \DTBong{0}{-.5}{1.0}
+  % chân sau và tay
+  \path[left color=lime!55!green,right color=cLa] (-.55,-.1) .. controls (-.68,-.3) and (-.62,-.48) .. (-.45,-.5) .. controls (-.3,-.5) and (-.25,-.3) .. (-.3,-.1) -- cycle;
+  \path[left color=lime!55!green,right color=cLa] (.3,-.1) .. controls (.25,-.3) and (.3,-.5) .. (.45,-.5) .. controls (.62,-.48) and (.68,-.3) .. (.55,-.1) -- cycle;
+  % đuôi
+  \fill[cLa] (.78,-.02) -- (1.02,-.14) -- (.78,-.14) -- cycle;
+  \begin{scope}[xshift=-.1cm,yshift=-.2cm]
+  % đầu cổ
+  \path[left color=lime!60!green,right color=cLa] (-.78,-.05) .. controls (-.95,.0) and (-1.05,.18) .. (-1.1,.34) .. controls (-1.1,.55) and (-.92,.62) .. (-.78,.55) .. controls (-.7,.5) and (-.72,.3) .. (-.68,.1) -- cycle;
+  \draw[vien,cLaDam,line width=.4pt] (-.78,-.05) .. controls (-.95,.0) and (-1.05,.18) .. (-1.1,.34) .. controls (-1.1,.55) and (-.92,.62) .. (-.78,.55);
+  \fill[white] (-.93,.42) circle (.075); \fill[black] (-.95,.42) circle (.04);
+  \draw[cLaDam,line width=.7pt,line cap=round] (-1.08,.28) .. controls (-1.02,.22) and (-.96,.22) .. (-.9,.27);
+  \fill[cHong,opacity=.5] (-.86,.3) circle (.05);
+  \end{scope}
+  % mai rùa
+  \path[inner color=cNau!45!yellow!70!white,outer color=cNau!80!black] (-.9,0) .. controls (-.88,.6) and (-.5,.98) .. (0,.98) .. controls (.5,.98) and (.88,.6) .. (.9,0) -- cycle;
+  \draw[vien,cNau!60!black,line width=.7pt] (-.9,0) .. controls (-.88,.6) and (-.5,.98) .. (0,.98) .. controls (.5,.98) and (.88,.6) .. (.9,0) -- cycle;
+  \begin{scope}
+    \clip (-.9,0) .. controls (-.88,.6) and (-.5,.98) .. (0,.98) .. controls (.5,.98) and (.88,.6) .. (.9,0) -- cycle;
+    \draw[cNau!45!black,line width=.7pt] (-.32,.78)--(.32,.78)--(.45,.42)--(0,.18)--(-.45,.42)--cycle;
+    \draw[cNau!45!black,line width=.7pt] (-.32,.78)--(-.38,1.1) (.32,.78)--(.38,1.1) (.45,.42)--(.9,.5) (-.45,.42)--(-.9,.5) (0,.18)--(0,0) (-.45,.42)--(-.55,0) (.45,.42)--(.55,0);
+  \end{scope}
+  \fill[cNau!55!black] (-.95,-.04) rectangle (.95,.07);
+  \fill[sang,rotate=-15] (-.4,.72) ellipse (.2 and .06);}
+
+%---------------- Lá cờ đỏ sao vàng: \ObjCo
+\newcommand{\ObjCo}{%
+  \DTBong{.1}{-.82}{.5}
+  \path[inner color=gray!35!white!25!white,outer color=gray!35] (0,.98) circle (.06);
+  \path[left color=gray!35,right color=gray!70] (-.03,-.8) rectangle (.03,.95);
+  \path[inner color=cVang!25!white,outer color=cVang] (0,.99) circle (.07);
+  \path[left color=cDo!85!white,right color=cDo!90!black] (.03,.88) .. controls (.35,.98) and (.6,.76) .. (.98,.86) .. controls (1.1,.88) and (1.12,.84) .. (1.12,.8) -- (1.12,.12) .. controls (.75,.2) and (.5,0) .. (.03,.1) -- cycle;
+  \begin{scope}
+    \clip (.03,.88) .. controls (.35,.98) and (.6,.76) .. (.98,.86) .. controls (1.1,.88) and (1.12,.84) .. (1.12,.8) -- (1.12,.12) .. controls (.75,.2) and (.5,0) .. (.03,.1) -- cycle;
+    \fill[black,opacity=.12] (.25,.0) .. controls (.35,.5) and (.4,.7) .. (.45,1) -- (.55,1) .. controls (.5,.6) and (.45,.4) .. (.35,0);
+    \fill[white,opacity=.18] (.7,.0) .. controls (.8,.4) and (.8,.7) .. (.9,1) -- (1.0,1) .. controls (.95,.7) and (.9,.4) .. (.8,0);
+  \end{scope}
+  \begin{scope}[shift={(.58,.52)},scale=.46]
+    \path[rounded corners=1pt,fill=cVang] (90:.5)--(126:.2)--(162:.5)--(198:.2)--(234:.5)--(270:.2)--(306:.5)--(342:.2)--(18:.5)--(54:.2)--cycle;
+  \end{scope}}
+
+%---------------- Xe ô tô: \ObjXe
+\newcommand{\ObjXe}{%
+  \DTBong{0}{-.35}{1.15}
+  % thân xe
+  \path[top color=cXanh!75!white,bottom color=cXanhDam] (-1.05,-.15) .. controls (-1.1,.05) and (-1.08,.2) .. (-.9,.25) -- (-.55,.3) .. controls (-.4,.62) and (-.28,.72) .. (0,.72) .. controls (.35,.72) and (.5,.62) .. (.65,.32) -- (.95,.25) .. controls (1.08,.22) and (1.12,.1) .. (1.1,-.15) -- cycle;
+  \draw[vien,cXanhDam!80!black] (-1.05,-.15) .. controls (-1.1,.05) and (-1.08,.2) .. (-.9,.25) -- (-.55,.3) .. controls (-.4,.62) and (-.28,.72) .. (0,.72) .. controls (.35,.72) and (.5,.62) .. (.65,.32) -- (.95,.25) .. controls (1.08,.22) and (1.12,.1) .. (1.1,-.15) -- cycle;
+  % cửa kính
+  \path[top color=white,bottom color=cXanh!25!white] (-.48,.3) .. controls (-.36,.56) and (-.26,.62) .. (-.1,.62) -- (-.1,.3) -- cycle;
+  \path[top color=white,bottom color=cXanh!25!white] (.0,.62) .. controls (.28,.62) and (.4,.55) .. (.52,.3) -- (0,.3) -- cycle;
+  \draw[cXanhDam!80!black,line width=.4pt] (-.48,.3) .. controls (-.36,.56) and (-.26,.62) .. (-.1,.62) -- (-.1,.3) -- cycle (.0,.62) .. controls (.28,.62) and (.4,.55) .. (.52,.3) -- (0,.3) -- cycle;
+  \draw[cXanhDam!80!black,line width=.4pt] (-.05,.62)--(-.05,-.1);
+  \fill[white,opacity=.55] (-.45,.33) -- (-.34,.52) -- (-.25,.33) -- cycle;
+  \fill[yellow!80!white] (1.0,.08) ellipse (.07 and .05);
+  \fill[red!80!black] (-1.06,.06) rectangle (-1.0,.14);
+  \draw[cXanhDam!80!black,line width=.4pt] (-.65,.12)--(-.55,.12) (.25,.12)--(.35,.12);
+  \fill[white,opacity=.4] (-.9,.1) rectangle (.8,.14);
+  % bánh xe
+  \foreach \x in {-.62,.62}{%
+    \path[inner color=slate!75!white!25!white,outer color=slate!75] (\x,-.15) circle (.26);
+    \fill[gray!25] (\x,-.15) circle (.13);
+    \fill[gray!60] (\x,-.15) circle (.05);}}
+
+%---------------- Cái nơ: \ObjNo
+\newcommand{\ObjNo}{%
+  \DTBong{0}{-.55}{.6}
+  % đuôi nơ
+  \path[left color=cDo,right color=cDoDam] (-.05,-.08) -- (-.32,-.55) -- (-.18,-.5) -- (-.1,-.6) -- (.06,-.1) -- cycle;
+  \path[left color=cDo,right color=cDoDam] (.05,-.08) -- (.32,-.55) -- (.18,-.5) -- (.1,-.6) -- (-.06,-.1) -- cycle;
+  % hai cánh
+  \foreach \s in {-1,1}{\begin{scope}[xscale=\s]
+    \path[left color=cDo!85!white,right color=cDoDam] (.08,0) .. controls (.3,.3) and (.62,.42) .. (.72,.32) .. controls (.8,.1) and (.8,-.1) .. (.72,-.32) .. controls (.62,-.42) and (.3,-.3) .. (.08,0);
+    \draw[vien,cDoDam!80!black] (.08,0) .. controls (.3,.3) and (.62,.42) .. (.72,.32) .. controls (.8,.1) and (.8,-.1) .. (.72,-.32) .. controls (.62,-.42) and (.3,-.3) .. (.08,0);
+    \draw[cDoDam!80!black,line width=.4pt] (.2,.0)--(.62,.15) (.2,0)--(.64,-.02) (.2,-.0)--(.62,-.18);
+    \fill[white,opacity=.4] (.3,.2) .. controls (.45,.28) and (.6,.3) .. (.66,.24) .. controls (.55,.22) and (.4,.2) .. (.3,.2);
+  \end{scope}}
+  % nút thắt
+  \path[inner color=cDo!25!white,outer color=cDo] (0,0) ellipse (.13 and .16);
+  \fill[sang] (-.04,.06) ellipse (.025 and .05);}
+
+%---------------- Cái răng: \ObjRang
+\newcommand{\ObjRang}{%
+  \DTBong{0}{-.62}{.5}
+  \path[inner color=white,outer color=blue!12!gray!25!white] (-.42,.5) .. controls (-.55,.38) and (-.56,.05) .. (-.4,-.12) .. controls (-.3,-.25) and (-.3,-.55) .. (-.22,-.6) .. controls (-.12,-.64) and (-.1,-.3) .. (-.04,-.2) .. controls (.04,-.15) and (.04,-.15) .. (.1,-.2) .. controls (.14,-.3) and (.16,-.64) .. (.24,-.6) .. controls (.34,-.55) and (.32,-.25) .. (.42,-.12) .. controls (.58,.05) and (.55,.38) .. (.42,.5) .. controls (.32,.62) and (.12,.5) .. (0,.46) .. controls (-.12,.5) and (-.3,.62) .. (-.42,.5);
+  \draw[vien,blue!25!gray!60] (-.42,.5) .. controls (-.55,.38) and (-.56,.05) .. (-.4,-.12) .. controls (-.3,-.25) and (-.3,-.55) .. (-.22,-.6) .. controls (-.12,-.64) and (-.1,-.3) .. (-.04,-.2) .. controls (.04,-.15) and (.04,-.15) .. (.1,-.2) .. controls (.14,-.3) and (.16,-.64) .. (.24,-.6) .. controls (.34,-.55) and (.32,-.25) .. (.42,-.12) .. controls (.58,.05) and (.55,.38) .. (.42,.5) .. controls (.32,.62) and (.12,.5) .. (0,.46) .. controls (-.12,.5) and (-.3,.62) .. (-.42,.5);
+  \fill[sang,rotate=15] (-.3,.25) ellipse (.06 and .17);}
+
+%---------------- Đồng hồ báo thức: \ObjDongHo
+\newcommand{\ObjDongHo}{%
+  \DTBong{0}{-.6}{.6}
+  \draw[gray!60!black,line width=1.6pt,line cap=round] (-.32,-.42)--(-.42,-.6) (.32,-.42)--(.42,-.6);
+  % chuông
+  \foreach \s in {-1,1}{\begin{scope}[xscale=\s]
+    \path[inner color=cVang!90!orange!25!white,outer color=cVang!90!orange] (.34,.48) arc (200:-20:.2 and .14) -- cycle;
+    \draw[vien,orange!60!brown] (.34,.48) arc (200:-20:.2 and .14) -- cycle;
+  \end{scope}}
+  \draw[gray!60!black,line width=1.2pt] (0,.52)--(0,.66);
+  \fill[gray!60!black] (-.1,.66) rectangle (.1,.7);
+  % thân
+  \path[inner color=cDo!25!white,outer color=cDo] (0,0) circle (.55);
+  \draw[vien,cDoDam] (0,0) circle (.55);
+  \path[inner color=white,outer color=white!88!black] (0,0) circle (.44);
+  \draw[cDoDam!70!black,line width=.4pt] (0,0) circle (.44);
+  \foreach \a in {0,30,...,330}{\draw[slate!70,line width=.4pt] (\a:.36)--(\a:.41);}
+  \foreach \a in {0,90,180,270}{\draw[slate!80,line width=1pt] (\a:.33)--(\a:.41);}
+  \draw[slate!85,line width=1.2pt,line cap=round] (0,0)--(115:.2);
+  \draw[slate!85,line width=.9pt,line cap=round] (0,0)--(10:.31);
+  \fill[cDo] (0,0) circle (.03);
+  \fill[white,opacity=.5,rotate=40] (-.45,.02) ellipse (.05 and .12);}
+
+%---------------- Con dê (đầu dê nhìn thẳng): \ObjDe
+\newcommand{\ObjDe}{%
+  \DTBong{0}{-.82}{.55}
+  % sừng
+  \foreach \s in {-1,1}{\begin{scope}[xscale=\s]
+    \path[left color=cDa!80!cNau,right color=cNau!70!white] (.12,.62) .. controls (.2,1.0) and (.5,1.15) .. (.68,.98) .. controls (.5,1.02) and (.34,.88) .. (.3,.58) -- cycle;
+    \draw[vien,cNau!70!slate,line width=.4pt] (.12,.62) .. controls (.2,1.0) and (.5,1.15) .. (.68,.98) .. controls (.5,1.02) and (.34,.88) .. (.3,.58);
+    % tai
+    \path[left color=cDa,right color=cNau!45!white] (.36,.3) .. controls (.62,.42) and (.85,.36) .. (.92,.22) .. controls (.76,.1) and (.55,.1) .. (.36,.14) -- cycle;
+    \fill[cHong!60!white,opacity=.7] (.46,.24) .. controls (.62,.3) and (.76,.28) .. (.8,.22) .. controls (.7,.16) and (.58,.16) .. (.46,.2);
+  \end{scope}}
+  % râu cằm
+  \path[inner color=white,outer color=cDa!70!cNau!40!white] (-.1,-.55) .. controls (-.08,-.75) and (-.03,-.85) .. (0,-.92) .. controls (.03,-.85) and (.08,-.75) .. (.1,-.55) -- cycle;
+  % đầu
+  \path[inner color=white,outer color=cDa!85!cNau!35!white] (0,.68) .. controls (.4,.68) and (.45,.3) .. (.36,-.1) .. controls (.3,-.4) and (.2,-.62) .. (0,-.62) .. controls (-.2,-.62) and (-.3,-.4) .. (-.36,-.1) .. controls (-.45,.3) and (-.4,.68) .. (0,.68);
+  \draw[vien,cNau!80!white,line width=.5pt] (0,.68) .. controls (.4,.68) and (.45,.3) .. (.36,-.1) .. controls (.3,-.4) and (.2,-.62) .. (0,-.62) .. controls (-.2,-.62) and (-.3,-.4) .. (-.36,-.1) .. controls (-.45,.3) and (-.4,.68) .. (0,.68);
+  % mõm
+  \path[inner color=cHong!35!white,outer color=cHong!70!white] (0,-.42) ellipse (.2 and .15);
+  \fill[slate!60] (-.06,-.4) ellipse (.025 and .035) (.06,-.4) ellipse (.025 and .035);
+  \draw[slate!60,line width=.5pt,line cap=round] (0,-.48) -- (0,-.52) (-.07,-.54) .. controls (-.03,-.57) and (.03,-.57) .. (.07,-.54);
+  % mắt
+  \foreach \s in {-1,1}{\path[inner color=yellow!80!white!25!white,outer color=yellow!80!white] (\s*.17,.12) ellipse (.1 and .08);
+    \fill[slate!85] (\s*.17,.12) ellipse (.07 and .022);}
+  % chỏm lông
+  \fill[white] (0,.64) .. controls (-.08,.78) and (.06,.8) .. (.02,.66);
+  \fill[white,opacity=.5] (-.2,.35) ellipse (.05 and .16);}
+
+%---------------- Đèn bàn: \ObjDen
+\newcommand{\ObjDen}{%
+  \fill[yellow!60!white,path fading=circle with fuzzy edge 15 percent,opacity=.55] (0,.55) ellipse (1.0 and .85);
+  \DTBong{0}{-.82}{.5}
+  % đế và thân
+  \path[top color=cXanh!55!white,bottom color=cXanhDam] (-.4,-.78) .. controls (-.3,-.6) and (.3,-.6) .. (.4,-.78) .. controls (.3,-.86) and (-.3,-.86) .. (-.4,-.78);
+  \shade[left color=cXanh!40!white,right color=cXanhDam] (-.06,-.72) rectangle (.06,.0);
+  \path[inner color=cXanh!25!white,outer color=cXanh] (0,-.06) circle (.1);
+  % chao đèn
+  \path[left color=yellow!35!white,right color=cVang!85!orange] (-.3,.85) -- (.3,.85) -- (.6,.1) -- (-.6,.1) -- cycle;
+  \draw[vien,orange!55!white] (-.3,.85) -- (.3,.85) -- (.6,.1) -- (-.6,.1) -- cycle;
+  \path[top color=cVang,bottom color=cVang!60!orange] (-.3,.85) ellipse (.0 and 0); 
+  \fill[orange!45!yellow] (-.3,.85) -- (.3,.85) -- (.33,.9) -- (-.33,.9) -- cycle;
+  \fill[white,opacity=.55] (-.2,.8) -- (-.12,.8) -- (-.3,.18) -- (-.4,.18) -- cycle;
+  \fill[yellow!50!white,opacity=.8] (-.55,.1) .. controls (-.2,.0) and (.2,.0) .. (.55,.1) .. controls (.2,.15) and (-.2,.15) .. (-.55,.1);}
+
+%---------------- Lệnh dùng chung
+\newcommand{\DTbl}[1]{\textcolor{cXanhSo}{#1}}
+\newcommand{\DTCau}[1]{\par\vspace{7pt}\noindent{\sffamily\bfseries\color{cTim}Câu #1.}\ }
+\newcommand{\DTDapSo}{\par\vspace{5pt}\noindent{\color{black!75}\faEdit}\ \textbf{Đáp số:}\ \dotfill\par\vspace{3pt}}
+\newcommand{\DTCham}[1][2.6cm]{\makebox[#1]{\dotfill}}
+\newcommand{\DTChuCai}[1]{\textbf{#1}}
+% khung trống để điền số
+\newcommand{\DTOto}{\tikz[baseline=-.6ex]\draw[black!80,line width=.6pt,rounded corners=2pt] (0,-.3) rectangle (.62,.34);}
+% đáp án trắc nghiệm A B C D
+\newcommand{\DTopt}[1]{\tikz[baseline=(c.base)]\node[circle,draw=black!70,inner sep=1.3pt,font=\sffamily\bfseries\small](c){#1};}
+\newcommand{\DTOpts}[4]{\par\vspace{3pt}\noindent\begin{tabularx}{\linewidth}{@{}XXXX@{}}\DTopt{A}\,#1&\DTopt{B}\,#2&\DTopt{C}\,#3&\DTopt{D}\,#4\end{tabularx}\par}
+% hình đặt giữa, dính liền với đề
+\newcommand{\DTHinh}[1]{\par\nopagebreak\vspace{5pt}\nopagebreak{\centering#1\par}\vspace{3pt}}
+% khung bo góc có nền
+\newcommand{\DTKhung}[5]{% x0,y0,x1,y1, màu
+  \path[top color=#5!6!white,bottom color=#5!18!white,draw=#5!75!black,line width=.8pt,rounded corners=9pt] (#1,#2) rectangle (#3,#4);}
+\newcommand{\DTGach}[2]{\draw[red!85!black,line width=2.2pt,line cap=round,opacity=.9] (#1-.33,#2-.33)--(#1+.33,#2+.33) (#1-.33,#2+.33)--(#1+.33,#2-.33);}
+\newcommand{\DTObuoc}[2]{% ô vuông trả lời tại (#1,#2)
+  \draw[cXanhSo!70!black,fill=white,line width=.7pt,rounded corners=3pt] (#1-.3,#2-.3) rectangle (#1+.3,#2+.3);}
+\newcommand{\DTHoi}[2]{% ô hỏi nét đứt
+  \draw[red!70!black,dashed,line width=.8pt,fill=white,rounded corners=3pt] (#1-.3,#2-.3) rectangle (#1+.3,#2+.3);
+  \node[font=\sffamily\bfseries\large,text=red!70!black] at (#1,#2) {?};}
+\newcommand{\DTChu}[3]{\node[font=\sffamily\bfseries\large,#3] at (#1) {#2};}
+

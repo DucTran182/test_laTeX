@@ -1,0 +1,56 @@
+%=====================================================================
+% ĐÁNH GIÁ NĂNG LỰC CUỐI HỌC KỲ 1 - PHÁT TRIỂN TƯ DUY CẤP ĐỘ PRE - MÃ ĐỀ 01
+% Bản đã phản biện, sửa lỗi nội dung và vẽ lại toàn bộ hình minh họa bằng TikZ.
+% Biên dịch thử (bản xem trước, có đầu/chân trang): pdflatex DeThi_PRE_HK1_MaDe01.tex  (2 lần)
+%=====================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[top=3.1cm,bottom=2.6cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor,graphicx,tabularx,eso-pic,lastpage,fontawesome5}
+\usepackage{tikz,subfiles}
+\usetikzlibrary{shapes.geometric,fadings,shadings,calc,arrows.meta}
+\usepackage{tgadventor}                   % phông không chân cho tiêu đề
+\renewcommand{\familydefault}{\rmdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.12}\selectfont
+\pagestyle{empty}
+
+\input{hinhve}
+
+
+%---------------- Trang trí mỗi trang (đầu trang, chân trang, hình mờ, chữ bên lề)
+\newcommand{\TrangTriTrang}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (21,29.7);
+  % hình mờ giữa trang
+  \node[opacity=.07] at (10.5,13.6) {\includegraphics[width=13cm]{Hinh/watermark.png}};
+  % đầu trang
+  \node[anchor=north west,inner sep=0pt] at (1.7,29.3) {\includegraphics[height=1.45cm]{Hinh/logo.png}};
+  \node[anchor=east,font=\sffamily\bfseries\large,text=cCamTitle,inner sep=0pt] at (19.2,28.35) {PHÁT TRIỂN TƯ DUY \textcolor{cTim!70!black}{CẤP ĐỘ PRE}};
+  \draw[cCamTitle,line width=.7pt] (6.2,27.85) -- (19.3,27.85);
+  \fill[cCamTitle] (6.2,27.85) circle (.1);
+  % chữ bên lề và số trang
+  \ifodd\value{page}
+    \node[rotate=-90,font=\sffamily\bfseries\large,text=blue!35!gray,opacity=.35,inner sep=0pt] at (20.35,16.2) {TOÁN TITAN THỦ ĐỨC - BÌNH DƯƠNG};
+    \fill[cCamTitle] (21,0) -- (21,2.0) arc (90:180:2.0) -- cycle;
+    \node[font=\sffamily\bfseries\huge,text=white] at (20.2,.8) {\thepage};
+    \node[anchor=south west,inner sep=0pt] at (.9,.35) {\includegraphics[height=1.05cm]{Hinh/qr.png}};
+    \node[anchor=west,font=\sffamily\bfseries\scriptsize,text=cXanhSo!70!black,inner sep=0pt] at (2.05,.85) {\faEdit\ ĐĂNG KÝ TƯ VẤN};
+  \else
+    \node[rotate=90,font=\sffamily\bfseries\large,text=blue!35!gray,opacity=.35,inner sep=0pt] at (.65,13.5) {TOÁN TITAN THỦ ĐỨC - BÌNH DƯƠNG};
+    \fill[cCamTitle] (0,0) -- (0,2.0) arc (90:0:2.0) -- cycle;
+    \node[font=\sffamily\bfseries\huge,text=white] at (.8,.8) {\thepage};
+    \node[anchor=south east,inner sep=0pt] at (20.1,.35) {\includegraphics[height=1.05cm]{Hinh/qr.png}};
+    \node[anchor=east,font=\sffamily\bfseries\scriptsize,text=cXanhSo!70!black,inner sep=0pt] at (18.95,.85) {\faEdit\ ĐĂNG KÝ TƯ VẤN};
+  \fi
+  \node[font=\bfseries\itshape\large,text=cVangChu,inner sep=0pt] at (10.5,.85) {– Đề thi số 01 – Trang \thepage/\pageref{LastPage} –};
+\end{tikzpicture}}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\TrangTriTrang}}
+
+\begin{document}
+\subfile{NoiDung_DeThi_PRE_HK1_MaDe01}
+\end{document}
