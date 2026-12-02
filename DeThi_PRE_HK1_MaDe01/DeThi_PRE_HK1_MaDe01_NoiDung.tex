@@ -512,12 +512,13 @@
 \providecommand{\DTbl}[1]{\textcolor{dtcXanhSo}{#1}}
 \providecommand{\DTCau}[1]{\par\vspace{7pt}\noindent{\sffamily\bfseries\color{dtcTim}Câu #1.}\ }
 \providecommand{\DTDapSo}{\par\vspace{5pt}\noindent{\color{black!75}\faEdit}\ \textbf{Đáp số:}\ \dotfill\par\vspace{3pt}}
+\providecommand{\DTy}[1]{\par\noindent\hangindent=2.1em\hangafter=1\hspace*{.8em}\makebox[1.3em][l]{#1}\ignorespaces}
 \providecommand{\DTCham}[1][2.6cm]{\makebox[#1]{\dotfill}}
 \providecommand{\DTChuCai}[1]{\textbf{#1}}
 % khung trống để điền số
 \providecommand{\DTOto}{\tikz[baseline=-.6ex]\draw[black!80,line width=.6pt,rounded corners=2pt] (0,-.3) rectangle (.62,.34);}
 % đáp án trắc nghiệm A B C D
-\providecommand{\DTopt}[1]{\tikz[baseline=(c.base)]\node[circle,draw=black!70,inner sep=1.3pt,font=\sffamily\bfseries\small](c){#1};}
+\providecommand{\DTopt}[1]{\tikz[baseline=(c.base)]\node[circle,draw=black!70,inner sep=1.3pt,font=\bfseries\small](c){#1};}
 \providecommand{\DTOpts}[4]{\par\vspace{3pt}\noindent\begin{tabular}{@{}p{.245\linewidth}p{.245\linewidth}p{.245\linewidth}p{.245\linewidth}@{}}\DTopt{A}\,#1&\DTopt{B}\,#2&\DTopt{C}\,#3&\DTopt{D}\,#4\end{tabular}\par}
 % hình đặt giữa, dính liền với đề
 \providecommand{\DTHinh}[1]{\par\nopagebreak\vspace{5pt}\nopagebreak{\centering#1\par}\vspace{3pt}}
@@ -529,17 +530,17 @@
   \draw[dtcXanhSo!70!black,fill=white,line width=.7pt,rounded corners=3pt] (#1-.3,#2-.3) rectangle (#1+.3,#2+.3);}
 \providecommand{\DTHoi}[2]{% ô hỏi nét đứt
   \draw[red!70!black,dashed,line width=.8pt,fill=white,rounded corners=3pt] (#1-.3,#2-.3) rectangle (#1+.3,#2+.3);
-  \node[font=\sffamily\bfseries\large,text=red!70!black] at (#1,#2) {?};}
-\providecommand{\DTChu}[3]{\node[font=\sffamily\bfseries\large,#3] at (#1) {#2};}
+  \node[font=\rmfamily\large,text=red!70!black] at (#1,#2) {?};}
+\providecommand{\DTChu}[3]{\node[font=\rmfamily\large,#3] at (#1) {#2};}
 
 
 %================= NỘI DUNG ĐỀ =================
 \begin{center}
-  {\sffamily\bfseries\LARGE ĐÁNH GIÁ NĂNG LỰC CUỐI HỌC KỲ 1\par}
+  {\bfseries\LARGE ĐÁNH GIÁ NĂNG LỰC CUỐI HỌC KỲ 1\par}
   \vspace{4pt}
-  {\sffamily\bfseries\large PHÁT TRIỂN TƯ DUY CẤP ĐỘ PRE\par}
+  {\bfseries\large PHÁT TRIỂN TƯ DUY CẤP ĐỘ PRE\par}
   \vspace{3pt}
-  {\sffamily\bfseries\large NĂM HỌC: 2026 - 2027\par}
+  {\bfseries\large NĂM HỌC: 2026 - 2027\par}
   \vspace{3pt}
   {\bfseries Thời gian làm bài: \DTbl{25} phút} {\itshape (không tính thời gian phát đề)}\par
 \end{center}
@@ -552,7 +553,7 @@
   \vspace{9pt}\noindent\dotfill\par\vspace{9pt}\noindent\dotfill\par\vspace{2pt}}}
 \vspace{5pt}
 
-\noindent\colorbox{black}{\color{white}\sffamily\bfseries\large\ MÃ ĐỀ 01\ }\ {\itshape (Đề thi gồm 5 trang)}
+\noindent\colorbox{black}{\color{white}\bfseries\large\ MÃ ĐỀ 01\ }\ {\itshape (Đề thi gồm 5 trang)}
 
 %---------------- Câu 1
 \DTCau{1} Có \DTbl{4} chiếc kẹo, bạn Bi đã ăn \DTbl{1} chiếc kẹo. Phép tính nào dưới đây biểu diễn đúng số kẹo còn lại?
@@ -572,7 +573,7 @@
   \foreach \x/\c in {1.5/dtcXanh,2.45/dtcXanh,3.4/dtcXanh}{\begin{scope}[shift={(\x,1.55)},scale=.95]\ObjBongBay{\c}\end{scope}}
   \draw[-{Stealth[length=7pt]},orange!80!brown,line width=1.5pt] (-2.45,-.2) .. controls (-2.4,-.55) and (-1,-.75) .. (-.35,-.75);
   \draw[-{Stealth[length=7pt]},orange!80!brown,line width=1.5pt] (2.45,-.2) .. controls (2.4,-.55) and (1,-.75) .. (.35,-.75);
-  \node[draw=orange!80!brown,fill=yellow!35,rounded corners=6pt,font=\sffamily\bfseries,inner sep=4pt,line width=.8pt] at (0,-.75) {Gộp lại};
+  \node[draw=orange!80!brown,fill=yellow!35,rounded corners=6pt,font=\rmfamily,inner sep=4pt,line width=.8pt] at (0,-.75) {Gộp lại};
 \end{tikzpicture}}}
 \vspace{6pt}
 \DTOpts{\DTbl{$3-2$}.}{\DTbl{$2-3$}.}{\DTbl{$2+3$}.}{\DTbl{$5-2$}.}
@@ -582,13 +583,11 @@
 \DTHinh{\scalebox{.7}{\begin{tikzpicture}
   \DTKhung{-4.3}{-1.95}{4.3}{1.85}{green!60!black}
   \foreach \x/\c in {-3.0/dtcHong,-1.5/dtcDo,0/dtcHong,1.5/orange,3.0/dtcHong}{\begin{scope}[shift={(\x,.85)},scale=1.15]\ObjHoa{\c}\end{scope}}
-  \foreach \x in {-2.25,-.75,.75,2.25}{\begin{scope}[shift={(\x,-1.1)},scale=1.35]\ObjSao\end{scope}}
+  \foreach \x in {-3.0,-1.5,0,1.5}{\begin{scope}[shift={(\x,-1.1)},scale=1.35]\ObjSao\end{scope}}
 \end{tikzpicture}}}
 \vspace{2pt}
-\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\topsep}{1pt}\renewcommand{\labelenumi}{\alph{enumi})}
-  \item Có \DTOto\ bông hoa và \DTOto\ ngôi sao. Số bông hoa \textbf{nhiều hơn} số ngôi sao là \DTOto\ bông hoa.
-  \item Số ngôi sao \textbf{ít hơn} số bông hoa là \DTOto\ ngôi sao.
-\end{enumerate}
+\DTy{a)} Có \DTOto\ bông hoa và \DTOto\ ngôi sao. Số bông hoa \textbf{nhiều hơn} số ngôi sao là \DTOto\ bông hoa.\par
+\vspace{3pt}\DTy{b)} Số ngôi sao \textbf{ít hơn} số bông hoa là \DTOto\ ngôi sao.\par
 
 \newpage
 %=====================================================================
@@ -596,7 +595,7 @@
 %=====================================================================
 \vspace*{-4pt}
 \DTCau{4} Quan sát hình vẽ và điền số thích hợp vào mỗi ô trống:
-\DTHinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\DTHinh{\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm]
   \tikzset{eq/.style={font=\Large,text=dtcXanhSo}}
   % ô A: 2 + 3
   \begin{scope}[shift={(-8.3,2.4)}]
@@ -628,11 +627,11 @@
     \DTGach{3.35}{1.05}
     \node[eq] at (5.8,1.05) {$4-1=$}; \DTObuoc{7.2}{1.05}
   \end{scope}
-\end{tikzpicture}}
+\end{tikzpicture}}}
 \DTDapSo
 
 \DTCau{5} Điền số thích hợp vào mỗi ô trống \textit{(thêm cho đủ hoặc tìm số đã bớt đi)}:
-\DTHinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\DTHinh{\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm]
   \tikzset{eq/.style={font=\Large,text=dtcXanhSo}}
   \begin{scope}[shift={(-8.3,2.4)}]
     \DTKhung{0}{0}{8.1}{2.1}{red}
@@ -653,28 +652,29 @@
   \begin{scope}[shift={(-8.3,0)}]
     \DTKhung{0}{0}{8.1}{2.1}{cyan!70!blue}
     \foreach \x in {.7,1.3,1.9,2.5,3.1}{\begin{scope}[shift={(\x,1.45)},scale=.52]\ObjCam\end{scope}}
-    \node[font=\large\bfseries,anchor=west] at (.3,.55) {Có \DTbl{5}, bớt}; \DTHoi{2.85}{.55}; \node[font=\large\bfseries,anchor=west] at (3.3,.55) {còn \DTbl{3}};
+    \node[font=\large,anchor=west] at (.3,.55) {Có \DTbl{5}, bớt}; \DTHoi{3.2}{.55}; \node[font=\large,anchor=west] at (3.75,.55) {còn \DTbl{3}};
     \node[eq] at (5.3,1.05) {$5-$}; \DTObuoc{6.1}{1.05} \node[eq] at (7.1,1.05) {$=3$};
   \end{scope}
   \begin{scope}[shift={(.2,0)}]
     \DTKhung{0}{0}{8.1}{2.1}{green!60!black}
     \foreach \x in {.8,1.5,2.2,2.9}{\begin{scope}[shift={(\x,1.45)},scale=.62]\ObjSao\end{scope}}
-    \node[font=\large\bfseries,anchor=west] at (.3,.55) {Có \DTbl{4}, bớt}; \DTHoi{2.85}{.55}; \node[font=\large\bfseries,anchor=west] at (3.3,.55) {còn \DTbl{3}};
+    \node[font=\large,anchor=west] at (.3,.55) {Có \DTbl{4}, bớt}; \DTHoi{3.2}{.55}; \node[font=\large,anchor=west] at (3.75,.55) {còn \DTbl{3}};
     \node[eq] at (5.3,1.05) {$4-$}; \DTObuoc{6.1}{1.05} \node[eq] at (7.1,1.05) {$=3$};
   \end{scope}
-\end{tikzpicture}}
+\end{tikzpicture}}}
 \DTDapSo
 
 \DTCau{6} Tìm quy luật rồi điền số thích hợp vào chỗ có dấu \textbf{?} dưới đây:\par
 \vspace{3pt}
-\hspace{1em}a) Dãy số trên các toa tàu:
+\DTy{a)} Dãy số trên các toa tàu:
 \DTHinh{\begin{tikzpicture}
-  \begin{scope}[shift={(-5.2,0)}]\ObjDauTau\end{scope}
-  \foreach \x/\c/\n in {-2.75/dtcVang/5,-.95/dtcLaSang/4,.85/dtcXanh!50!white/3,2.65/dtcHong!50!white/\textcolor{red!75!black}{?},4.45/dtcCam!60!white/1}{%
+  \begin{scope}[shift={(-4.9,0)}]\ObjDauTau\end{scope}
+  \foreach \x/\c/\n in {-3.25/dtcVang/5,-1.63/dtcLaSang/4,-.01/dtcXanh!50!white/3,1.61/dtcHong!50!white/\textcolor{red!75!black}{?},3.23/dtcCam!60!white/1}{%
     \begin{scope}[shift={(\x,0)}]\ObjToaTau{\c}{\n}\end{scope}}
+  \foreach \x in {-4.9,-3.25,-1.63,-.01,1.61}{\fill[dtslate!85] (\x+.74,.04) rectangle (\x+.92,.12);}
 \end{tikzpicture}}
 \vspace{2pt}
-\hspace{1em}b) Các chú bọ cánh cam:
+\DTy{b)} Các chú bọ cánh cam:
 \DTHinh{\begin{tikzpicture}
   \begin{scope}[shift={(-4.4,0)}]\ObjBoRua{1}{2}{3}\end{scope}
   \begin{scope}[shift={(0,0)}]\ObjBoRua{2}{3}{5}\end{scope}
@@ -691,7 +691,7 @@
 \DTCau{7} Em hãy thực hiện hai thử thách tư duy dưới đây:
 \vspace{6pt}
 
-\hspace{.3em}a) \textbf{Cân thăng bằng:} Đĩa bên trái có \DTbl{8} khối vuông, đĩa bên phải có \DTbl{5} khối vuông và \DTbl{1} túi bí mật. Túi bí mật phải chứa bao nhiêu khối vuông thì hai đĩa cân thăng bằng?
+\DTy{a)} \textbf{Cân thăng bằng:} Đĩa bên trái có \DTbl{8} khối vuông, đĩa bên phải có \DTbl{5} khối vuông và \DTbl{1} túi bí mật. Túi bí mật phải chứa bao nhiêu khối vuông thì hai đĩa cân thăng bằng?
 \DTHinh{\scalebox{.9}{\begin{tikzpicture}[scale=.82]
   \DTKhung{-6.6}{-.6}{6.6}{4.4}{gray}
   \begin{scope}[shift={(0,0)}]\ObjCan\end{scope}
@@ -704,7 +704,7 @@
 \end{tikzpicture}}}
 \DTDapSo
 
-\hspace{.3em}b) \textbf{Đếm không bỏ sót:} Quan sát bức tranh bên dưới và đếm xem có tất cả bao nhiêu \textbf{hình tam giác}?
+\DTy{b)} \textbf{Đếm không bỏ sót:} Quan sát bức tranh bên dưới và đếm xem có tất cả bao nhiêu \textbf{hình tam giác}?
 \DTHinh{\begin{tikzpicture}
   \begin{scope}[rounded corners=9pt]
     \clip (-4.1,-1.9) rectangle (4.1,2.3);
@@ -715,23 +715,23 @@
 \DTDapSo
 
 \DTCau{8} Bạn Thỏ có \DTbl{5} củ cà rốt, bạn Nhím có \DTbl{3} củ cà rốt như hình dưới đây:
-\DTHinh{\begin{tikzpicture}
+\DTHinh{\resizebox{\linewidth}{!}{\begin{tikzpicture}
   \DTKhung{-8.6}{-1.5}{-.15}{1.55}{red}
   \begin{scope}[shift={(-7.4,.0)},scale=1.1]\ObjTho\end{scope}
-  \node[font=\sffamily\bfseries,anchor=west] at (-6.4,1.15) {Bạn Thỏ: \DTbl{5} củ};
+  \node[font=\rmfamily,anchor=west] at (-6.4,1.15) {Bạn Thỏ: \DTbl{5} củ};
   \foreach \x in {-5.7,-4.95,-4.2,-3.45,-2.7}{\begin{scope}[shift={(\x,-.42)},scale=.72]\ObjCuRot\end{scope}}
   \DTKhung{.15}{-1.5}{8.6}{1.55}{blue}
   \begin{scope}[shift={(1.45,-.25)},scale=1.15]\ObjNhim\end{scope}
-  \node[font=\sffamily\bfseries,anchor=west] at (2.4,1.15) {Bạn Nhím: \DTbl{3} củ};
+  \node[font=\rmfamily,anchor=west] at (2.4,1.15) {Bạn Nhím: \DTbl{3} củ};
   \foreach \x in {3.3,4.05,4.8}{\begin{scope}[shift={(\x,-.42)},scale=.72]\ObjCuRot\end{scope}}
   \useasboundingbox (-8.6,-1.5) rectangle (8.6,1.55);
-\end{tikzpicture}}
+\end{tikzpicture}}}
 \vspace{3pt}
-\hspace{.3em}a) Lúc đầu, số củ cà rốt của bạn Thỏ \textbf{nhiều hơn} bạn Nhím là bao nhiêu củ?\par
-\vspace{4pt}\hspace{1.7em}Phép tính: \dotfill\hspace{1.2em}\par
+\DTy{a)} Lúc đầu, số củ cà rốt của bạn Thỏ \textbf{nhiều hơn} bạn Nhím là bao nhiêu củ?\par
+\vspace{4pt}\noindent\hspace*{2.1em}Phép tính: \dotfill\par
 \DTDapSo
-\hspace{.3em}b) Sau đó, bạn Thỏ ăn mất \DTbl{2} củ cà rốt, còn bạn Nhím tìm thêm được \DTbl{2} củ cà rốt nữa. Hỏi lúc này \textbf{ai có nhiều cà rốt hơn} và cả hai bạn có \textbf{tất cả} bao nhiêu củ cà rốt?\par
-\vspace{4pt}\hspace{1.7em}Trả lời: \dotfill\hspace{1.2em}\par
+\DTy{b)} Sau đó, bạn Thỏ ăn mất \DTbl{2} củ cà rốt, còn bạn Nhím tìm thêm được \DTbl{2} củ cà rốt nữa. Hỏi lúc này \textbf{ai có nhiều cà rốt hơn} và cả hai bạn có \textbf{tất cả} bao nhiêu củ cà rốt?\par
+\vspace{4pt}\noindent\hspace*{2.1em}Trả lời: \dotfill\par
 \DTDapSo
 
 \newpage
@@ -743,7 +743,7 @@
 \DTHinh{\scalebox{.8}{\begin{tikzpicture}
   \DTKhung{-2.4}{-1.55}{2.4}{2.35}{green!60!black}
   \begin{scope}[shift={(0,.95)},scale=1.0]\ObjBo\end{scope}
-  \node[font=\sffamily\bfseries\LARGE] at (0,-1.0) {quả b\makebox[1.15cm]{\dotfill}};
+  \node[font=\rmfamily\LARGE] at (0,-1.0) {quả b\makebox[1.15cm]{\dotfill}};
 \end{tikzpicture}}}
 \DTOpts{o.}{ô.}{ơ.}{a.}
 
@@ -760,7 +760,7 @@
   \foreach \x/\y/\s in {-2.0/1.8/.1,1.8/1.9/.12,1.3/.9/.08,-1.6/.6/.08,2.2/.3/.07,-.2/2.05/.06}{
     \fill[yellow!15!white] (\x,\y) -- (\x+.2*\s/.1*.2,\y+.05) -- (\x,\y+\s*3) -- (\x-.2*\s/.1*.2,\y+.05) -- cycle (\x-\s*3,\y+.05) -- (\x-.05,\y+.06) -- (\x+\s*3,\y+.05) -- (\x+.05,\y+.04) -- cycle;}
   
-  \node[font=\sffamily\bfseries\LARGE,text=white] at (0,-.7) {vầng tr\makebox[1.15cm]{\dotfill}ng};
+  \node[font=\rmfamily\LARGE,text=white] at (0,-.7) {vầng tr\makebox[1.15cm]{\dotfill}ng};
 \end{tikzpicture}}}
 \DTOpts{a.}{ă.}{â.}{o.}
 
@@ -768,28 +768,28 @@
 \DTHinh{\scalebox{.8}{\begin{tikzpicture}
   \DTKhung{-4.5}{-1.5}{-.2}{2.4}{orange}
   \begin{scope}[shift={(-2.35,.95)},scale=1.25]\ObjDe\end{scope}
-  \node[font=\sffamily\bfseries\Large] at (-2.35,-1.0) {con d\makebox[1cm]{\dotfill}};
+  \node[font=\rmfamily\Large] at (-2.35,-1.0) {con d\makebox[1cm]{\dotfill}};
   \DTKhung{.2}{-1.5}{4.5}{2.4}{blue}
   \begin{scope}[shift={(2.35,.95)},scale=1.25]\ObjDen\end{scope}
-  \node[font=\sffamily\bfseries\Large] at (2.35,-1.0) {cái \makebox[1cm]{\dotfill}èn};
+  \node[font=\rmfamily\Large] at (2.35,-1.0) {cái \makebox[1cm]{\dotfill}èn};
   \useasboundingbox (-4.5,-1.5) rectangle (4.5,2.4);
 \end{tikzpicture}}}
 \DTOpts{e và d.}{ê và đ.}{ê và d.}{e và đ.}
 
 \DTCau{12} Trong các hình dưới đây, hình nào \textbf{nối đúng} với chữ cái đầu tiên của tên gọi?
-\DTHinh{\begin{tikzpicture}[x=1cm,y=1cm,
-  bub/.style={circle,draw=dtcXanhSo,fill=white,line width=.9pt,font=\sffamily\bfseries\Large,minimum size=.95cm,inner sep=0pt}]
+\DTHinh{\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,
+  bub/.style={circle,draw=dtcXanhSo,fill=white,line width=.9pt,font=\rmfamily\Large,minimum size=.95cm,inner sep=0pt}]
   \foreach \ox/\oy/\col/\lab in {-8.3/2.5/green!60!black/A,.2/2.5/orange/B,-8.3/0/red/C,.2/0/blue/D}{%
     \begin{scope}[shift={(\ox,\oy)}]
       \DTKhung{0}{0}{8.1}{2.2}{\col}
-      \node[font=\sffamily\bfseries\large,anchor=north west] at (.2,2.1) {\lab.};
+      \node[font=\bfseries\large,anchor=north west] at (.2,2.1) {\lab.};
       \draw[-{Stealth[length=7pt]},dtslate!75,line width=1.1pt] (4.3,1.1) -- (5.7,1.1);
     \end{scope}}
   \begin{scope}[shift={(-5.2,3.6)},scale=.95]\ObjSau\end{scope}  \node[bub] at (-1.6,3.6) {x};
   \begin{scope}[shift={(3.4,3.6)},scale=.95]\ObjRua\end{scope}   \node[bub] at (6.9,3.6) {tr};
   \begin{scope}[shift={(-5.7,1.1)},scale=1.0]\ObjCo\end{scope}   \node[bub] at (-1.6,1.1) {c};
   \begin{scope}[shift={(3.8,1.15)},scale=.9]\ObjXe\end{scope}    \node[bub] at (6.9,1.1) {r};
-\end{tikzpicture}}
+\end{tikzpicture}}}
 \DTOpts{Hình A.}{Hình B.}{Hình C.}{Hình D.}
 
 \newpage
@@ -798,47 +798,52 @@
 %=====================================================================
 \vspace*{-4pt}
 \DTCau{13} Quan sát các hình ảnh dưới đây và điền chữ cái thích hợp (\textbf{a, ơ, ă, đ}) vào chỗ chấm:
-\DTHinh{\begin{tikzpicture}[x=1cm,y=1cm,capt/.style={font=\sffamily\bfseries\Large,anchor=west}]
+\DTHinh{\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,capt/.style={font=\rmfamily\Large,anchor=west}]
   \foreach \ox/\oy/\col in {-8.3/2.7/orange,.2/2.7/red,-8.3/0/green!60!black,.2/0/blue}{\begin{scope}[shift={(\ox,\oy)}]\DTKhung{0}{0}{8.1}{2.4}{\col}\end{scope}}
   \begin{scope}[shift={(-6.9,3.9)},scale=1.05]\ObjCam\end{scope}  \node[capt] at (-5.5,3.9) {Quả c\makebox[.9cm]{\dotfill}m};
   \begin{scope}[shift={(1.6,3.9)},scale=1.2]\ObjNo\end{scope}    \node[capt] at (3.0,3.9) {Cái n\makebox[.9cm]{\dotfill}};
   \begin{scope}[shift={(-6.9,1.25)},scale=1.1]\ObjRang\end{scope} \node[capt] at (-5.5,1.2) {Cái r\makebox[.9cm]{\dotfill}ng};
   \begin{scope}[shift={(1.6,1.2)},scale=1.1]\ObjDongHo\end{scope} \node[capt] at (3.0,1.2) {Cái \makebox[.9cm]{\dotfill}ồng hồ};
-\end{tikzpicture}}
+\end{tikzpicture}}}
 \DTDapSo
 
 \DTCau{14} Quan sát quy luật của các dãy chữ cái dưới đây và điền chữ cái thích hợp vào ô có dấu \textbf{?}:\par
 \vspace{2pt}
-\hspace{1em}a) Dãy chữ cái thứ nhất:
-\DTHinh{\begin{tikzpicture}[ch/.style={draw,rounded corners=7pt,minimum size=1.05cm,inner sep=0pt,font=\sffamily\bfseries\huge,line width=.8pt}]
+\DTy{a)} Dãy chữ cái thứ nhất:
+\DTHinh{\begin{tikzpicture}[ch/.style={draw,rounded corners=7pt,minimum size=1.05cm,inner sep=0pt,font=\rmfamily\huge,line width=.8pt}]
   \foreach \i/\t/\c in {0/o/pink,1/ô/cyan!35,2/ơ/yellow!60,3/o/pink,4/ô/cyan!35,5/?/green!35}{\node[ch,fill=\c] (a\i) at (\i*1.85,0) {\t};}
   \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5}{\draw[-{Stealth[length=6pt]},black!70,line width=1pt] (a\i.east)--(a\j.west);}
 \end{tikzpicture}}
-\hspace{1em}b) Dãy chữ cái thứ hai:
-\DTHinh{\begin{tikzpicture}[ch/.style={draw,rounded corners=7pt,minimum size=1.05cm,inner sep=0pt,font=\sffamily\bfseries\huge,line width=.8pt}]
+\DTy{b)} Dãy chữ cái thứ hai:
+\DTHinh{\begin{tikzpicture}[ch/.style={draw,rounded corners=7pt,minimum size=1.05cm,inner sep=0pt,font=\rmfamily\huge,line width=.8pt}]
   \foreach \i/\t/\c in {0/d/orange!35,1/d/orange!35,2/đ/violet!30,3/d/orange!35,4/d/orange!35,5/?/green!35}{\node[ch,fill=\c] (b\i) at (\i*1.85,0) {\t};}
   \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5}{\draw[-{Stealth[length=6pt]},black!70,line width=1pt] (b\i.east)--(b\j.west);}
 \end{tikzpicture}}
 \DTDapSo
 
-% lưới ô li: \DTLuoi{số dòng}{chuỗi ký tự mẫu theo từng ô}
-\newcommand{\DTLuoi}[3]{% #1 = số hàng, #2 = cột, #3 = mã vẽ chữ mẫu
-  \begin{tikzpicture}[x=.45cm,y=.45cm]
-    \draw[blue!35,line width=.3pt] (0,0) grid (#2,#1*4);
-    \foreach \r in {0,...,\numexpr#1-1\relax}{%
-      \draw[red!40,dashed,line width=.6pt] (0,\r*4+1) -- (#2,\r*4+1);
-      \draw[red!40,dashed,line width=.6pt] (0,\r*4+3) -- (#2,\r*4+3);}
-    \draw[blue!60,line width=.9pt] (0,0) rectangle (#2,#1*4);
-    #3
-  \end{tikzpicture}}
-\newcommand{\DTMau}[3]{\node[anchor=base west,font=\fontsize{38}{38}\selectfont\sffamily,text=black!30,inner sep=0pt] at (#1,#2) {#3};}
+% ô li tập viết: ô vuông nhỏ nét đứt, vạch đậm ngăn từng ô, chữ mẫu tô chấm
+\providecommand{\DTchucham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 1.1 w 1 J 0 0 0 RG [0 2.2] 0 d}#1\pdfliteral{Q}\fi}
+\providecommand{\DTchumau}[1]{\fontfamily{qag}\selectfont #1}
+\providecommand{\DTOli}[2]{\par\nointerlineskip{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.4cm,y=.4cm]
+  \draw[gray!60,dash pattern=on 1.2pt off 1.6pt,line width=.35pt] (0,0) grid (#1,6);
+  \draw[black!80,line width=.5pt] (0,2)--(#1,2) (0,4)--(#1,4);
+  \draw[black,line width=.9pt] (0,0) rectangle (#1,6);
+  #2
+\end{tikzpicture}}\par}}
+\providecommand{\DTVach}[2]{\foreach \vx in {#1}{\draw[black,line width=.9pt] (\vx,0)--(\vx,6);}}
+\providecommand{\DTCh}[3]{\node[anchor=#3,font=\fontsize{44}{44}\DTchumau,inner sep=0pt] at (#1,2) {#2};}
 
 \DTCau{15} Em hãy luyện viết thật nắn nót các chữ cái và từ sau vào dòng kẻ ô li:\par
 \vspace{3pt}
-\hspace{1em}a) Viết các chữ cái: \textbf{o, ô, ơ, a, ă, â}
-\DTHinh{\DTLuoi{1}{38}{\DTMau{.7}{1}{o}\DTMau{6.7}{1}{ô}\DTMau{12.7}{1}{ơ}\DTMau{18.7}{1}{a}\DTMau{24.7}{1}{ă}\DTMau{30.7}{1}{â}}}
-\hspace{1em}b) Viết các từ: \textbf{cá cờ}, \textbf{cái nơ}
-\DTHinh{\DTLuoi{2}{38}{\DTMau{.7}{5}{cá cờ}\DTMau{.7}{1}{cái nơ}}}
+\DTy{a)} Viết các chữ cái: \textbf{o, ô, ơ, a, ă, â}\par\vspace{4pt}
+\DTOli{42}{\DTVach{7,14,21,28,35}{}%
+  \foreach \cx/\ch in {3.5/o,10.5/ô,17.5/ơ,24.5/a,31.5/ă,38.5/â}{\DTCh{\cx}{\DTchucham{\ch}}{base}}}
+\vspace{6pt}
+\DTy{b)} Viết các từ: \textbf{cá cờ}, \textbf{cái nơ}\par\vspace{4pt}
+\DTOli{42}{\DTVach{14,28}{}%
+  \DTCh{1}{cá cờ}{base west}\DTCh{15}{\DTchucham{cá cờ}}{base west}\DTCh{29}{\DTchucham{cá cờ}}{base west}}
+\DTOli{42}{\DTVach{14,28}{}%
+  \DTCh{1}{cái nơ}{base west}\DTCh{15}{\DTchucham{cái nơ}}{base west}\DTCh{29}{\DTchucham{cái nơ}}{base west}}
 \vspace{4pt}
 \begin{center}\bfseries — HẾT —\end{center}
 \end{document}
