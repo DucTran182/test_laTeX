@@ -289,7 +289,7 @@
   }}
 
 %---------------- Cảnh các hình tam giác (đúng 7 hình tam giác): \ObjCanhTamGiac (rộng 8, cao 4)
-\providecommand{\ObjCanhTamGiac}{%
+\providecommand{\ObjCanhTamGiac}{\begin{scope}[sharp corners]%
   % nền trời và biển
   \path[top color=dtcXanh!35!white,bottom color=white] (-4,-1.8) rectangle (4,2.2);
   \path[top color=dtcXanh!70!white,bottom color=dtcXanh] (-4,-1.8) rectangle (4,-.95);
@@ -302,38 +302,38 @@
   \path[top color=lime!70!green,bottom color=dtcLa] (-4,-.95) rectangle (-.8,-1.05);
   % ngôi nhà
   \shade[top color=yellow!35!white,bottom color=dtcVang!65!white] (-3.55,-.78) rectangle (-1.85,.35);
-  \draw[dtvien,orange!60!brown] (-3.55,-.78) rectangle (-1.85,.35);
+  \draw[dtvien,line width=.9pt,orange!60!brown] (-3.55,-.78) rectangle (-1.85,.35);
   \shade[top color=dtcNau!60!white,bottom color=dtcNau] (-3.0,-.78) rectangle (-2.55,-.1);
   \fill[dtcVang] (-2.66,-.45) circle (.03);
   \path[top color=dtcXanh!30!white,bottom color=dtcXanh!70!white] (-3.4,-.15) rectangle (-3.1,.15);
   \path[top color=dtcXanh!30!white,bottom color=dtcXanh!70!white] (-2.3,-.15) rectangle (-2.0,.15);
   \draw[dtcNau!70!black,line width=.4pt] (-3.25,-.15)--(-3.25,.15) (-3.4,0)--(-3.1,0) (-2.15,-.15)--(-2.15,.15) (-2.3,0)--(-2.0,0);
   \path[top color=dtcDo!70!white,bottom color=dtcDoDam] (-3.8,.35) -- (-2.7,1.35) -- (-1.6,.35) -- cycle;
-  \draw[dtvien,dtcDoDam!90!black] (-3.8,.35) -- (-2.7,1.35) -- (-1.6,.35) -- cycle;
+  \draw[dtvien,line width=.9pt,dtcDoDam!90!black] (-3.8,.35) -- (-2.7,1.35) -- (-1.6,.35) -- cycle;
   % cờ trên nóc nhà
-  \draw[gray!60!black,line width=.8pt] (-2.7,1.35) -- (-2.7,1.85);
-  \path[top color=dtcVang,bottom color=orange] (-2.7,1.85) -- (-2.25,1.7) -- (-2.7,1.55) -- cycle;
-  \draw[dtvien,orange!70!brown,line width=.4pt] (-2.7,1.85) -- (-2.25,1.7) -- (-2.7,1.55) -- cycle;
+  \draw[gray!60!black,line width=1pt] (-2.7,1.35) -- (-2.7,2.0);
+  \path[top color=dtcVang,bottom color=dtcCam] (-2.7,2.0) -- (-2.05,1.78) -- (-2.7,1.56) -- cycle;
+  \draw[dtvien,line width=.9pt,orange!70!brown] (-2.7,2.0) -- (-2.05,1.78) -- (-2.7,1.56) -- cycle;
   % cây thông 3 tầng
   \fill[dtbong] (.0,-.98) ellipse (.8 and .13);
   \shade[left color=dtcNau!85!white,right color=dtcNau!85!black] (-.1,-.98) rectangle (.1,-.5);
   \path[left color=dtcLa,right color=dtcLaDam] (-.8,-.45) -- (0,.35) -- (.8,-.45) -- cycle;
-  \draw[dtvien,dtcLaDam] (-.8,-.45) -- (0,.35) -- (.8,-.45) -- cycle;
+  \draw[dtvien,line width=.9pt,dtcLaDam] (-.8,-.45) -- (0,.35) -- (.8,-.45) -- cycle;
   \path[left color=dtcLa!90!lime,right color=dtcLaDam] (-.65,.0) -- (0,.8) -- (.65,.0) -- cycle;
-  \draw[dtvien,dtcLaDam] (-.65,.0) -- (0,.8) -- (.65,.0) -- cycle;
+  \draw[dtvien,line width=.9pt,dtcLaDam] (-.65,.0) -- (0,.8) -- (.65,.0) -- cycle;
   \path[left color=dtcLaSang,right color=dtcLa] (-.5,.45) -- (0,1.2) -- (.5,.45) -- cycle;
-  \draw[dtvien,dtcLaDam] (-.5,.45) -- (0,1.2) -- (.5,.45) -- cycle;
+  \draw[dtvien,line width=.9pt,dtcLaDam] (-.5,.45) -- (0,1.2) -- (.5,.45) -- cycle;
   % thuyền buồm
   \fill[dtbong] (2.5,-1.28) ellipse (1.2 and .14);
   \draw[dtcNau!80!black,line width=1.4pt,line cap=round] (2.5,-.95) -- (2.5,.95);
   \path[left color=dtcXanh!50!white,right color=dtcXanh] (2.42,.0) -- (2.42,.9) -- (1.4,.0) -- cycle;
-  \draw[dtvien,dtcXanhDam] (2.42,.0) -- (2.42,.9) -- (1.4,.0) -- cycle;
+  \draw[dtvien,line width=.9pt,dtcXanhDam] (2.42,.0) -- (2.42,.9) -- (1.4,.0) -- cycle;
   \path[left color=white,right color=dtcHong!60!white] (2.58,.0) -- (2.58,.65) -- (3.4,.0) -- cycle;
-  \draw[dtvien,dtcDoDam!60!dtcHong] (2.58,.0) -- (2.58,.65) -- (3.4,.0) -- cycle;
+  \draw[dtvien,line width=.9pt,dtcDoDam!60!dtcHong] (2.58,.0) -- (2.58,.65) -- (3.4,.0) -- cycle;
   \path[top color=dtcCam!70!white,bottom color=dtcNau] (1.2,-.7) -- (3.8,-.7) -- (3.4,-1.15) -- (1.6,-1.15) -- cycle;
-  \draw[dtvien,dtcNau!70!black] (1.2,-.7) -- (3.8,-.7) -- (3.4,-1.15) -- (1.6,-1.15) -- cycle;
+  \draw[dtvien,line width=.9pt,dtcNau!70!black] (1.2,-.7) -- (3.8,-.7) -- (3.4,-1.15) -- (1.6,-1.15) -- cycle;
   \draw[white,opacity=.8,line width=.8pt,line cap=round] (.9,-1.4) .. controls (1.2,-1.28) and (1.5,-1.5) .. (1.8,-1.4) .. controls (2.1,-1.3) and (2.4,-1.5) .. (2.7,-1.4) (3.0,-1.4) .. controls (3.3,-1.3) and (3.6,-1.5) .. (3.9,-1.4);
-}
+\end{scope}}
 
 %---------------- Con sâu: \ObjSau
 \providecommand{\ObjSau}{%
