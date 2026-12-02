@@ -1,0 +1,452 @@
+%\documentclass[11pt,a4paper]{article}
+\documentclass[../main.tex]{subfiles}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper,margin=1.35cm,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{tabularx,array,enumitem,fancyhdr,lastpage,amsmath,amssymb,tikz,xcolor}
+%\usepackage[loigiai]{ex_test} % Bỏ comment nếu biên dịch độc lập file này
+
+% --- CẤU HÌNH TRANG & ĐOẠN VĂN ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\headheight}{15pt}
+\renewcommand{\arraystretch}{1.28}
+\raggedbottom
+
+% --- CẤU HÌNH DANH SÁCH ---
+\setlist[itemize]{leftmargin=6mm,itemsep=1mm,topsep=1mm,parsep=0pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=1.2mm,topsep=1mm,parsep=0pt}
+
+% --- CÁC MACRO HỖ TRỢ ---
+\newcommand{\shortblank}[1]{\makebox[#1]{\dotfill}}
+
+% Tiêu đề mục có gạch chân
+\newcommand{\titansec}[1]{%
+  \vspace{2.5mm}\noindent{\large\textbf{#1}}\par\vspace{0.8mm}%
+  \hrule height 0.7pt\par\vspace{1.8mm}%
+}
+
+% Dòng kẻ chấm cho phần tự luận
+\newcounter{ansline}
+\newcommand{\answerlines}[1]{%
+  \setcounter{ansline}{0}\par\vspace{1.5mm}%
+  \loop\ifnum\value{ansline}<#1
+    \stepcounter{ansline}%
+    \noindent\makebox[\linewidth]{\dotfill}\par\vspace{1.8mm}%
+  \repeat
+}
+
+\begin{document}
+%=========================================================
+% MACRO SONG NGỮ + HÌNH MINH HOẠ (TikZ, tông màu pastel)
+%=========================================================
+\usetikzlibrary{calc,arrows.meta}
+
+\definecolor{pkHong}{HTML}{F9CFE0}\definecolor{pkHongD}{HTML}{E58AB0}
+\definecolor{pkXanh}{HTML}{C3E3F5}\definecolor{pkXanhD}{HTML}{6FB1D6}
+\definecolor{pkVang}{HTML}{FFF1B8}\definecolor{pkVangD}{HTML}{E3BF45}
+\definecolor{pkLa}{HTML}{CFEBC6}\definecolor{pkLaD}{HTML}{7CBF74}
+\definecolor{pkTim}{HTML}{DFD3F3}\definecolor{pkTimD}{HTML}{9C86CF}
+\definecolor{pkGo}{HTML}{F0D9AE}\definecolor{pkGoD}{HTML}{B98B4A}
+\definecolor{pkDa}{HTML}{FFE5D2}\definecolor{pkXam}{HTML}{8A8A99}
+\definecolor{pkEN}{HTML}{2F5E8C}
+
+% Dòng tiếng Anh nằm ngay dưới đề tiếng Việt
+\providecommand{\EN}{}\renewcommand{\EN}[1]{\par\nopagebreak\textit{\color{pkEN}#1}}
+% Chú thích tiếng Anh ngay trong đáp án trắc nghiệm
+\providecommand{\en}{}\renewcommand{\en}[1]{\ \textit{\color{pkEN}(#1)}}
+
+% Căn giữa hình, dính liền với đề bài phía trên
+\providecommand{\PBhinh}{}\renewcommand{\PBhinh}[1]{\par\nopagebreak\vspace{1.5mm}\nopagebreak{\centering #1\par}\vspace{1mm}}
+
+% Bạn nhỏ: \PBnguoi{x}{y}{màu áo}{màu tóc}{tỉ lệ}
+\providecommand{\PBnguoi}{}\renewcommand{\PBnguoi}[5]{%
+  \begin{scope}[shift={(#1,#2)},scale=#5]
+    \draw[fill=#3,draw=#4!85!black,thick,rounded corners=4pt] (-0.25,-0.66) rectangle (0.25,-0.1);
+    \draw[fill=pkDa,draw=pkGoD!80,thick] (0,0.14) circle (0.21);
+    \fill[#4] (-0.215,0.16) arc (180:0:0.215) -- cycle;
+    \fill[black!75] (-0.075,0.12) circle (0.022) (0.075,0.12) circle (0.022);
+    \draw[black!70,line width=0.5pt] (-0.07,0.05) .. controls (-0.03,0.0) and (0.03,0.0) .. (0.07,0.05);
+  \end{scope}}
+
+% --- Hình: hàng rào thẳng 7 cọc, hai cọc liền nhau cách 2 m ---
+\providecommand{\PBhangrao}{}\renewcommand{\PBhangrao}{%
+  \begin{tikzpicture}[font=\sffamily]
+    \draw[line width=2pt,pkGoD] (-0.2,0.35)--(9.2,0.35);
+    \draw[line width=2pt,pkGoD] (-0.2,0.75)--(9.2,0.75);
+    \foreach \i in {0,...,6}{
+      \draw[fill=pkGo,draw=pkGoD,thick] (1.5*\i-0.1,0) rectangle (1.5*\i+0.1,1.05);}
+    \foreach \i in {0,...,5}{
+      \draw[<->,thick,pkTimD] (1.5*\i+0.1,-0.3)--(1.5*\i+1.4,-0.3);
+      \node[font=\footnotesize\bfseries,text=pkTimD!70!black] at (1.5*\i+0.75,-0.65) {2 m};}
+  \end{tikzpicture}}
+
+% --- Hình: An đứng thứ 4 từ đầu, thứ 7 từ cuối ---
+\providecommand{\PBhangAn}{}\renewcommand{\PBhangAn}{%
+  \begin{tikzpicture}[font=\sffamily]
+    \foreach \i in {1,...,10}{
+      \ifnum\i=4\PBnguoi{0.9*\i}{0.4}{pkHong}{pkHongD}{1.0}
+      \else\PBnguoi{0.9*\i}{0.4}{pkXanh!60}{pkXanhD}{1.0}\fi}
+    \node[font=\footnotesize\bfseries,text=pkHongD!60!black] at (3.6,1.35) {An};
+    \draw[-{Stealth[length=1.8mm]},pkHongD,thick] (3.6,1.15)--(3.6,0.95);
+    \draw[-{Stealth[length=2mm]},thick,pkTimD] (0.4,-0.45)--(9.4,-0.45);
+    \node[font=\scriptsize,text=pkTimD!70!black,anchor=north west] at (0.4,-0.5) {đầu hàng / front};
+    \node[font=\scriptsize,text=pkTimD!70!black,anchor=north east] at (9.4,-0.5) {cuối hàng / back};
+  \end{tikzpicture}}
+
+%=========================================================
+\hktuan{1}{2}
+\begin{center}
+  {\color{mauchinh!120}\bfseries\Large CHỦ ĐỀ: SỐ CÓ HAI CHỮ SỐ -- BÀI TẬP TỔNG HỢP KANGAROO -- VTIMO -- ASMO}\\[1mm]
+  {\color{pkEN}\itshape Topic: Two-digit numbers -- Kangaroo, VTIMO and ASMO practice (Grade 2, Session 2, Advanced)}
+\end{center}
+\color{black}\fontfamily{qag}\selectfont
+{\bfseries Họ và tên / Name: \shortblank{5.5cm}\ Lớp / Class: \shortblank{2.2cm}\ Ngày / Date: \shortblank{2.8cm}}
+
+
+%=========================================================
+\titansec{PHẦN A. TỪ VỰNG TIẾNG ANH / PART A. ENGLISH VOCABULARY}
+\begin{tabularx}{\linewidth}{|l|X|l|X|}
+  \hline
+  \textbf{English} & \textbf{Tiếng Việt} & \textbf{English} & \textbf{Tiếng Việt}\\\hline
+  two-digit number & số có hai chữ số & digit & chữ số\\\hline
+  tens digit & chữ số hàng chục & ones (units) digit & chữ số hàng đơn vị\\\hline
+  odd / even & lẻ / chẵn & greater than / less than & lớn hơn / nhỏ hơn\\\hline
+  greatest / smallest & lớn nhất / bé nhất & between & ở giữa\\\hline
+  sum & tổng & difference & hiệu\\\hline
+  swap / reverse & đổi chỗ / đảo ngược & different / same & khác nhau / giống nhau\\\hline
+  list & liệt kê & count & đếm\\\hline
+  sequence & dãy số & next & tiếp theo\\\hline
+  secret number & số bí mật & clue & manh mối\\\hline
+  hidden (covered) & bị che & machine & máy\\\hline
+  fence / post & hàng rào / cọc & distance & khoảng cách\\\hline
+  row / line & hàng & from the front / back & từ đầu / từ cuối\\\hline
+\end{tabularx}
+
+
+%=========================================================
+\titansec{PHẦN B. TRẮC NGHIỆM / PART B. MULTIPLE CHOICE}
+\textit{Khoanh tròn vào chữ cái đặt trước đáp án đúng. Mỗi câu chỉ có một đáp án đúng.}
+\EN{Circle the letter of the correct answer. Each question has only one correct answer.}
+\vspace{1.5mm}
+
+% ---------- Mức 1: Khởi động / Warm-up ----------
+\begin{ex}
+  Số gồm 7 chục và 2 đơn vị là
+  \EN{The number made of 7 tens and 2 ones is}
+  \choice
+  {27}
+  {\True 72}
+  {702}
+  {9}
+  \loigiai{
+    Số gồm $7$ chục và $2$ đơn vị viết là $72$. \textit{(7 tens and 2 ones make 72.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Chữ số hàng chục của số 85 là
+  \EN{The tens digit of 85 is}
+  \choice
+  {5}
+  {\True 8}
+  {13}
+  {3}
+  \loigiai{
+    Số $85$ có chữ số hàng chục là $8$, chữ số hàng đơn vị là $5$. \textit{(In 85, the tens digit is 8 and the ones digit is 5.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Số lớn nhất trong các số 38, 83, 29, 92 là
+  \EN{The greatest number among 38, 83, 29, 92 is}
+  \choice
+  {38}
+  {83}
+  {29}
+  {\True 92}
+  \loigiai{
+    So sánh chữ số hàng chục: $9 > 8 > 3 > 2$, nên $92$ là số lớn nhất. \textit{(Compare the tens digits: 9 is the biggest, so 92 is the greatest.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Số nào sau đây là số chẵn?
+  \EN{Which of the following numbers is even?}
+  \choice
+  {31}
+  {47}
+  {\True 58}
+  {69}
+  \loigiai{
+    Số chẵn có chữ số hàng đơn vị là $0, 2, 4, 6, 8$. Vậy $58$ là số chẵn. \textit{(An even number ends in 0, 2, 4, 6 or 8, so 58 is even.)}
+  }
+\end{ex}
+
+% ---------- Mức 2: Suy luận và loại trừ / Reasoning ----------
+\begin{ex}
+  Có bao nhiêu số có hai chữ số mà chữ số hàng chục là 6 và chữ số hàng đơn vị nhỏ hơn 5?
+  \EN{How many two-digit numbers have 6 as the tens digit and an ones digit less than 5?}
+  \choice
+  {4}
+  {\True 5}
+  {6}
+  {10}
+  \loigiai{
+    Chữ số hàng đơn vị là $0, 1, 2, 3, 4$ nên có các số $60, 61, 62, 63, 64$, tất cả $5$ số. \textit{(The ones digit can be 0, 1, 2, 3, 4: that gives 5 numbers.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Điền chữ số thích hợp vào ô trống: $3\square > 36$ và $3\square$ là số lẻ. Có bao nhiêu cách điền?
+  \EN{Fill in the box: $3\square > 36$ and $3\square$ is an odd number. How many ways are there?}
+  \choice
+  {1}
+  {\True 2}
+  {3}
+  {4}
+  \loigiai{
+    Số lẻ lớn hơn $36$ có hàng chục là $3$ là $37$ và $39$. Có $2$ cách điền. \textit{(The odd numbers greater than 36 that start with 3 are 37 and 39: 2 ways.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Từ các thẻ 1, 4, 8, chọn hai thẻ khác nhau để lập số có hai chữ số. Hiệu giữa số lớn nhất và số bé nhất lập được là
+  \EN{From the cards 1, 4, 8, pick two different cards to make a two-digit number. The difference between the greatest and the smallest number is}
+  \choice
+  {60}
+  {\True 70}
+  {67}
+  {74}
+  \loigiai{
+    Các số lập được: $14, 18, 41, 48, 81, 84$. Hiệu $84 - 14 = 70$. \textit{(The numbers are 14, 18, 41, 48, 81, 84, and 84 - 14 = 70.)}
+  }
+\end{ex}
+
+\begin{ex}
+  An viết một số có hai chữ số. Khi đổi chỗ hai chữ số, số mới lớn hơn số cũ. Điều nào \textbf{chắc chắn} đúng?
+  \EN{An writes a two-digit number. After swapping its two digits, the new number is greater than the old one. Which statement is \textbf{definitely} true?}
+  \choice
+  {Hai chữ số bằng nhau \en{the two digits are equal}}
+  {\True Chữ số hàng đơn vị ban đầu lớn hơn chữ số hàng chục \en{the original ones digit is greater than the tens digit}}
+  {Số ban đầu là số chẵn \en{the original number is even}}
+  {Số ban đầu lớn hơn 50 \en{the original number is greater than 50}}
+  \loigiai{
+    Số mới lớn hơn khi hàng đơn vị cũ lớn hơn hàng chục cũ (ví dụ $38$ đổi thành $83$). Vậy chọn đáp án B. \textit{(The new number is greater only when the old ones digit is greater than the old tens digit, e.g. 38 becomes 83. Answer B.)}
+  }
+\end{ex}
+
+% ---------- Mức 3: Thử thách / Challenge ----------
+\begin{ex}
+  Kanga che một số có hai chữ số bằng hai hình $\heartsuit\triangle$ ($\heartsuit$ ở hàng chục, hai hình khác nhau là hai chữ số khác nhau). Biết số đó lớn hơn 50, nhỏ hơn 60 và là số chẵn. Hình $\triangle$ có thể là chữ số nào trong các số sau?
+  \EN{Kanga hides a two-digit number with two shapes $\heartsuit\triangle$ ($\heartsuit$ is the tens digit; different shapes are different digits). The number is greater than 50, less than 60 and even. Which of the following digits can $\triangle$ be?}
+  \choice
+  {3}
+  {\True 4}
+  {5}
+  {0}
+  \loigiai{
+    Số có dạng $5\triangle$, chẵn nên $\triangle \in \{0, 2, 4, 6, 8\}$; lớn hơn $50$ nên $\triangle \neq 0$. Vậy trong các số đã cho chỉ có $4$ thỏa mãn ($3$ lẻ, $5$ trùng hàng chục, $0$ cho số $50$ không lớn hơn $50$). \textit{(The number is 5$\triangle$, even and greater than 50, so $\triangle$ is 2, 4, 6 or 8. Only 4 is on the list.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Có bao nhiêu số từ 1 đến 50 có chữ số 5?
+  \EN{How many numbers from 1 to 50 contain the digit 5?}
+  \choice
+  {5}
+  {\True 6}
+  {10}
+  {15}
+  \loigiai{
+    Các số đó là $5, 15, 25, 35, 45$ và $50$. Có $6$ số. \textit{(They are 5, 15, 25, 35, 45 and 50: 6 numbers.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Viết các số từ 1 đến 30 cần dùng bao nhiêu chữ số?
+  \EN{How many digits are needed to write all the numbers from 1 to 30?}
+  \choice
+  {39}
+  {\True 51}
+  {60}
+  {52}
+  \loigiai{
+    Từ $1$ đến $9$ có $9$ chữ số. Từ $10$ đến $30$ có $21$ số, mỗi số $2$ chữ số: $21 \times 2 = 42$. Tổng cộng $9 + 42 = 51$ (chữ số). \textit{(1 to 9 need 9 digits; 10 to 30 are 21 numbers with 2 digits each = 42; in total 51.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Từ 18 đến 40 có bao nhiêu số (kể cả 18 và 40)?
+  \EN{How many numbers are there from 18 to 40 (including 18 and 40)?}
+  \choice
+  {22}
+  {\True 23}
+  {24}
+  {21}
+  \loigiai{
+    Có $40 - 18 + 1 = 23$ (số). \textit{(40 - 18 + 1 = 23 numbers.)}
+  }
+\end{ex}
+
+% ---------- Mức 4: Dạng đề thi / Competition style ----------
+\begin{ex}
+  Hàng rào thẳng có 7 cọc, hai cọc liền nhau cách nhau 2 m. Hàng rào dài bao nhiêu mét?
+  \EN{A straight fence has 7 posts, and two neighbouring posts are 2 m apart. How long is the fence?}
+  \PBhinh{\PBhangrao}
+  \choice
+  {14 m}
+  {\True 12 m}
+  {10 m}
+  {16 m}
+  \loigiai{
+    $7$ cọc tạo ra $6$ khoảng cách, nên hàng rào dài $6 \times 2 = 12$ (m). \textit{(7 posts make 6 gaps, so the fence is 6 x 2 = 12 m long.)}
+  }
+\end{ex}
+
+\begin{ex}
+  An đứng thứ 4 từ đầu hàng và thứ 7 từ cuối hàng. Cả hàng có bao nhiêu bạn?
+  \EN{An is 4th from the front and 7th from the back of a row. How many children are in the row?}
+  \PBhinh{\PBhangAn}
+  \choice
+  {9}
+  {\True 10}
+  {11}
+  {12}
+  \loigiai{
+    An bị đếm hai lần nên cả hàng có $4 + 7 - 1 = 10$ (bạn). \textit{(An is counted twice, so the row has 4 + 7 - 1 = 10 children.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Một máy đổi chỗ chữ số hàng chục và hàng đơn vị (số 27 cho ra 72). Trong các số 18, 33, 45, 61, 72, có bao nhiêu số trở nên \textbf{nhỏ hơn} sau khi qua máy?
+  \EN{A machine swaps the tens digit and the ones digit (27 becomes 72). Among 18, 33, 45, 61, 72, how many numbers become \textbf{smaller} after going through the machine?}
+  \choice
+  {1}
+  {\True 2}
+  {3}
+  {4}
+  \loigiai{
+    $18 \to 81$ (lớn hơn); $33 \to 33$ (bằng nhau); $45 \to 54$ (lớn hơn); $61 \to 16$ (nhỏ hơn); $72 \to 27$ (nhỏ hơn). Có $2$ số là $61$ và $72$. \textit{(Only 61 and 72 become smaller: 2 numbers.)}
+  }
+\end{ex}
+
+\begin{ex}
+  Số có hai chữ số lớn nhất mà hai chữ số khác nhau là
+  \EN{The greatest two-digit number whose two digits are different is}
+  \choice
+  {99}
+  {\True 98}
+  {90}
+  {89}
+  \loigiai{
+    $99$ có hai chữ số giống nhau nên loại. Số lớn nhất tiếp theo là $98$. \textit{(99 has two equal digits, so the next greatest number, 98, is the answer.)}
+  }
+\end{ex}
+
+
+%=========================================================
+\titansec{PHẦN C. TỰ LUẬN / PART C. WRITTEN PROBLEMS}
+\textit{Trình bày lời giải, viết rõ cách nghĩ của em.}
+\EN{Show your work and explain your thinking clearly.}
+\vspace{1.5mm}
+
+% ---------- Mức 1-2 ----------
+\begin{bt}
+  Dùng hai chữ số khác nhau trong các chữ số 2, 5, 7 để lập số có hai chữ số. Có bao nhiêu số lớn hơn 50? Viết tất cả các số đó.
+  \EN{Use two different digits from 2, 5, 7 to make two-digit numbers. How many of them are greater than 50? Write all of them.}
+  \answerlines{3}
+  \loigiai{
+    Các số lập được: $25, 27, 52, 57, 72, 75$. Các số lớn hơn $50$ là $52, 57, 72, 75$. Có $4$ số. \textit{(The numbers are 25, 27, 52, 57, 72, 75. Those greater than 50 are 52, 57, 72, 75: 4 numbers.)}
+  }
+\end{bt}
+
+\begin{bt}
+  Số bí mật lớn hơn 30 và nhỏ hơn 70. Nó là số lẻ. Chữ số hàng chục lớn hơn chữ số hàng đơn vị 2 đơn vị. Tìm tất cả số có thể có.
+  \EN{The secret number is greater than 30 and less than 70. It is odd. Its tens digit is 2 more than its ones digit. Find all possible numbers.}
+  \answerlines{4}
+  \loigiai{
+    Xét hàng chục $3$: $31$ (nhận); $4$: $42$ (chẵn, loại); $5$: $53$ (nhận); $6$: $64$ (chẵn, loại). Vậy các số là $31$ và $53$. \textit{(Tens digit 3 gives 31 (ok); 4 gives 42 (even, no); 5 gives 53 (ok); 6 gives 64 (even, no). The numbers are 31 and 53.)}
+  }
+\end{bt}
+
+\begin{bt}
+  Ba bạn cùng nghĩ về một số. Minh nói: ``Số đó lớn hơn 45.'' Lan nói: ``Số đó nhỏ hơn 50.'' Nam nói: ``Số đó là số chẵn.'' Hãy tìm tất cả số thỏa cả ba lời nói.
+  \EN{Three friends think of the same number. Minh says: ``It is greater than 45.'' Lan says: ``It is less than 50.'' Nam says: ``It is an even number.'' Find all numbers that fit all three statements.}
+  \answerlines{3}
+  \loigiai{
+    Các số lớn hơn $45$ và nhỏ hơn $50$ là $46, 47, 48, 49$. Chọn số chẵn: $46$ và $48$. \textit{(Numbers between 45 and 50: 46, 47, 48, 49. The even ones are 46 and 48.)}
+  }
+\end{bt}
+
+\begin{bt}
+  Một số có hai chữ số. Tổng hai chữ số bằng 9. Chữ số hàng chục lớn hơn chữ số hàng đơn vị. Hãy tìm tất cả các số có thể có.
+  \EN{A two-digit number has digits that add up to 9. Its tens digit is greater than its ones digit. Find all possible numbers.}
+  \answerlines{3}
+  \loigiai{
+    Các cặp chữ số có tổng $9$ mà hàng chục lớn hơn hàng đơn vị: $(5,4), (6,3), (7,2), (8,1), (9,0)$. Các số là $54, 63, 72, 81, 90$ ($5$ số). \textit{(Digit pairs with sum 9 and tens > ones give 54, 63, 72, 81, 90: 5 numbers.)}
+  }
+\end{bt}
+\newpage
+
+% ---------- Mức 3 ----------
+\begin{bt}
+  Có bao nhiêu số có hai chữ số thỏa mãn đồng thời: là số chẵn; hai chữ số khác nhau; tổng hai chữ số bằng 8? Viết tất cả các số đó.
+  \EN{How many two-digit numbers satisfy all of these: even; two different digits; the digits add up to 8? Write all of them.}
+  \answerlines{4}
+  \loigiai{
+    Các cặp chữ số có tổng $8$: $(0,8), (1,7), (2,6), (3,5), (4,4)$. Loại $71, 17, 53, 35$ (lẻ) và $44$ (hai chữ số giống nhau). Còn lại $26, 62, 80$. Có $3$ số. \textit{(Remove the odd numbers 71, 17, 53, 35 and 44, whose digits are equal. The answers are 26, 62, 80: 3 numbers.)}
+  }
+\end{bt}
+
+\begin{bt}
+  Viết các số 19, 28, 37, 46 theo thứ tự. Em nhận thấy tổng hai chữ số của mỗi số đều bằng nhau. Các số tiếp theo lớn hơn 46 nhưng nhỏ hơn 70 và có cùng tính chất đó. Có bao nhiêu số như vậy? Hãy viết ra.
+  \EN{Write the numbers 19, 28, 37, 46 in order. The sum of the two digits of each number is the same. The next numbers that are greater than 46 but less than 70 and have the same property: how many are there? Write them down.}
+  \answerlines{4}
+  \loigiai{
+    Tổng hai chữ số của mỗi số bằng $10$. Các số tiếp theo là $55$ và $64$; số $73$ lớn hơn $70$ nên loại. Có $2$ số. \textit{(Each sum of digits is 10. The next numbers are 55 and 64; 73 is greater than 70, so it is out. 2 numbers.)}
+  }
+\end{bt}
+
+\begin{bt}
+  Một số có hai chữ số, hàng đơn vị là 3, hơn số đảo chữ số của nó 36 đơn vị. Tìm số đó. Em kiểm tra lại bằng cách nào?
+  \EN{A two-digit number has 3 as its ones digit and is 36 more than the number with its digits reversed. Find the number. How do you check it?}
+  \answerlines{4}
+  \loigiai{
+    Hiệu hai chữ số là $36 : 9 = 4$ nên chữ số hàng chục là $3 + 4 = 7$. Số cần tìm là $73$. Thử lại: $73 - 37 = 36$ (đúng). \textit{(The digits differ by 36 : 9 = 4, so the tens digit is 3 + 4 = 7. The number is 73. Check: 73 - 37 = 36.)}
+  }
+\end{bt}
+
+% ---------- Mức 4 ----------
+\begin{bt}
+  Có bao nhiêu số từ 1 đến 100 có chữ số 5? Vì sao số 55 chỉ được đếm một lần?
+  \EN{How many numbers from 1 to 100 contain the digit 5? Why is 55 counted only once?}
+  \answerlines{5}
+  \loigiai{
+    Có $10$ số có chữ số hàng đơn vị là $5$ ($5, 15, \dots, 95$) và $10$ số có chữ số hàng chục là $5$ ($50, 51, \dots, 59$). Số $55$ nằm trong cả hai nhóm nên bị đếm trùng. Vậy có $10 + 10 - 1 = 19$ (số). \textit{(10 numbers end in 5 and 10 numbers start with 5. The number 55 is in both groups, so it must be counted once: 10 + 10 - 1 = 19.)}
+  }
+\end{bt}
+
+\begin{bt}
+  Tìm hai số tiếp theo của dãy: $2,\ 4,\ 7,\ 11,\ \ldots,\ \ldots$ Nói rõ quy luật của em.
+  \EN{Find the next two numbers of the sequence: $2,\ 4,\ 7,\ 11,\ \ldots,\ \ldots$ Explain the pattern.}
+  \answerlines{4}
+  \loigiai{
+    Các số được cộng thêm lần lượt $2, 3, 4, 5, 6, \dots$ nên hai số tiếp theo là $11 + 5 = 16$ và $16 + 6 = 22$. \textit{(We add 2, 3, 4, 5, 6, ... in turn, so the next two numbers are 16 and 22.)}
+  }
+\end{bt}
+
+\begin{bt}
+  $\triangle + \triangle + 5 = 17$ và $\bigcirc + \triangle = 15$. Tìm $\triangle$ và $\bigcirc$.
+  \EN{$\triangle + \triangle + 5 = 17$ and $\bigcirc + \triangle = 15$. Find $\triangle$ and $\bigcirc$.}
+  \answerlines{4}
+  \loigiai{
+    $\triangle + \triangle = 17 - 5 = 12$ nên $\triangle = 6$. Khi đó $\bigcirc = 15 - 6 = 9$. \textit{(Since $\triangle + \triangle = 12$, $\triangle = 6$; then $\bigcirc = 15 - 6 = 9$.)}
+  }
+\end{bt}
+
+\begin{center}
+       \faGg\faGg\quad Hết / The end \quad\faGg\faGg
+\end{center}
+\end{document}
