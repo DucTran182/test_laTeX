@@ -511,7 +511,7 @@
 %---------------- Lệnh dùng chung
 \providecommand{\DTbl}[1]{\textcolor{dtcXanhSo}{#1}}
 \providecommand{\DTCau}[1]{\par\vspace{7pt}\noindent{\sffamily\bfseries\color{dtcTim}Câu #1.}\ }
-\providecommand{\DTDapSo}{\par\vspace{5pt}\noindent{\color{black!75}\faEdit}\ \textbf{Đáp số:}\ \dotfill\par\vspace{3pt}}
+\providecommand{\DTDapSo}{\par\vspace{5pt}\noindent{\color{black!75}\faEdit}\ \textbf{Đáp số:}\par\DTLiDong\vspace{3pt}}
 \providecommand{\DTy}[1]{\par\noindent\hangindent=2.1em\hangafter=1\hspace*{.8em}\makebox[1.3em][l]{#1}\ignorespaces}
 \providecommand{\DTCham}[1][2.6cm]{\makebox[#1]{\dotfill}}
 \providecommand{\DTChuCai}[1]{\textbf{#1}}
@@ -533,6 +533,25 @@
   \node[font=\rmfamily\large,text=red!70!black] at (#1,#2) {?};}
 \providecommand{\DTChu}[3]{\node[font=\rmfamily\large,#3] at (#1) {#2};}
 
+
+%---------------- Ô li học sinh (theo ảnh mẫu): chấm bi, vạch đậm xanh mỗi 4 ô ----------------
+% Ô li 2.5mm x 2.5mm, vẽ đúng kích thước thật (không phóng to; chỉ co nếu trang hẹp).
+\definecolor{dtcLiXanh}{RGB}{70,90,150}
+\ifdefined\DTcell\else\newlength{\DTcell}\fi
+\newcommand{\DTLiSetCell}{\setlength{\DTcell}{2.5mm}\ifdim 52\DTcell>\linewidth\setlength{\DTcell}{\dimexpr\linewidth/52\relax}\fi}
+\newcommand{\DTLiCham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 0.7 w 1 J 0 0 0 RG [0 1.8] 0 d}#1\pdfliteral{Q}\fi}
+\newcommand{\DTLiMau}[1]{\fontfamily{qag}\selectfont #1}
+% \DTLiBox{số ô rộng}{nội dung}: 1 dòng cao 4 ô
+\newcommand{\DTLiBox}[2]{\par\nointerlineskip\DTLiSetCell\noindent
+  \begin{tikzpicture}[x=\DTcell,y=\DTcell]
+  \draw[black!55,line cap=round,dash pattern=on 0pt off 1.6pt,line width=.7pt] (0,0) grid[step=1] (#1,4);
+  \foreach \vx in {0,4,...,#1}{\draw[dtcLiXanh,line width=.8pt] (\vx,0)--(\vx,4);}
+  \draw[dtcLiXanh,line width=.8pt] (0,0)--(#1,0) (0,4)--(#1,4);
+  #2
+\end{tikzpicture}\par}
+\newcommand{\DTLiGrid}[1]{\DTLiBox{52}{#1}}
+% dòng ô li để học sinh viết (rộng hết dòng, làm tròn xuống bội của 4 ô)
+\newcommand{\DTLiDong}{\DTLiSetCell\pgfmathsetmacro{\DTLiN}{int(floor(\linewidth/\DTcell/4)*4)}\DTLiBox{\DTLiN}{}}
 
 %================= NỘI DUNG ĐỀ =================
 \begin{center}
@@ -728,10 +747,10 @@
 \end{tikzpicture}}}
 \vspace{3pt}
 \DTy{a)} Lúc đầu, số củ cà rốt của bạn Thỏ \textbf{nhiều hơn} bạn Nhím là bao nhiêu củ?\par
-\vspace{4pt}\noindent\hspace*{2.1em}Phép tính: \dotfill\par
+\vspace{4pt}\noindent\hspace*{2.1em}Phép tính:\par\DTLiDong
 \DTDapSo
 \DTy{b)} Sau đó, bạn Thỏ ăn mất \DTbl{2} củ cà rốt, còn bạn Nhím tìm thêm được \DTbl{2} củ cà rốt nữa. Hỏi lúc này \textbf{ai có nhiều cà rốt hơn} và cả hai bạn có \textbf{tất cả} bao nhiêu củ cà rốt?\par
-\vspace{4pt}\noindent\hspace*{2.1em}Trả lời: \dotfill\par
+\vspace{4pt}\noindent\hspace*{2.1em}Trả lời:\par\DTLiDong\DTLiDong
 \DTDapSo
 
 \newpage
@@ -821,36 +840,13 @@
 \end{tikzpicture}}
 \DTDapSo
 
-%---------------- Ô li tập viết (theo hình mẫu) ----------------
-% Ô li 2.5mm x 2.5mm; mỗi dòng rộng 60 ô (= 150mm), cao 5 ô.
-% Vạch đậm chia khung mỗi 10 ô (chữ cái) hoặc 20 ô (từ); chữ cao ~3 ô đặt sát đáy dòng.
-% Dòng chữ cái: 1 chữ mẫu nét liền + 5 chữ tô chấm. Dòng từ: 1 mẫu + 2 lần tô chấm.
-% Nếu bề rộng trang < 150mm, ô li tự co lại cho vừa.
-\ifdefined\DTcell\else\newlength{\DTcell}\fi
-\newcommand{\DTLiSetCell}{\setlength{\DTcell}{2.5mm}\ifdim 60\DTcell>\linewidth\setlength{\DTcell}{\dimexpr\linewidth/60\relax}\fi}
+\newcommand{\DTLiCh}[2]{\node[anchor=base,font=\fontsize{27}{27}\DTLiMau,inner sep=0pt] at (#1,.1) {#2};}
 
-\newcommand{\DTLiCham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 0.7 w 1 J 0 0 0 RG [0 1.8] 0 d}#1\pdfliteral{Q}\fi}
-\newcommand{\DTLiMau}[1]{\fontfamily{qag}\selectfont #1}
-
-% \DTLiGrid{vị trí vạch đậm}{nội dung vẽ thêm}
-\newcommand{\DTLiGrid}[2]{\par\nointerlineskip\DTLiSetCell\noindent
-  \begin{tikzpicture}[x=\DTcell,y=\DTcell]
-  \draw[gray!65,dash pattern=on 1pt off 1.4pt,line width=.3pt] (0,0) grid (60,5);
-  \foreach \vx in {#1}{\draw[black!80,line width=.7pt] (\vx,0)--(\vx,5);}
-  \draw[black,line width=.9pt] (0,0) rectangle (60,5);
-  #2
-\end{tikzpicture}\par}
-
-% chữ: baseline cách đáy 0.8 ô; cỡ 36pt cho x-height ~3 ô li
-\newcommand{\DTLiCh}[2]{\node[anchor=base,font=\fontsize{36}{36}\DTLiMau,inner sep=0pt] at (#1,.8) {#2};}
-
-% một chữ cái trên một dòng: 6 ô rộng 10 ô li = 1 mẫu nét liền + 5 tô chấm
-\newcommand{\DTLiChu}[1]{\DTLiGrid{10,20,30,40,50}{%
-  \DTLiCh{5}{#1}\DTLiCh{15}{\DTLiCham{#1}}\DTLiCh{25}{\DTLiCham{#1}}%
-  \DTLiCh{35}{\DTLiCham{#1}}\DTLiCh{45}{\DTLiCham{#1}}\DTLiCh{55}{\DTLiCham{#1}}}}
-% một từ trên một dòng: 3 ô rộng 20 ô li = 1 mẫu nét liền + 2 tô chấm
-\newcommand{\DTLiTu}[1]{\DTLiGrid{20,40}{%
-  \DTLiCh{10}{#1}\DTLiCh{30}{\DTLiCham{#1}}\DTLiCh{50}{\DTLiCham{#1}}}}
+\newcommand{\DTLiChu}[1]{\DTLiGrid{%
+  \DTLiCh{4}{#1}\DTLiCh{12}{\DTLiCham{#1}}\DTLiCh{20}{\DTLiCham{#1}}%
+  \DTLiCh{28}{\DTLiCham{#1}}\DTLiCh{36}{\DTLiCham{#1}}\DTLiCh{44}{\DTLiCham{#1}}}}
+\newcommand{\DTLiTu}[1]{\DTLiGrid{%
+  \DTLiCh{8}{#1}\DTLiCh{24}{\DTLiCham{#1}}\DTLiCh{40}{\DTLiCham{#1}}}}
 
 \DTCau{15} Em hãy luyện viết thật nắn nót các chữ cái và từ sau vào dòng kẻ ô li:\par
 \vspace{3pt}
