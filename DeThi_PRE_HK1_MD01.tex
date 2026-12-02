@@ -549,7 +549,14 @@
   \draw[dtcLiXanh,line width=.8pt] (0,0)--(#1,0) (0,4)--(#1,4);
   #2
 \end{tikzpicture}\par}
-\newcommand{\DTLiGrid}[1]{\DTLiBox{52}{#1}}
+% khung tập viết Câu 15 (đo từ ảnh mẫu): nét đứt đen, vạch đứng đen mỗi 4 ô, viền trên/dưới đậm
+\newcommand{\DTLiGrid}[1]{\par\nointerlineskip\DTLiSetCell\noindent
+  \begin{tikzpicture}[x=\DTcell,y=\DTcell]
+  \draw[black!85,dash pattern=on .8pt off .62pt,line width=.4pt] (0,0) grid[step=1] (52,4);
+  \foreach \vx in {0,4,...,52}{\draw[black,line width=.5pt] (\vx,0)--(\vx,4);}
+  \draw[black,line width=.9pt] (0,0)--(52,0) (0,4)--(52,4);
+  #1
+\end{tikzpicture}\par}
 % dòng ô li để học sinh viết (rộng hết dòng, làm tròn xuống bội của 4 ô)
 \newcommand{\DTLiDong}{\DTLiSetCell\pgfmathsetmacro{\DTLiN}{int(floor(\linewidth/\DTcell/4)*4)}\DTLiBox{\DTLiN}{}}
 
@@ -840,51 +847,57 @@
 \end{tikzpicture}}
 \DTDapSo
 
-% ---- Chữ mẫu vẽ bằng nét TikZ (kiểu chữ viết học sinh: a có đuôi), đơn vị = 1 ô li, x-height = 2 ô ----
+% ---- Chữ mẫu vẽ bằng nét TikZ, đo từ ảnh mẫu (đơn vị = 1 ô li) ----
+% Chữ cao đúng 2 ô, đáy chạm đường đáy dòng; thân chữ a nằm sát vạch đậm; đuôi a kết thúc cách vạch đậm 1 ô, cao 1 ô.
+% Gốc toạ độ cục bộ: mép trái vòng tròn; thân chữ a ở x=1.45 (vạch đậm ~ x=1.5).
 \tikzset{
-  dtLiSolid/.style={black,line width=1.9pt,line cap=round,line join=round},
-  dtLiDot/.style={black,line width=1.5pt,line cap=round,line join=round,dash pattern=on 0pt off 2.6pt},
+  dtLiSolid/.style={black,line width=1.25pt,line cap=round,line join=round},
+  dtLiDot/.style={black,line width=.65pt,line cap=round,line join=round,dash pattern=on 0pt off 1.35pt},
 }
-\newcommand{\DTgO}[1]{\draw[#1] (1,1) circle (.95);}
-\newcommand{\DTgA}[1]{\draw[#1] (1.8,1) arc[x radius=.85,y radius=.97,start angle=0,end angle=360];
-  \draw[#1] (1.8,1.97) .. controls (1.8,1.4) and (1.8,.9) .. (1.78,.45) .. controls (1.78,.1) and (2.2,-.05) .. (2.7,.3);}
-\newcommand{\DTgC}[1]{\draw[#1] (1.73,1.61) arc (40:320:.95);}
-\newcommand{\DTgI}[1]{\draw[#1] (.3,1.9) -- (.3,.55) .. controls (.3,.15) and (.7,.05) .. (1.05,.35);
-  \draw[#1] (.3,2.6) circle (.04);}
-\newcommand{\DTgN}[1]{\draw[#1] (.2,1.9) -- (.2,0);
-  \draw[#1] (.2,1.2) .. controls (.5,2.15) and (1.55,2.15) .. (1.55,1.05) -- (1.55,.55) .. controls (1.55,.15) and (1.95,.05) .. (2.3,.35);}
-\newcommand{\DTgHorn}[1]{\draw[#1] (1.7,1.75) .. controls (2.05,2.2) and (2.4,2.0) .. (2.4,1.55);}
-\newcommand{\DTgCirc}[2]{\draw[#1] (#2-.4,2.35) -- (#2,2.85) -- (#2+.4,2.35);}
-\newcommand{\DTgBreve}[2]{\draw[#1] (#2-.4,2.8) .. controls (#2-.2,2.35) and (#2+.2,2.35) .. (#2+.4,2.8);}
-\newcommand{\DTgAcute}[2]{\draw[#1] (#2-.2,2.35) -- (#2+.3,3.0);}
-\newcommand{\DTgGrave}[2]{\draw[#1] (#2-.3,3.0) -- (#2+.2,2.35);}
+\newcommand{\DTgBowl}[1]{\draw[#1] (1.45,1) arc[x radius=.725,y radius=.95,start angle=0,end angle=360];}
+\newcommand{\DTgStemTail}[4]{% style, x thân, y trên, (đuôi)
+  \draw[#1] (#2,#3) -- (#2,.45) .. controls (#2,.12) and ({#2+.2},.04) .. ({#2+.4},.08)
+    .. controls ({#2+.7},.2) and ({#2+.9},.6) .. ({#2+1.05},1);}
+\newcommand{\DTgO}[1]{\DTgBowl{#1}}
+\newcommand{\DTgA}[1]{\DTgBowl{#1}\DTgStemTail{#1}{1.45}{1.97}{}}
+\newcommand{\DTgC}[1]{\draw[#1] (1.28,1.61) arc[x radius=.725,y radius=.95,start angle=40,end angle=320];}
+\newcommand{\DTgI}[1]{\DTgStemTail{#1}{.05}{1.97}{}\draw[#1] (.05,2.7) circle (.03);}
+\newcommand{\DTgN}[1]{\draw[#1] (.05,1.97) -- (.05,0);
+  \draw[#1] (.05,1.3) .. controls (.3,2.0) and (1.45,2.1) .. (1.45,1.2);
+  \draw[#1] (1.45,1.2) -- (1.45,.45) .. controls (1.45,.12) and (1.65,.04) .. (1.85,.08)
+    .. controls (2.15,.2) and (2.35,.6) .. (2.5,1);}
+\newcommand{\DTgHorn}[1]{\draw[#1] (1.2,1.78) .. controls (1.45,2.2) and (1.8,2.1) .. (1.75,1.6);}
+\newcommand{\DTgCirc}[1]{\draw[#1] (.325,2.3) -- (.725,2.8) -- (1.125,2.3);}
+\newcommand{\DTgBreve}[1]{\draw[#1] (.35,2.75) .. controls (.5,2.3) and (.95,2.3) .. (1.1,2.75);}
+\newcommand{\DTgAcute}[1]{\draw[#1] (.55,2.3) -- (1.0,2.9);}
+\newcommand{\DTgGrave}[1]{\draw[#1] (.45,2.9) -- (.9,2.3);}
 % các hình chữ
 \newcommand{\DTsO}[1]{\DTgO{#1}}
-\newcommand{\DTsOc}[1]{\DTgO{#1}\DTgCirc{#1}{1}}
+\newcommand{\DTsOc}[1]{\DTgO{#1}\DTgCirc{#1}}
 \newcommand{\DTsOh}[1]{\DTgO{#1}\DTgHorn{#1}}
 \newcommand{\DTsA}[1]{\DTgA{#1}}
-\newcommand{\DTsAb}[1]{\DTgA{#1}\DTgBreve{#1}{1}}
-\newcommand{\DTsAc}[1]{\DTgA{#1}\DTgCirc{#1}{1}}
-% từ "cá cờ" (rộng ~11.8 ô) và "cái nơ" (rộng ~13.2 ô)
+\newcommand{\DTsAb}[1]{\DTgA{#1}\DTgBreve{#1}}
+\newcommand{\DTsAc}[1]{\DTgA{#1}\DTgCirc{#1}}
+% "cá cờ" (rộng ~9.6 ô) và "cái nơ" (rộng ~11.7 ô)
 \newcommand{\DTsCaCo}[1]{\DTgC{#1}%
-  \begin{scope}[shift={(2.4,0)}]\DTgA{#1}\DTgAcute{#1}{1.1}\end{scope}%
-  \begin{scope}[shift={(6.7,0)}]\DTgC{#1}\end{scope}%
-  \begin{scope}[shift={(9.0,0)}]\DTgO{#1}\DTgHorn{#1}\DTgGrave{#1}{1}\end{scope}}
+  \begin{scope}[shift={(1.95,0)}]\DTgA{#1}\DTgAcute{#1}\end{scope}%
+  \begin{scope}[shift={(5.9,0)}]\DTgC{#1}\end{scope}%
+  \begin{scope}[shift={(7.85,0)}]\DTgO{#1}\DTgHorn{#1}\DTgGrave{#1}\end{scope}}
 \newcommand{\DTsCaiNo}[1]{\DTgC{#1}%
-  \begin{scope}[shift={(2.4,0)}]\DTgA{#1}\DTgAcute{#1}{1.1}\end{scope}%
-  \begin{scope}[shift={(5.4,0)}]\DTgI{#1}\end{scope}%
-  \begin{scope}[shift={(8.0,0)}]\DTgN{#1}\end{scope}%
-  \begin{scope}[shift={(10.5,0)}]\DTgO{#1}\DTgHorn{#1}\end{scope}}
+  \begin{scope}[shift={(1.95,0)}]\DTgA{#1}\DTgAcute{#1}\end{scope}%
+  \begin{scope}[shift={(4.65,0)}]\DTgI{#1}\end{scope}%
+  \begin{scope}[shift={(7.2,0)}]\DTgN{#1}\end{scope}%
+  \begin{scope}[shift={(9.9,0)}]\DTgO{#1}\DTgHorn{#1}\end{scope}}
 
-% 1 dòng chữ cái: 1 mẫu nét liền + 5 tô chấm, cách nhau 8 ô
+% 1 dòng chữ cái: chữ mẫu có thân sát vạch đậm thứ 1, 5 chữ tô chấm sát các vạch 2..6 (cách nhau 8 ô)
 \newcommand{\DTLiChu}[1]{\DTLiGrid{%
-  \begin{scope}[shift={(2.7,.05)}]#1{dtLiSolid}\end{scope}%
-  \foreach \x in {10.7,18.7,26.7,34.7,42.7}{\begin{scope}[shift={(\x,.05)}]#1{dtLiDot}\end{scope}}}}
+  \begin{scope}[shift={(2.5,0)}]#1{dtLiSolid}\end{scope}%
+  \foreach \x in {10.5,18.5,26.5,34.5,42.5}{\begin{scope}[shift={(\x,0)}]#1{dtLiDot}\end{scope}}}}
 % 1 dòng từ: 1 mẫu + 2 tô chấm, mỗi từ trong khung 16 ô
 \newcommand{\DTLiTu}[2]{\DTLiGrid{%
-  \begin{scope}[shift={(#2,.05)}]#1{dtLiSolid}\end{scope}%
-  \begin{scope}[shift={({16+#2},.05)}]#1{dtLiDot}\end{scope}%
-  \begin{scope}[shift={({32+#2},.05)}]#1{dtLiDot}\end{scope}}}
+  \begin{scope}[shift={(#2,0)}]#1{dtLiSolid}\end{scope}%
+  \begin{scope}[shift={({16+#2},0)}]#1{dtLiDot}\end{scope}%
+  \begin{scope}[shift={({32+#2},0)}]#1{dtLiDot}\end{scope}}}
 
 \DTCau{15} Em hãy luyện viết thật nắn nót các chữ cái và từ sau vào dòng kẻ ô li:\par
 \vspace{3pt}
@@ -892,7 +905,7 @@
 \DTLiChu{\DTsO}\DTLiChu{\DTsOc}\DTLiChu{\DTsOh}\DTLiChu{\DTsA}\DTLiChu{\DTsAb}\DTLiChu{\DTsAc}
 \vspace{6pt}
 \DTy{b)} Viết các từ: \textbf{cá cờ}, \textbf{cái nơ}\par\vspace{4pt}
-\DTLiTu{\DTsCaCo}{2.1}\DTLiTu{\DTsCaiNo}{1.4}
+\DTLiTu{\DTsCaCo}{3.2}\DTLiTu{\DTsCaiNo}{2.1}
 \vspace{4pt}
 \begin{center}\bfseries — HẾT —\end{center}
 \end{document}
