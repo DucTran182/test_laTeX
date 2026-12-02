@@ -1,0 +1,42 @@
+% ===== THAY TOÀN BỘ phần từ dòng "% ô li tập viết 4x4 ..." đến hết Câu 15 trong file đề bằng đoạn này =====
+% Theo hình mẫu: ô li 2.5mm x 2.5mm; mỗi dòng rộng 60 ô (= 150mm), cao 5 ô;
+% vạch đậm chia khung mỗi 10 ô (chữ cái) hoặc 20 ô (từ); chữ cao ~3 ô (x-height) đặt sát đáy dòng.
+% Mỗi dòng chữ cái: 1 chữ mẫu nét liền + 5 chữ tô chấm. Mỗi dòng từ: 1 mẫu + 2 lần tô chấm.
+% Nếu bề rộng trang < 150mm, ô li tự co lại cho vừa (lệnh \DTcell).
+
+\newlength{\DTcell}
+\providecommand{\DTSetCell}{\setlength{\DTcell}{2.5mm}\ifdim 60\DTcell>\linewidth\setlength{\DTcell}{\dimexpr\linewidth/60\relax}\fi}
+
+\providecommand{\DTchucham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 0.7 w 1 J 0 0 0 RG [0 1.8] 0 d}#1\pdfliteral{Q}\fi}
+\providecommand{\DTchumau}[1]{\fontfamily{qag}\selectfont #1}
+
+% \DTOli{danh sách vị trí vạch đậm}{nội dung vẽ thêm}
+\providecommand{\DTOli}[2]{\par\nointerlineskip\DTSetCell\noindent
+  \begin{tikzpicture}[x=\DTcell,y=\DTcell]
+  \draw[gray!65,dash pattern=on 1pt off 1.4pt,line width=.3pt] (0,0) grid (60,5);
+  \foreach \vx in {#1}{\draw[black!80,line width=.7pt] (\vx,0)--(\vx,5);}
+  \draw[black,line width=.9pt] (0,0) rectangle (60,5);
+  #2
+\end{tikzpicture}\par}
+
+% chữ đặt giữa ô, baseline cách đáy 0.8 ô; cỡ 36pt cho x-height ~3 ô li
+\providecommand{\DTCh}[2]{\node[anchor=base,font=\fontsize{36}{36}\DTchumau,inner sep=0pt] at (#1,.8) {#2};}
+
+% một chữ cái trên một dòng: 6 ô rộng 10 ô li = 1 mẫu nét liền + 5 tô chấm
+\providecommand{\DTDongChu}[1]{\DTOli{10,20,30,40,50}{%
+  \DTCh{5}{#1}\DTCh{15}{\DTchucham{#1}}\DTCh{25}{\DTchucham{#1}}%
+  \DTCh{35}{\DTchucham{#1}}\DTCh{45}{\DTchucham{#1}}\DTCh{55}{\DTchucham{#1}}}}
+% một từ trên một dòng: 3 ô rộng 20 ô li = 1 mẫu nét liền + 2 tô chấm
+\providecommand{\DTDongTu}[1]{\DTOli{20,40}{%
+  \DTCh{10}{#1}\DTCh{30}{\DTchucham{#1}}\DTCh{50}{\DTchucham{#1}}}}
+
+\DTCau{15} Em hãy luyện viết thật nắn nót các chữ cái và từ sau vào dòng kẻ ô li:\par
+\vspace{3pt}
+\DTy{a)} Viết các chữ cái: \textbf{o, ô, ơ, a, ă, â}\par\vspace{4pt}
+\DTDongChu{o}\DTDongChu{ô}\DTDongChu{ơ}\DTDongChu{a}\DTDongChu{ă}\DTDongChu{â}
+\vspace{6pt}
+\DTy{b)} Viết các từ: \textbf{cá cờ}, \textbf{cái nơ}\par\vspace{4pt}
+\DTDongTu{cá cờ}\DTDongTu{cái nơ}
+\vspace{4pt}
+\begin{center}\bfseries — HẾT —\end{center}
+\end{document}
