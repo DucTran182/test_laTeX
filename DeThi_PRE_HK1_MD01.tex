@@ -842,12 +842,12 @@
 
 % ---- Chữ mẫu vẽ bằng nét TikZ (kiểu chữ viết học sinh: a có đuôi), đơn vị = 1 ô li, x-height = 2 ô ----
 \tikzset{
-  dtLiSolid/.style={black,line width=1.5pt,line cap=round,line join=round},
+  dtLiSolid/.style={black,line width=1.9pt,line cap=round,line join=round},
   dtLiDot/.style={black,line width=1.5pt,line cap=round,line join=round,dash pattern=on 0pt off 2.6pt},
 }
 \newcommand{\DTgO}[1]{\draw[#1] (1,1) circle (.95);}
-\newcommand{\DTgA}[1]{\draw[#1] (1,1) circle (.95);
-  \draw[#1] (1.95,1.9) -- (1.95,.55) .. controls (1.95,.15) and (2.35,.05) .. (2.75,.35);}
+\newcommand{\DTgA}[1]{\draw[#1] (1.8,1) arc[x radius=.85,y radius=.97,start angle=0,end angle=360];
+  \draw[#1] (1.8,1.97) .. controls (1.8,1.4) and (1.8,.9) .. (1.78,.45) .. controls (1.78,.1) and (2.2,-.05) .. (2.7,.3);}
 \newcommand{\DTgC}[1]{\draw[#1] (1.73,1.61) arc (40:320:.95);}
 \newcommand{\DTgI}[1]{\draw[#1] (.3,1.9) -- (.3,.55) .. controls (.3,.15) and (.7,.05) .. (1.05,.35);
   \draw[#1] (.3,2.6) circle (.04);}
@@ -878,13 +878,13 @@
 
 % 1 dòng chữ cái: 1 mẫu nét liền + 5 tô chấm, cách nhau 8 ô
 \newcommand{\DTLiChu}[1]{\DTLiGrid{%
-  \begin{scope}[shift={(2.7,.1)}]#1{dtLiSolid}\end{scope}%
-  \foreach \x in {10.7,18.7,26.7,34.7,42.7}{\begin{scope}[shift={(\x,.1)}]#1{dtLiDot}\end{scope}}}}
+  \begin{scope}[shift={(2.7,.05)}]#1{dtLiSolid}\end{scope}%
+  \foreach \x in {10.7,18.7,26.7,34.7,42.7}{\begin{scope}[shift={(\x,.05)}]#1{dtLiDot}\end{scope}}}}
 % 1 dòng từ: 1 mẫu + 2 tô chấm, mỗi từ trong khung 16 ô
 \newcommand{\DTLiTu}[2]{\DTLiGrid{%
-  \begin{scope}[shift={(#2,.1)}]#1{dtLiSolid}\end{scope}%
-  \begin{scope}[shift={({16+#2},.1)}]#1{dtLiDot}\end{scope}%
-  \begin{scope}[shift={({32+#2},.1)}]#1{dtLiDot}\end{scope}}}
+  \begin{scope}[shift={(#2,.05)}]#1{dtLiSolid}\end{scope}%
+  \begin{scope}[shift={({16+#2},.05)}]#1{dtLiDot}\end{scope}%
+  \begin{scope}[shift={({32+#2},.05)}]#1{dtLiDot}\end{scope}}}
 
 \DTCau{15} Em hãy luyện viết thật nắn nót các chữ cái và từ sau vào dòng kẻ ô li:\par
 \vspace{3pt}
