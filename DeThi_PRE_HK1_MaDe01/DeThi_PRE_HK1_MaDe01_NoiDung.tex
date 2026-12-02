@@ -821,29 +821,29 @@
 \end{tikzpicture}}
 \DTDapSo
 
-% ô li tập viết (theo mẫu): ô vuông nhỏ nét đứt, chữ cao 3 ô, vạch đậm ngăn từng ô; chữ mẫu nét liền + chữ tô chấm
-\providecommand{\DTchucham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 0.8 w 1 J 0 0 0 RG [0 2.0] 0 d}#1\pdfliteral{Q}\fi}
+% ô li tập viết 4x4 (đo theo mẫu): lưới ô vuông nét đứt, vạch đậm mỗi 4 ô, dòng cao 4 ô, chữ cao 2 ô sát đáy dòng
+\providecommand{\DTchucham}[1]{\ifx\pdfliteral\undefined\textcolor{black!35}{#1}\else\pdfliteral{q 1 Tr 0.7 w 1 J 0 0 0 RG [0 1.8] 0 d}#1\pdfliteral{Q}\fi}
 \providecommand{\DTchumau}[1]{\fontfamily{qag}\selectfont #1}
-\providecommand{\DTOli}[2]{\par\nointerlineskip{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.28cm,y=.28cm]
-  \draw[gray!65,dash pattern=on 1pt off 1.3pt,line width=.3pt] (0,0) grid (60,6);
-  \draw[black!75,line width=.5pt] (0,1)--(60,1) (0,4)--(60,4);
-  \draw[black,line width=.9pt] (0,0) rectangle (60,6);
-  \foreach \vx in {#1}{\draw[black,line width=.9pt] (\vx,0)--(\vx,6);}
-  #2
+\providecommand{\DTOli}[1]{\par\nointerlineskip{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.33cm,y=.33cm]
+  \draw[gray!65,dash pattern=on 1pt off 1.4pt,line width=.3pt] (0,0) grid (52,4);
+  \foreach \vx in {4,8,...,48}{\draw[black!80,line width=.7pt] (\vx,0)--(\vx,4);}
+  \draw[black,line width=.9pt] (0,0) rectangle (52,4);
+  #1
 \end{tikzpicture}}\par}}
-\providecommand{\DTCh}[3]{\node[anchor=#3,font=\fontsize{44}{44}\DTchumau,inner sep=0pt] at (#1,1) {#2};}
-% một dòng chữ cái: hai chữ, mỗi chữ = 1 ô mẫu + 2 ô tô chấm
-\providecommand{\DTDongChu}[2]{\DTOli{10,20,30,40,50}{%
-  \DTCh{5}{#1}{base}\DTCh{15}{\DTchucham{#1}}{base}\DTCh{25}{\DTchucham{#1}}{base}%
-  \DTCh{35}{#2}{base}\DTCh{45}{\DTchucham{#2}}{base}\DTCh{55}{\DTchucham{#2}}{base}}}
-\providecommand{\DTDongTu}[1]{\DTOli{20,40}{%
-  \DTCh{10}{#1}{base}\DTCh{30}{\DTchucham{#1}}{base}\DTCh{50}{\DTchucham{#1}}{base}}}
+\providecommand{\DTCh}[2]{\node[anchor=base,font=\fontsize{35}{35}\DTchumau,inner sep=0pt] at (#1,.12) {#2};}
+% hai chữ cái trên một dòng: mỗi chữ = 1 ô mẫu nét liền + 2 ô tô chấm (mỗi ô rộng 8 ô vuông)
+\providecommand{\DTDongChu}[2]{\DTOli{%
+  \DTCh{4}{#1}\DTCh{12}{\DTchucham{#1}}\DTCh{20}{\DTchucham{#1}}%
+  \DTCh{28}{#2}\DTCh{36}{\DTchucham{#2}}\DTCh{44}{\DTchucham{#2}}}}
+% một từ trên một dòng: 1 mẫu nét liền + 3 lần tô chấm (mỗi ô rộng 12 ô vuông)
+\providecommand{\DTDongTu}[1]{\DTOli{%
+  \DTCh{6}{#1}\DTCh{18}{\DTchucham{#1}}\DTCh{30}{\DTchucham{#1}}\DTCh{42}{\DTchucham{#1}}}}
 
 \DTCau{15} Em hãy luyện viết thật nắn nót các chữ cái và từ sau vào dòng kẻ ô li:\par
 \vspace{3pt}
 \DTy{a)} Viết các chữ cái: \textbf{o, ô, ơ, a, ă, â}\par\vspace{4pt}
 \DTDongChu{o}{ô}\DTDongChu{ơ}{a}\DTDongChu{ă}{â}
-\vspace{5pt}
+\vspace{6pt}
 \DTy{b)} Viết các từ: \textbf{cá cờ}, \textbf{cái nơ}\par\vspace{4pt}
 \DTDongTu{cá cờ}\DTDongTu{cái nơ}
 \vspace{4pt}
