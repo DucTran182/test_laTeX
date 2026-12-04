@@ -1,0 +1,203 @@
+% Biên dịch bằng XeLaTeX hoặc LuaLaTeX:  xelatex SoTay_TiSoPhanTram.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=2cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}  % đổi sang "TeX Gyre Termes" hoặc "Liberation Serif" nếu máy không có
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{array,booktabs,tabularx}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage{multirow}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\setlist[itemize]{itemsep=1pt,topsep=2pt}
+
+\definecolor{xanhdam}{RGB}{30,90,160}
+\newcommand{\dang}[1]{\par\medskip\textbf{\color{xanhdam}#1}\par\smallskip}
+\newcommand{\vidu}[1]{\par\smallskip\textbf{Ví dụ #1.}~}
+\newcommand{\goiy}[1]{\textit{Gợi ý:} #1\par}
+\newcommand{\dapso}[1]{\textbf{Đáp số: #1}}
+\newcommand{\luuy}[1]{\par\smallskip\textit{Lưu ý: #1}\par}
+\newcommand{\pt}{\,\%}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{xanhdam} SỔ TAY KIẾN THỨC}\\[4pt]
+  {\large\bfseries Chủ đề: TỈ SỐ PHẦN TRĂM}
+\end{center}
+
+%==========================================================
+\section*{1. Kiến thức cần nhớ}
+\textbf{Phần trăm} là phân số có mẫu số 100.
+Ví dụ: $25\pt=\dfrac{25}{100}=0{,}25=\dfrac14$.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{4.8cm}|X|}
+\hline
+\textbf{Cần tìm} & \textbf{Cách làm} & \textbf{Ví dụ}\\\hline
+Tỉ số phần trăm của $a$ và $b$ & $a:b\times100$, viết thêm $\pt$ & $12$ và $48$: $12:48=0{,}25=25\pt$\\\hline
+$a\pt$ của một số & Số đó $\times\,a:100$ & $30\pt$ của $200$ là $200\times30:100=60$\\\hline
+Một số, biết $a\pt$ của nó là $b$ & $b\times100:a$ & $40\pt$ của số đó là $20$: $20\times100:40=50$\\\hline
+Giá sau khi giảm $a\pt$ & Giá cũ $\times\,(100-a)\pt$ & $100\,000$ đồng giảm $10\pt$ còn $90\,000$ đồng\\\hline
+Giá sau khi tăng $a\pt$ & Giá cũ $\times\,(100+a)\pt$ & $100\,000$ đồng tăng $10\pt$ thành $110\,000$ đồng\\\hline
+\end{tabularx}
+\end{center}
+
+\textbf{Mua bán} (trong sổ tay này, lãi và lỗ tính theo giá vốn):
+\begin{itemize}
+  \item Tiền lãi $=$ Giá bán $-$ Giá vốn
+  \item Tiền lỗ $=$ Giá vốn $-$ Giá bán
+  \item Phần trăm lãi (lỗ) $=$ Tiền lãi (lỗ) $:$ Giá vốn $\times\,100\pt$
+\end{itemize}
+
+\textbf{Dung dịch muối:}
+\begin{itemize}
+  \item Khối lượng dung dịch $=$ Khối lượng muối $+$ Khối lượng nước
+  \item Tỉ lệ phần trăm muối $=$ Khối lượng muối $:$ Khối lượng dung dịch $\times\,100\pt$
+\end{itemize}
+
+\begin{tcolorbox}[colback=yellow!10,colframe=orange!70!black,boxrule=0.6pt,left=4pt,right=4pt,top=2pt,bottom=2pt]
+\textbf{Ghi nhớ:} luôn xác định phần trăm được tính so với số nào (số đó là $100\pt$).
+\end{tcolorbox}
+
+%==========================================================
+\section*{2. Từ vựng trọng tâm (Anh -- Việt)}
+\begin{center}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Tiếng Anh} & \textbf{Tiếng Việt} & \textbf{Cụm từ thường gặp}\\\hline
+percent, percentage & phần trăm & 20 percent of 50\\\hline
+ratio & tỉ số & the ratio of boys to girls\\\hline
+price & giá & the new price\\\hline
+cost price & giá vốn & The cost price is \$40.\\\hline
+selling price & giá bán & The selling price is \$50.\\\hline
+discount & giảm giá & a 20\% discount\\\hline
+profit & tiền lãi & make a profit\\\hline
+loss & tiền lỗ & make a loss\\\hline
+increase & tăng & increase by 10\%\\\hline
+decrease & giảm & decrease by 15\%\\\hline
+solution & dung dịch & salt solution\\\hline
+mixture, mix & hỗn hợp, trộn & mix two solutions\\\hline
+concentration & nồng độ & salt concentration\\\hline
+length & chiều dài & the length of a rectangle\\\hline
+width & chiều rộng & the width of a rectangle\\\hline
+area & diện tích & the area increases\\\hline
+volume & thể tích & the volume of a box\\\hline
+\end{tabularx}
+\end{center}
+
+%==========================================================
+\section*{3. Ví dụ minh họa và các dạng bài cơ bản}
+
+\dang{Dạng 1 (Cơ bản): Tăng, giảm giá và lãi, lỗ}
+\goiy{tìm số ứng với $100\pt$ $\to$ tính phần tăng hoặc giảm $\to$ cộng hoặc trừ.}
+
+\vidu{1}An item costs \$50. After a 20\% discount, what is the new price?
+\textit{(Một món hàng giá 50 đô la, giảm 20\%. Tìm giá mới.)}
+\begin{itemize}
+  \item Số tiền được giảm: $50\times20:100=10$ (đô la)
+  \item Giá mới: $50-10=40$ (đô la)
+  \item \dapso{\$40}
+\end{itemize}
+
+\vidu{2}Một cửa hàng mua một chiếc cặp giá $80\,000$ đồng và bán giá $100\,000$ đồng.
+Cửa hàng lãi bao nhiêu phần trăm so với giá vốn?
+\begin{itemize}
+  \item Tiền lãi: $100\,000-80\,000=20\,000$ (đồng)
+  \item Phần trăm lãi: $20\,000:80\,000=0{,}25=25\pt$
+  \item \dapso{$25\pt$}
+\end{itemize}
+
+\dang{Dạng 2 (Vận dụng): Pha trộn dung dịch}
+\goiy{tính khối lượng muối từng phần $\to$ cộng muối, cộng dung dịch $\to$ lấy muối chia dung dịch.}
+
+\vidu{3}Trộn $300$ g dung dịch chứa $10\pt$ muối với $200$ g dung dịch chứa $20\pt$ muối.
+Tính tỉ lệ phần trăm muối trong dung dịch thu được.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Dung dịch} & \textbf{Khối lượng (g)} & \textbf{Tỉ lệ muối} & \textbf{Muối (g)}\\\hline
+Thứ nhất & $300$ & $10\pt$ & $30$\\\hline
+Thứ hai & $200$ & $20\pt$ & $40$\\\hline
+Sau khi trộn & $500$ & $14\pt$ & $70$\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Tỉ lệ muối sau khi trộn: $70:500=0{,}14=14\pt$
+  \item \dapso{$14\pt$}
+\end{itemize}
+\luuy{không lấy $(10\pt+20\pt):2=15\pt$, vì hai dung dịch có khối lượng khác nhau.}
+
+\dang{Dạng 3 (Nâng cao): Chuỗi thay đổi phần trăm}
+\goiy{coi số ban đầu là $100\pt$ $\to$ tính lần lượt từng thay đổi $\to$ so kết quả cuối với ban đầu.}
+
+\vidu{4}Chiều dài một hình chữ nhật tăng $20\pt$ và chiều rộng giảm $15\pt$.
+Diện tích tăng hay giảm bao nhiêu phần trăm?
+\begin{itemize}
+  \item Coi chiều dài cũ, chiều rộng cũ và diện tích cũ đều là $100\pt$.
+  \item Chiều dài mới: $100\pt+20\pt=120\pt=1{,}2$ (lần chiều dài cũ)
+  \item Chiều rộng mới: $100\pt-15\pt=85\pt=0{,}85$ (lần chiều rộng cũ)
+  \item Diện tích mới: $1{,}2\times0{,}85=1{,}02=102\pt$ (diện tích cũ)
+  \item Diện tích tăng: $102\pt-100\pt=2\pt$
+  \item \dapso{tăng $2\pt$}
+\end{itemize}
+\textit{Thử lại:} hình $10$ cm $\times$ $10$ cm có diện tích $100$ cm$^2$.
+Hình mới $12$ cm $\times$ $8{,}5$ cm có diện tích $102$ cm$^2$.
+
+\vidu{5}Cửa hàng A mua một món đồ giá $100\,000$ đồng, bán cho cửa hàng B lãi $20\pt$.
+Cửa hàng B bán lại lãi $25\pt$. Giá cuối cùng cao hơn giá đầu bao nhiêu phần trăm?
+\begin{itemize}
+  \item Giá cửa hàng B mua: $100\,000\times120\pt=120\,000$ (đồng)
+  \item Giá cửa hàng B bán: $120\,000\times125\pt=150\,000$ (đồng)
+  \item Phần cao hơn: $(150\,000-100\,000):100\,000=50\pt$
+  \item \dapso{$50\pt$ (không phải $20\pt+25\pt=45\pt$)}
+\end{itemize}
+
+%==========================================================
+\section*{4. Bài tập tự luyện}
+
+\dang{Dạng 1}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+  \item Lớp có $40$ học sinh, trong đó $18$ bạn nữ. Số bạn nữ chiếm bao nhiêu phần trăm?
+  \item Một chiếc áo giá $250\,000$ đồng được giảm $30\pt$. Tính giá mới.
+  \item A bag costs \$80. Its price increases by 15\%. What is the new price?
+  \item Bán một món hàng giá $180\,000$ đồng thì lãi $20\pt$ so với giá vốn. Tìm giá vốn.
+\end{enumerate}
+
+\dang{Dạng 2}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=5]
+  \item Trộn $200$ g dung dịch $15\pt$ muối với $300$ g dung dịch $5\pt$ muối. Tính tỉ lệ muối của dung dịch mới.
+  \item Thêm $80$ g nước vào $400$ g dung dịch $12\pt$ muối. Tính tỉ lệ muối lúc sau.
+\end{enumerate}
+
+\dang{Dạng 3}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=7]
+  \item Cạnh hình vuông tăng $10\pt$. Diện tích tăng bao nhiêu phần trăm?
+  \item Một hình hộp chữ nhật có chiều dài tăng $25\pt$, chiều rộng giảm $20\pt$, chiều cao tăng $10\pt$. Thể tích thay đổi thế nào?
+  \item Giá một món hàng $200\,000$ đồng tăng $10\pt$, sau đó giảm $10\pt$. Tìm giá cuối cùng.
+\end{enumerate}
+
+%==========================================================
+\section*{Đáp án và gợi ý}
+\begin{center}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Bài} & \textbf{Gợi ý} & \textbf{Đáp số}\\\hline
+1 & $18:40=0{,}45$ & $45\pt$\\\hline
+2 & $250\,000\times70\pt$ & $175\,000$ đồng\\\hline
+3 & $80\times115\pt$ & \$92\\\hline
+4 & $180\,000:120\times100$ & $150\,000$ đồng\\\hline
+5 & $(30+15):500$ & $9\pt$\\\hline
+6 & $48:(400+80)$ & $10\pt$\\\hline
+7 & $1{,}1\times1{,}1=1{,}21$ & tăng $21\pt$\\\hline
+8 & $1{,}25\times0{,}8\times1{,}1=1{,}1$ & tăng $10\pt$\\\hline
+9 & $200\,000\times110\pt\times90\pt$ & $198\,000$ đồng\\\hline
+\end{tabular}
+\end{center}
+
+\end{document}
