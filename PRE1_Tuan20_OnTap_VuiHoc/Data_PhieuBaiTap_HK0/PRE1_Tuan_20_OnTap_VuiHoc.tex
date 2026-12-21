@@ -47,6 +47,103 @@
 %---------- Màu dùng cho hình vẽ ----------
 \definecolor{TTvangdam}{RGB}{220,160,20}
 
+%---------- Thư viện hình minh họa (vẽ TikZ, bảng màu pastel như phiếu mẫu) ----------
+\usetikzlibrary{shapes.geometric}
+\definecolor{PHdo}{RGB}{240,128,134}\definecolor{PHdodam}{RGB}{196,82,92}
+\definecolor{PHxanh}{RGB}{150,208,158}\definecolor{PHxanhdam}{RGB}{82,156,108}
+\definecolor{PHbien}{RGB}{156,204,240}\definecolor{PHbiendam}{RGB}{86,146,206}
+\definecolor{PHvang}{RGB}{255,230,150}\definecolor{PHvangdam}{RGB}{232,184,76}
+\definecolor{PHhong}{RGB}{250,190,208}\definecolor{PHcam}{RGB}{255,200,146}
+\definecolor{PHnau}{RGB}{196,146,112}\definecolor{PHnaudam}{RGB}{142,96,70}
+\definecolor{PHxam}{RGB}{120,128,150}
+% Vật thể (tâm tại gốc, cao khoảng 1 đơn vị). Tên vật thể: \csname PHd<tên>\endcsname
+\expandafter\def\csname PHdtao\endcsname{%
+  \fill[PHdo] (-0.2,0) circle (0.24);
+  \fill[PHdo] (0.2,0) circle (0.24);
+  \fill[PHdo] (0,-0.12) circle (0.3);
+  \draw[PHnaudam,thick] (0,0.2)--(0.04,0.42);
+  \fill[PHxanh] (0.1,0.36) ellipse (0.16 and 0.07);}
+\expandafter\def\csname PHdbanh\endcsname{%
+  \fill[PHcam] (0,0) circle (0.38);
+  \draw[PHnaudam,thin] (0,0) circle (0.38);
+  \fill[PHnaudam] (-0.18,0.12) circle (0.05);
+  \fill[PHnaudam] (0.16,0.1) circle (0.05);
+  \fill[PHnaudam] (0,-0.16) circle (0.05);
+  \fill[PHnaudam] (0.2,-0.2) circle (0.04);
+  \fill[PHnaudam] (-0.2,-0.2) circle (0.04);}
+\expandafter\def\csname PHdkeo\endcsname{%
+  \draw[PHnau,line width=1.6pt] (0,-0.1)--(0,-0.5);
+  \fill[PHhong] (0,0.1) circle (0.3);
+  \draw[white,thick] (0,0.1) circle (0.18);
+  \draw[white,thick] (0,0.1) circle (0.07);}
+\expandafter\def\csname PHdsao\endcsname{%
+  \node[star,star points=5,star point ratio=2.2,fill=PHvang,draw=PHvangdam,thin,inner sep=0pt,minimum size=0.95cm] at (0,0) {};}
+\expandafter\def\csname PHdhoa\endcsname{%
+  \foreach \a in {0,72,144,216,288}{\fill[PHhong] (\a:0.22) circle (0.2);}
+  \fill[PHvang] (0,0) circle (0.15);}
+\expandafter\def\csname PHdbong\endcsname{%
+  \fill[PHbien] (0,0) circle (0.36);
+  \draw[PHbiendam,thin] (0,0) circle (0.36);
+  \fill[white,opacity=0.6] (-0.13,0.13) ellipse (0.05 and 0.09);}
+% Tiếng Việt: cái dù, quả dừa, quả dâu, quả dưa hấu, cái đò, cái đèn, đôi dép, con dế
+\expandafter\def\csname PHddu\endcsname{%
+  \fill[PHdo] (-0.45,0.05) arc (180:0:0.45) -- cycle;
+  \draw[PHnaudam,thick] (0,0.05)--(0,-0.4) to[out=-90,in=180] (0.1,-0.5);
+  \draw[PHdodam,thin] (-0.3,0.04)--(-0.22,0.4) (0,0.05)--(0,0.45) (0.3,0.04)--(0.22,0.4);}
+\expandafter\def\csname PHddua\endcsname{%
+  \fill[PHnau] (0,0) circle (0.36);
+  \fill[PHxanh] (0,0.27) ellipse (0.3 and 0.12);
+  \fill[PHnaudam] (-0.12,-0.1) circle (0.045);
+  \fill[PHnaudam] (0.12,-0.1) circle (0.045);
+  \fill[PHnaudam] (0,-0.2) circle (0.045);}
+\expandafter\def\csname PHddau\endcsname{%
+  \fill[PHdo] (0,-0.42) .. controls (-0.42,-0.1) and (-0.38,0.28) .. (-0.12,0.3) .. controls (-0.05,0.27) and (0.05,0.27) .. (0.12,0.3) .. controls (0.38,0.28) and (0.42,-0.1) .. (0,-0.42) -- cycle;
+  \fill[PHxanh] (-0.28,0.28) -- (0,0.16) -- (0.28,0.28) -- (0.1,0.36) -- (0,0.24) -- (-0.1,0.36) -- cycle;
+  \fill[PHvang] (-0.2,0) circle (0.03);
+  \fill[PHvang] (0.2,0) circle (0.03);
+  \fill[PHvang] (0,-0.14) circle (0.03);
+  \fill[PHvang] (-0.12,-0.26) circle (0.03);
+  \fill[PHvang] (0.12,-0.26) circle (0.03);}
+\expandafter\def\csname PHddhau\endcsname{%
+  \fill[PHxanh] (-0.42,0) arc (180:360:0.42) -- cycle;
+  \fill[PHhong] (-0.35,0) arc (180:360:0.35) -- cycle;
+  \fill[PHnaudam] (-0.15,-0.12) circle (0.035);
+  \fill[PHnaudam] (0.15,-0.12) circle (0.035);
+  \fill[PHnaudam] (0,-0.2) circle (0.035);}
+\expandafter\def\csname PHddo\endcsname{%
+  \fill[PHnau] (-0.45,0.02) -- (0.45,0.02) -- (0.28,-0.25) -- (-0.28,-0.25) -- cycle;
+  \draw[PHnaudam,thick] (0,0.02)--(0,0.55);
+  \fill[PHvang] (0.04,0.5) -- (0.04,0.1) -- (0.38,0.1) -- cycle;
+  \fill[PHdo] (-0.04,0.5) -- (-0.04,0.3) -- (-0.3,0.3) -- cycle;}
+\expandafter\def\csname PHdden\endcsname{%
+  \fill[PHbien] (-0.36,0.42) -- (0.36,0.42) -- (0.18,0.12) -- (-0.18,0.12) -- cycle;
+  \fill[PHvang] (0,0) circle (0.13);
+  \draw[PHxam,thick] (0,-0.13)--(0,-0.2);
+  \fill[PHxam] (-0.2,-0.2) rectangle (0.2,-0.3);}
+\expandafter\def\csname PHddep\endcsname{%
+  \fill[PHnau] (-0.44,-0.2) rectangle (0.44,-0.06);
+  \draw[PHhong,line width=2.4pt,line cap=round] (-0.3,-0.06) .. controls (-0.2,0.4) and (0.2,0.4) .. (0.3,-0.06);}
+\expandafter\def\csname PHdde\endcsname{%
+  \fill[PHxanh] (0,0) ellipse (0.3 and 0.2);
+  \fill[PHxanhdam] (0.34,0.04) circle (0.13);
+  \fill[black] (0.38,0.07) circle (0.025);
+  \draw[PHxanhdam,thin] (0.44,0.14)--(0.7,0.42) (0.42,0.12)--(0.62,0.3);
+  \draw[PHxanhdam,thin] (-0.1,-0.15)--(-0.3,-0.36) (0.05,-0.18)--(0.05,-0.4) (0.15,-0.15)--(0.32,-0.34) (-0.2,0)--(-0.42,0.02);}
+% Hình đơn: \PHicon{tên}{tỉ lệ}
+\providecommand{\PHicon}[2]{}
+\renewcommand{\PHicon}[2]{\begin{tikzpicture}[scale=#2,baseline=-0.5ex]\csname PHd#1\endcsname\end{tikzpicture}}
+% Dãy n vật, k vật cuối bị gạch: \PHrow{tên}{n}{k}
+\providecommand{\PHrow}[3]{}
+\renewcommand{\PHrow}[3]{%
+  \begin{tikzpicture}[font=\sffamily\Large,baseline=-0.5ex]
+    \pgfmathtruncatemacro{\PHgiu}{#2-#3}
+    \foreach \i in {1,...,#2}{%
+      \begin{scope}[shift={(1.05*\i-0.5,0)},scale=1.1]\csname PHd#1\endcsname\end{scope}
+      \ifnum\i>\PHgiu
+        \draw[PHdodam,line width=1.6pt,line cap=round] (1.05*\i-0.9,-0.4) -- (1.05*\i-0.1,0.4);
+      \fi}
+  \end{tikzpicture}}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                  BUỔI 1 - PHIẾU TOÁN
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -55,7 +152,8 @@
 \par\medskip
 {\centering
         {\color{mauchinh!120}\bfseries\Large PHIẾU ÔN TẬP TOÁN PRE1 -- TUẦN 20}\\[3pt]
-        {\color{mauchinh!120}\bfseries\Large BUỔI 1: ÔN PHÉP TRỪ, DẤU TRỪ}\par}
+        {\color{mauchinh!120}\bfseries\Large BUỔI 1: ÔN PHÉP TRỪ, DẤU TRỪ}\\[4pt]
+        \PHicon{tao}{0.45}\quad\PHicon{banh}{0.45}\quad\PHicon{sao}{0.45}\quad\PHicon{hoa}{0.45}\quad\PHicon{keo}{0.45}\par}
 \vspace{6pt}
 \TTthongtin
 
@@ -63,10 +161,10 @@
     Bé hãy gạch bớt rồi viết phép trừ và số còn lại vào ô trống.
     \TTbatdauhinh
     {\centering
-        \OThang{4}{1}{red}{$4-1$}\\[10pt]
-        \OThang{5}{3}{blue}{$5-3$}\\[10pt]
-        \OThang{6}{4}{green!60!black}{$6-4$}\\[10pt]
-        \OThang{3}{2}{orange}{$3-2$}\par}
+        \PHrow{tao}{4}{1}\quad $4-1=$\TTo\\[12pt]
+        \PHrow{bong}{5}{3}\quad $5-3=$\TTo\\[12pt]
+        \PHrow{banh}{6}{4}\quad $6-4=$\TTo\\[12pt]
+        \PHrow{keo}{3}{2}\quad $3-2=$\TTo\par}
 \end{bt}
 
 \begin{bt}
@@ -179,9 +277,11 @@
 \begin{bt}
     Bé hãy đọc bài toán rồi viết phép tính và câu trả lời.
     \begin{enumerate}[label=\alph*)]
-        \item Trên cây có $6$ con chim, $4$ con chim bay đi. Hỏi còn lại mấy con chim?\\[6pt]
+        \item Trên đĩa có $6$ cái bánh, bé ăn $4$ cái. Hỏi còn lại mấy cái bánh?\\[4pt]
+        \PHrow{banh}{6}{4}\\[6pt]
         Phép tính: \TTcham[3cm] \hfill Trả lời: \TTcham[3.5cm]
-        \item Trong giỏ có $5$ quả cam, bé ăn mất $1$ quả. Hỏi còn lại mấy quả cam?\\[6pt]
+        \item Trên bàn có $5$ quả táo, bé ăn mất $1$ quả. Hỏi còn lại mấy quả táo?\\[4pt]
+        \PHrow{tao}{5}{1}\\[6pt]
         Phép tính: \TTcham[3cm] \hfill Trả lời: \TTcham[3.5cm]
     \end{enumerate}
 \end{bt}
@@ -258,7 +358,8 @@
 \TTdatlaibai
 {\centering
         {\color{mauchinh!120}\bfseries\Large PHIẾU ÔN TẬP TIẾNG VIỆT PRE1 -- TUẦN 20}\\[3pt]
-        {\color{mauchinh!120}\bfseries\Large BUỔI 2: ÔN ÂM D, Đ}\par}
+        {\color{mauchinh!120}\bfseries\Large BUỔI 2: ÔN ÂM D, Đ}\\[4pt]
+        \PHicon{du}{0.45}\quad\PHicon{dau}{0.45}\quad\PHicon{dua}{0.45}\quad\PHicon{dhau}{0.45}\quad\PHicon{do}{0.45}\quad\PHicon{den}{0.45}\par}
 \vspace{6pt}
 \TTthongtin
 
@@ -266,9 +367,9 @@
     Bé hãy ghép âm với vần để tạo thành tiếng rồi đọc to.
     \begin{center}
     \begin{tabular}{@{}p{8.2cm}p{8.2cm}@{}}
-        a) \textbf{d} + \textbf{ê} = \TTcham[2.4cm] & b) \textbf{đ} + \textbf{o} = \TTcham[2.4cm] \\[12pt]
-        c) \textbf{d} + \textbf{ế} = \TTcham[2.4cm] & d) \textbf{đ} + \textbf{èn} = \TTcham[2.4cm] \\[12pt]
-        e) \textbf{d} + \textbf{ừa} = \TTcham[2.4cm] & g) \textbf{đ} + \textbf{ò} = \TTcham[2.4cm] \\
+        \PHicon{du}{1.05}\quad \textbf{d} + \textbf{ù} = \TTcham[2cm] & \PHicon{do}{1.05}\quad \textbf{đ} + \textbf{ò} = \TTcham[2cm] \\[10pt]
+        \PHicon{de}{1.05}\quad \textbf{d} + \textbf{ế} = \TTcham[2cm] & \PHicon{den}{1.05}\quad \textbf{đ} + \textbf{èn} = \TTcham[2cm] \\[10pt]
+        \PHicon{dua}{1.05}\quad \textbf{d} + \textbf{ừa} = \TTcham[2cm] & \PHicon{dau}{1.05}\quad \textbf{d} + \textbf{âu} = \TTcham[2cm] \\
     \end{tabular}
     \end{center}
 \end{bt}
@@ -277,9 +378,9 @@
     Bé hãy điền \textbf{d} hay \textbf{đ} vào chỗ chấm.
     \begin{center}
     \begin{tabular}{@{}p{8.2cm}p{8.2cm}@{}}
-        a) con \underline{\hspace{0.7cm}}ế \hfill & b) cái \underline{\hspace{0.7cm}}ù \\[12pt]
-        c) cây \underline{\hspace{0.7cm}}a \hfill & d) bóng \underline{\hspace{0.7cm}}èn \\[12pt]
-        e) quả \underline{\hspace{0.7cm}}ưa hấu \hfill & g) cái \underline{\hspace{0.7cm}}ép \\
+        \PHicon{de}{1.05}\quad con \underline{\hspace{0.5cm}}ế \hfill & \PHicon{du}{1.05}\quad cái \underline{\hspace{0.5cm}}ù \\[10pt]
+        \PHicon{do}{1.05}\quad cái \underline{\hspace{0.5cm}}ò \hfill & \PHicon{den}{1.05}\quad cái \underline{\hspace{0.5cm}}èn \\[10pt]
+        \PHicon{dua}{1.05}\quad quả \underline{\hspace{0.5cm}}ừa \hfill & \PHicon{dhau}{1.05}\quad quả \underline{\hspace{0.5cm}}ưa hấu \\
     \end{tabular}
     \end{center}
 \end{bt}
@@ -388,9 +489,12 @@
 \end{bt}
 
 \begin{bt}
-    \textbf{Trò chơi ``Ai tinh mắt?''} Tìm và tô màu \textbf{xanh} các con vật có tên bắt đầu bằng chữ \textbf{d}; tô màu \textbf{đỏ} các con vật có tên bắt đầu bằng chữ \textbf{đ}: \\[6pt]
+    \textbf{Trò chơi ``Ai tinh mắt?''} Tìm và tô màu \textbf{xanh} các hình có tên bắt đầu bằng chữ \textbf{d}; tô màu \textbf{đỏ} các hình có tên bắt đầu bằng chữ \textbf{đ}:\\[6pt]
     \begin{center}
-        \textbf{dê} \quad \textbf{đà điểu} \quad \textbf{dế} \quad \textbf{đại bàng} \quad \textbf{dơi} \quad \textbf{đom đóm}
+    \begin{tabular}{cccccc}
+        \PHicon{du}{1.05} & \PHicon{do}{1.05} & \PHicon{de}{1.05} & \PHicon{den}{1.05} & \PHicon{dua}{1.05} & \PHicon{dep}{1.05} \\[4pt]
+        \textbf{dù} & \textbf{đò} & \textbf{dế} & \textbf{đèn} & \textbf{dừa} & \textbf{dép}
+    \end{tabular}
     \end{center}
 \end{bt}
 
