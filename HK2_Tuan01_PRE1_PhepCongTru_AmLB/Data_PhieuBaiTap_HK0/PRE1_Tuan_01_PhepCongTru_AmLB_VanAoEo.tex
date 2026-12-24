@@ -78,15 +78,28 @@
 \providecommand{\PKdatlaibai}{}\renewcommand{\PKdatlaibai}{\@ifundefined{c@bt}{}{\setcounter{bt}{0}}}
 \makeatother
 
-%---------- Khuôn mặt đáng yêu: \PKmat{tọa độ} ----------
+%=================== THƯ VIỆN HÌNH: KIỂU CHUNG ===================
+\definecolor{PKvienm}{RGB}{110,70,50}\definecolor{PKma}{RGB}{255,130,140}
+\definecolor{PKda}{RGB}{255,222,194}\definecolor{PKdadam}{RGB}{244,190,154}
+\tikzset{
+  PKnet/.style={draw=#1!55!black,line width=0.8pt,line join=round,line cap=round},
+  PKnet/.default=PKvienm,
+  PKkhoi/.style={PKnet=#1,top color=#1!35,bottom color=#1!90},
+}
+% Bóng đổ mềm dưới chân vật: \PKbong{y}{nửa bề rộng}
+\providecommand{\PKbong}{}\renewcommand{\PKbong}[2]{\fill[black,opacity=0.10] (0,#1) ellipse ({#2} and 0.07);}
+% Vệt sáng: \PKsang{tọa độ}{góc}
+\providecommand{\PKsang}{}\renewcommand{\PKsang}[2]{\fill[white,opacity=0.75,rotate around={#2:(#1)}] (#1) ellipse (0.05 and 0.12);}
+% Khuôn mặt: \PKmat{tọa độ}  (mắt to có đốm sáng, má hồng, miệng cười)
 \providecommand{\PKmat}{}\renewcommand{\PKmat}[1]{%
   \begin{scope}[shift={(#1)}]
     \foreach \s in {-1,1}{%
-      \fill[TTmuc] (\s*0.13,0.03) circle (0.042);
-      \fill[white] (\s*0.13+0.012,0.045) circle (0.014);
-      \fill[TTdo!45] (\s*0.23,-0.05) ellipse (0.055 and 0.032);}
-    \draw[TTmuc,line width=0.7pt] (-0.06,-0.04) arc (200:340:0.064);
+      \fill[black!85] (\s*0.14,0.03) circle (0.058);
+      \fill[white] (\s*0.14+0.018,0.052) circle (0.022) (\s*0.14-0.02,0.008) circle (0.01);
+      \fill[PKma,opacity=0.65] (\s*0.25,-0.065) ellipse (0.062 and 0.036);}
+    \draw[black!80,line width=0.7pt,fill=PKma!90,line cap=round] (-0.065,-0.045) .. controls (-0.04,-0.15) and (0.04,-0.15) .. (0.065,-0.045) -- cycle;
   \end{scope}}
+
 
 %=================== HÌNH BÀI 1 ===================
 \providecommand{\PKkem}{}\renewcommand{\PKkem}{%
@@ -134,100 +147,175 @@
     \node[PKso,font=\bfseries\LARGE] at (7.5,0.02) {$\boldsymbol{=}$};
   \end{scope}}
 
-%=================== HÌNH BÀI 2 ===================
+%=================== THỨC ĂN, ĐỒ DÙNG ===================
+% Kẹp tóc kẹo mút
 \providecommand{\PKmut}{}\renewcommand{\PKmut}{%
   \begin{scope}[rotate=40]
-    \draw[PKvien,fill=PKhong!50,rounded corners=3pt] (-0.62,-0.13) rectangle (0.2,0.13);
-    \draw[PKnau,line width=0.5pt,dashed] (-0.5,0)--(0.05,0);
-    \draw[PKvien,fill=TTdo!75] (0.3,0) circle (0.3);
-    \draw[white,line width=2pt] (0.05,0.1)--(0.55,0.1) (0.05,-0.1)--(0.55,-0.1);
+    \draw[PKkhoi=PKhong,rounded corners=3.5pt] (-0.68,-0.14) rectangle (0.2,0.14);
+    \foreach \u in {-0.52,-0.4,...,0.0}{\fill[white] (\u,0) circle (0.035);}
+    \foreach \g in {0,45,...,315}{\fill[PKhong!75,draw=PKhong!60!black,line width=0.5pt] (0.32,0)++(\g:0.28) circle (0.11);}
+    \draw[PKkhoi=TTdo] (0.32,0) circle (0.3);
+    \begin{scope}\clip (0.32,0) circle (0.29);
+      \foreach \v in {-0.13,0.09}{\fill[white] (0,\v) .. controls (0.25,\v+0.1) and (0.4,\v-0.06) .. (0.7,\v+0.02) -- (0.7,\v+0.08) .. controls (0.4,\v+0.02) and (0.25,\v+0.18) .. (0,\v+0.08) -- cycle;}
+    \end{scope}
+    \PKsang{0.2,0.15}{-40}
   \end{scope}}
+% Kem dưa hấu
 \providecommand{\PKduahau}{}\renewcommand{\PKduahau}{%
-  \draw[PKvien,fill=PKbanh] (-0.07,-0.62) rectangle (0.07,-0.15);
-  \draw[PKvien,fill=PKla] (-0.48,-0.12) .. controls (-0.3,-0.36) and (0.3,-0.36) .. (0.48,-0.12)--cycle;
-  \draw[PKvien,fill=TTdo!80] (-0.42,-0.1)--(0,0.62)--(0.42,-0.1)--cycle;
-  \foreach \u/\v in {0/0.28,-0.14/0.04,0.14/0.06}{\fill[TTmuc] (\u,\v) ellipse (0.025 and 0.04);}}
+  \PKbong{-0.74}{0.3}
+  \draw[PKkhoi=PKbanh,rounded corners=2.5pt] (-0.085,-0.7) rectangle (0.085,-0.16);
+  \draw[PKkhoi=PKla] (-0.54,-0.06) .. controls (-0.4,-0.38) and (0.4,-0.38) .. (0.54,-0.06) -- cycle;
+  \fill[PKlaNhat] (-0.5,-0.07) .. controls (-0.36,-0.28) and (0.36,-0.28) .. (0.5,-0.07) -- cycle;
+  \draw[PKnet=TTdo,top color=TTdo!55,bottom color=TTdo!95,rounded corners=1.5pt]
+    (-0.45,-0.07) .. controls (-0.3,0.3) and (-0.14,0.66) .. (0,0.68) .. controls (0.14,0.66) and (0.3,0.3) .. (0.45,-0.07)
+    .. controls (0.25,-0.17) and (-0.25,-0.17) .. cycle;
+  \foreach \u/\v/\g in {0/0.4/0,-0.17/0.12/25,0.17/0.12/-25,0/0.06/0}{\fill[black!80,rotate around={\g:(\u,\v)}] (\u,\v) ellipse (0.026 and 0.045);}
+  \PKsang{-0.14,0.34}{-28}}
+% Ly trà sữa trân châu
 \providecommand{\PKtrasua}{}\renewcommand{\PKtrasua}{%
-  \draw[TTdo,line width=2.6pt] (0.02,0.4)--(0.2,0.85);
-  \draw[PKvien,fill=PKbanh!70] (-0.34,0.35)--(-0.25,-0.65)--(0.25,-0.65)--(0.34,0.35)--cycle;
-  \draw[PKvien,fill=PKcamNhat] (-0.38,0.33) .. controls (-0.34,0.68) and (0.34,0.68) .. (0.38,0.33)--cycle;
-  \foreach \u/\v in {-0.14/-0.53,0.04/-0.55,0.15/-0.46,-0.06/-0.43,-0.16/-0.36,0.08/-0.34}{\fill[PKnau!60!black] (\u,\v) circle (0.055);}}
+  \PKbong{-0.72}{0.36}
+  \draw[TTdo!70!black,line width=4pt,line cap=round] (0.04,0.35)--(0.23,0.86);
+  \draw[TTdo!80,line width=2.6pt,line cap=round] (0.04,0.35)--(0.23,0.86);
+  \draw[PKnet,top color=PKcamNhat,bottom color=PKbanh!85] (-0.37,0.34) -- (-0.27,-0.62) .. controls (-0.24,-0.73) and (0.24,-0.73) .. (0.27,-0.62) -- (0.37,0.34) -- cycle;
+  \foreach \u/\v in {-0.16/-0.56,0.01/-0.6,0.17/-0.55,-0.08/-0.45,0.09/-0.44,-0.19/-0.39,0.2/-0.37,0.0/-0.31}{\shade[ball color=PKnau!55!black] (\u,\v) circle (0.062);}
+  \fill[white,opacity=0.55,rounded corners=1pt] (-0.29,0.24)--(-0.22,0.24)--(-0.17,-0.28)--(-0.23,-0.28)--cycle;
+  \draw[PKnet,fill=white,fill opacity=0.75] (-0.42,0.33) .. controls (-0.38,0.76) and (0.38,0.76) .. (0.42,0.33) -- cycle;
+  \draw[PKkhoi=PKhong,rounded corners=1.5pt] (-0.45,0.26) rectangle (0.45,0.37);}
+% Bánh sandwich
 \providecommand{\PKsandwich}{}\renewcommand{\PKsandwich}{%
-  \draw[PKvien,fill=PKbanh,rounded corners=3pt] (-0.65,-0.52) rectangle (0.65,-0.28);
-  \draw[PKvien,fill=TTdo!70] (-0.67,-0.28) rectangle (0.67,-0.15);
-  \draw[PKvien,fill=TTvang] (-0.68,-0.15) rectangle (0.68,-0.04);
-  \draw[PKvien,fill=PKla] (-0.72,-0.04) .. controls (-0.45,-0.16) and (-0.3,0.08) .. (0,-0.04)
-     .. controls (0.3,-0.16) and (0.45,0.08) .. (0.72,-0.04)--(0.65,0.12)--(-0.65,0.12)--cycle;
-  \draw[PKvien,fill=PKcamNhat,rounded corners=6pt] (-0.65,0.1) rectangle (0.65,0.5);}
+  \PKbong{-0.6}{0.66}
+  \draw[PKkhoi=PKbanh,rounded corners=4pt] (-0.66,-0.55) rectangle (0.66,-0.28);
+  \draw[PKkhoi=TTdo,rounded corners=2.5pt] (-0.68,-0.3) rectangle (0.68,-0.14);
+  \draw[PKkhoi=TTvang] (-0.7,-0.15)--(0.7,-0.15)--(0.7,-0.03)--(0.34,-0.03)--(0.24,-0.2)--(0.14,-0.03)--(-0.7,-0.03)--cycle;
+  \draw[PKkhoi=PKla] (-0.74,0.0) .. controls (-0.6,-0.16) and (-0.45,0.06) .. (-0.3,-0.05) .. controls (-0.15,-0.17) and (0,0.06) .. (0.16,-0.05)
+     .. controls (0.32,-0.17) and (0.46,0.06) .. (0.6,-0.05) .. controls (0.66,-0.1) and (0.76,-0.04) .. (0.74,0.04) -- (0.66,0.14) -- (-0.66,0.14) -- cycle;
+  \draw[PKnet=PKnau,fill=PKcamNhat,rounded corners=7pt] (-0.66,0.1) rectangle (0.66,0.54);
+  \draw[PKbanh,line width=2.2pt,rounded corners=6pt] (-0.62,0.14) rectangle (0.62,0.5);
+  \foreach \u/\v in {-0.34/0.36,0.02/0.26,0.3/0.38,-0.1/0.4}{\fill[PKbanh!80!PKnau] (\u,\v) circle (0.022);}}
+% Bánh sừng bò
 \providecommand{\PKsungbo}{}\renewcommand{\PKsungbo}{%
-  \draw[PKvien,fill=PKbanh] (-0.95,-0.35) .. controls (-0.9,0.55) and (0.3,0.75) .. (0.95,-0.1)
-    .. controls (1.05,-0.3) and (0.75,-0.35) .. (0.6,-0.22) .. controls (0.2,0.1) and (-0.3,0) .. (-0.5,-0.4)
-    .. controls (-0.65,-0.65) and (-0.95,-0.6) .. cycle;
-  \foreach \u/\v/\p/\q in {-0.6/0.22/-0.45/-0.3,-0.18/0.4/-0.12/-0.04,0.3/0.34/0.18/0}{\draw[PKnau,line width=0.8pt] (\u,\v) to[bend left=18] (\p,\q);}}
+  \PKbong{-0.6}{0.85}
+  \shade[top color=PKbanh!60,bottom color=PKbanh!85!PKnau] (-0.98,-0.5) .. controls (-1.08,0.12) and (-0.62,0.56) .. (0,0.58)
+    .. controls (0.62,0.56) and (1.08,0.12) .. (0.98,-0.5) .. controls (0.9,-0.58) and (0.76,-0.5) .. (0.62,-0.34)
+    .. controls (0.34,-0.02) and (-0.34,-0.02) .. (-0.62,-0.34) .. controls (-0.76,-0.5) and (-0.9,-0.58) .. cycle;
+  \begin{scope}
+    \clip (-0.98,-0.5) .. controls (-1.08,0.12) and (-0.62,0.56) .. (0,0.58)
+    .. controls (0.62,0.56) and (1.08,0.12) .. (0.98,-0.5) .. controls (0.9,-0.58) and (0.76,-0.5) .. (0.62,-0.34)
+    .. controls (0.34,-0.02) and (-0.34,-0.02) .. (-0.62,-0.34) .. controls (-0.76,-0.5) and (-0.9,-0.58) .. cycle;
+    \foreach \s in {-1,1}{%
+      \draw[PKnau!85,line width=1pt] (\s*0.2,0.62) .. controls (\s*0.36,0.36) and (\s*0.34,0.1) .. (\s*0.22,-0.12);
+      \draw[PKnau!85,line width=1pt] (\s*0.6,0.45) .. controls (\s*0.7,0.2) and (\s*0.62,-0.08) .. (\s*0.44,-0.24);
+      \draw[PKnau!85,line width=1pt] (\s*0.94,0.08) .. controls (\s*0.92,-0.16) and (\s*0.82,-0.3) .. (\s*0.66,-0.4);}
+    \foreach \x/\y in {0/0.42,-0.43/0.29,0.43/0.29,-0.72/0.03,0.72/0.03}{\fill[white,opacity=0.45] (\x,\y) ellipse (0.1 and 0.055);}
+  \end{scope}
+  \draw[PKnet=PKnau] (-0.98,-0.5) .. controls (-1.08,0.12) and (-0.62,0.56) .. (0,0.58)
+    .. controls (0.62,0.56) and (1.08,0.12) .. (0.98,-0.5) .. controls (0.9,-0.58) and (0.76,-0.5) .. (0.62,-0.34)
+    .. controls (0.34,-0.02) and (-0.34,-0.02) .. (-0.62,-0.34) .. controls (-0.76,-0.5) and (-0.9,-0.58) .. cycle;}
 
-%=================== HÌNH BÀI 3 ===================
-% Bàn tay giơ #1 ngón (1..5)
+%=================== BÀN TAY ĐẾM SỐ: \PKtay{k}, k = 1..5 ===================
+% Một ngón: #1 = gốc, #2 = đầu ngón, #3 = bề rộng
+\providecommand{\PKngon}{}\renewcommand{\PKngon}[3]{%
+  \draw[PKvienm,line width={#3+1.5pt},line cap=round] (#1)--(#2);
+  \draw[PKda,line width={#3},line cap=round] (#1)--(#2);}
 \providecommand{\PKtay}{}\renewcommand{\PKtay}[1]{%
-  \foreach \i/\x/\g/\l in {1/-0.33/17/0.66,2/-0.11/6/0.76,3/0.11/-6/0.73,4/0.33/-17/0.6}{%
-    \ifnum\i>#1\relax
-      \ifnum#1=5\else\draw[PKnau!80,line width=0.7pt,fill=PKda] (\x,0.08) circle (0.11);\fi
-    \else
-      \draw[PKnau!80,line width=0.15cm+1.6pt] (\x,0)--++(90+\g:\l);
-      \draw[PKda,line width=0.15cm] (\x,0)--++(90+\g:\l);
-    \fi}
+  \ifnum#1=5 \PKngon{-0.2,-0.42}{-0.66,-0.08}{0.21cm}\fi
+  \foreach \i/\x/\u/\v in {1/-0.31/-0.5/0.6,2/-0.105/-0.17/0.76,3/0.105/0.17/0.72,4/0.31/0.49/0.52}{%
+    \ifnum\i>#1\relax\else \PKngon{\x,-0.1}{\u,\v}{0.185cm}\fi}
+  % lòng bàn tay (che gốc ngón, không viền cạnh trên)
+  \fill[PKda] (-0.41,0.02) .. controls (-0.47,-0.34) and (-0.4,-0.56) .. (-0.26,-0.66) -- (0.26,-0.66)
+     .. controls (0.4,-0.56) and (0.47,-0.34) .. (0.41,0.02) .. controls (0.2,0.07) and (-0.2,0.07) .. cycle;
+  \draw[PKvienm,line width=0.75pt,line cap=round] (-0.41,0.04) .. controls (-0.47,-0.34) and (-0.4,-0.56) .. (-0.26,-0.66)
+     (0.41,0.04) .. controls (0.47,-0.34) and (0.4,-0.56) .. (0.26,-0.66);
+  % ngón gập và ngón cái
+  \foreach \i/\x in {1/-0.3,2/-0.1,3/0.1,4/0.3}{%
+    \ifnum\i>#1\relax \PKngon{\x,-0.14}{\x,0.05}{0.17cm}\fi}
   \ifnum#1=5
-    \draw[PKnau!80,line width=0.17cm+1.6pt] (-0.25,-0.32)--++(165:0.55);
-    \draw[PKda,line width=0.17cm] (-0.25,-0.32)--++(165:0.55);
+    \draw[PKdadam,line width=1.1pt,line cap=round] (-0.3,-0.14) .. controls (-0.06,-0.2) and (0,-0.36) .. (-0.02,-0.5);
+  \else
+    \PKngon{-0.34,-0.36}{0.1,-0.2}{0.19cm}
   \fi
-  \draw[PKnau!80,line width=0.7pt,fill=PKda,rounded corners=5pt] (-0.43,-0.58) rectangle (0.43,0.08);
-  \draw[PKnau!80,line width=0.7pt,fill=PKda] (-0.3,-0.72) rectangle (0.3,-0.56);
-  \ifnum#1=5\else
-    \draw[PKnau!80,line width=0.17cm+1.4pt] (-0.3,-0.28)--(0.12,-0.12);
-    \draw[PKda,line width=0.17cm] (-0.3,-0.28)--(0.12,-0.12);
-  \fi}
-\providecommand{\PKhangtay}{}\renewcommand{\PKhangtay}[5]{% x, y, số 1, số 2, mã hình trang trí
+  \draw[PKkhoi=TTluoi,rounded corners=2pt] (-0.33,-0.86) rectangle (0.33,-0.64);
+  \fill[white] (0.18,-0.75) circle (0.04);}
+
+%=================== HÌNH TRANG TRÍ ===================
+\providecommand{\PKmattroi}{}\renewcommand{\PKmattroi}{%
+  \foreach \g in {0,30,...,330}{\draw[TTvang!75!orange,line width=2.4pt,line cap=round] (\g:0.55)--(\g:0.74);}
+  \shade[inner color=TTvang!45,outer color=TTvang!90!orange] (0,0) circle (0.46);
+  \draw[PKnet=TTvang!85!orange] (0,0) circle (0.46);
+  \PKmat{0,0}}
+\providecommand{\PKmay}{}\renewcommand{\PKmay}{%
+  \draw[PKnet=PKhong,top color=white,bottom color=PKhong!45] (-0.62,-0.32) .. controls (-0.95,-0.3) and (-0.9,0.18) .. (-0.56,0.14)
+    .. controls (-0.58,0.52) and (-0.08,0.62) .. (0.04,0.32) .. controls (0.22,0.56) and (0.66,0.42) .. (0.58,0.12)
+    .. controls (0.94,0.14) and (0.94,-0.32) .. (0.6,-0.32) -- cycle;
+  \PKmat{0,-0.04}}
+\providecommand{\PKsao}{}\renewcommand{\PKsao}[3]{% tọa độ, màu, bán kính
+  \begin{scope}[shift={(#1)}]
+    \draw[PKnet=#2,fill=#2] (90:#3)--(126:{#3*0.45})--(162:#3)--(198:{#3*0.45})--(234:#3)--(270:{#3*0.45})--(306:#3)--(342:{#3*0.45})--(18:#3)--(54:{#3*0.45})--cycle;
+  \end{scope}}
+
+
+\providecommand{\PKhangtay}{}\renewcommand{\PKhangtay}[5]{% x, y, số 1, số 2, màu khung
   \begin{scope}[shift={(#1,#2)}]
-    \draw[PKkhung] (0,-0.9) rectangle (8.6,1.1);
-    \begin{scope}[shift={(1.05,0)}]\PKtay{#3}\end{scope}
-    \begin{scope}[shift={(4.0,0)}]\PKtay{#4}\end{scope}
-    \draw[PKla,line width=5pt,line cap=butt] (2.2,0.02)--(2.85,0.02) (2.525,-0.3)--(2.525,0.34);
-    \draw[PKla,line width=4pt,line cap=butt] (5.15,0.17)--(5.8,0.17) (5.15,-0.13)--(5.8,-0.13);
-    \draw[PKo,draw=PKla] (6.7,-0.55) rectangle (7.9,0.65);
+    \draw[draw=#5!80!black,line width=1.1pt,dash pattern=on 4pt off 2.5pt,fill=#5!10,rounded corners=12pt] (0,-1.02) rectangle (8.6,1.02);
+    \begin{scope}[shift={(1.15,0.04)}]\PKtay{#3}\end{scope}
+    \begin{scope}[shift={(4.1,0.04)}]\PKtay{#4}\end{scope}
+    \draw[PKla,line width=5.5pt,line cap=round] (2.3,0)--(2.9,0) (2.6,-0.3)--(2.6,0.3);
+    \draw[PKla,line width=5pt,line cap=round] (5.3,0.15)--(5.9,0.15) (5.3,-0.15)--(5.9,-0.15);
+    \draw[draw=PKla!80!black,line width=1.4pt,fill=white,rounded corners=5pt] (6.75,-0.62) rectangle (8.0,0.63);
   \end{scope}}
 
 %=================== HÌNH BÀI 4 ===================
+%=================== HOA QUẢ CÓ MẶT ===================
 \providecommand{\PKduatron}{}\renewcommand{\PKduatron}{%
-  \draw[PKvien,fill=PKla!80!black] (0,0) ellipse (0.68 and 0.52);
-  \foreach \u in {0.18,0.4}{\draw[PKla!35!black,line width=2pt] (0,0.51) .. controls (\u,0.3) and (\u,-0.3) .. (0,-0.51);
-    \draw[PKla!35!black,line width=2pt] (0,0.51) .. controls (-\u,0.3) and (-\u,-0.3) .. (0,-0.51);}
-  \fill[white] (-0.17,0.08) circle (0.11) (0.17,0.08) circle (0.11);
-  \fill[TTmuc] (-0.15,0.07) circle (0.055) (0.15,0.07) circle (0.055);
-  \draw[TTdo,line width=1.2pt] (-0.1,-0.17) arc (200:340:0.106);}
+  \PKbong{-0.6}{0.55}
+  \shade[ball color=PKla!90!black] (0,0) ellipse (0.68 and 0.55);
+  \begin{scope}
+    \clip (0,0) ellipse (0.68 and 0.55);
+    \foreach \u in {-0.56,-0.3,0,0.3,0.56}{%
+      \draw[PKla!30!black,line width=2.6pt,line join=round] (0,0.58)
+        .. controls (\u*0.7,0.5) and (\u,0.34) .. (\u*0.96,0.22) -- (\u*1.12,0.1) -- (\u,-0.03) -- (\u*1.14,-0.17) -- (\u*0.92,-0.3)
+        .. controls (\u*0.8,-0.45) and (\u*0.4,-0.55) .. (0,-0.58);}
+  \end{scope}
+  \draw[PKnet=PKla] (0,0) ellipse (0.68 and 0.55);
+  \draw[PKnau,line width=1.8pt,line cap=round] (0,0.54) .. controls (0,0.66) and (0.08,0.7) .. (0.14,0.66);
+  \fill[PKlaNhat,opacity=0.92] (0,-0.03) ellipse (0.38 and 0.24);
+  \PKmat{0,0}}
 \providecommand{\PKngo}{}\renewcommand{\PKngo}{%
-  \draw[PKvien,fill=TTvang] (0,0.08) ellipse (0.26 and 0.62);
-  \foreach \v in {-0.12,0.04,0.2,0.36,0.52}{\draw[PKcam!80,line width=0.4pt] (-0.22,\v) to[bend right=20] (0.22,\v);}
-  \foreach \s in {-1,1}{\draw[PKvien,fill=PKla] (0,-0.66) .. controls (\s*0.5,-0.55) and (\s*0.45,0) .. (\s*0.42,0.18)
-     .. controls (\s*0.25,-0.2) and (\s*0.08,-0.3) .. (0,-0.66);}
-  \PKmat{0,0.05}}
+  \draw[PKnet=TTvang!80!PKnau,top color=TTvang!60,bottom color=TTvang!90!orange] (0,0.72) .. controls (0.36,0.62) and (0.36,-0.4) .. (0,-0.62) .. controls (-0.36,-0.4) and (-0.36,0.62) .. cycle;
+  \begin{scope}
+    \clip (0,0.72) .. controls (0.36,0.62) and (0.36,-0.4) .. (0,-0.62) .. controls (-0.36,-0.4) and (-0.36,0.62) .. cycle;
+    \foreach \v in {-0.5,-0.36,...,0.66}{\foreach \u in {-0.24,-0.12,...,0.25}{%
+      \draw[orange!75,line width=0.35pt,fill=TTvang!80] (\u,\v) circle (0.062);}}
+  \end{scope}
+  \foreach \s in {-1,1}{\draw[PKnet=PKla,top color=PKla!55,bottom color=PKla!95!black] (0,-0.68) .. controls (\s*0.55,-0.56) and (\s*0.46,0.0) .. (\s*0.48,0.26)
+     .. controls (\s*0.24,-0.1) and (\s*0.08,-0.34) .. (0,-0.68);}
+  \fill[TTvang!45,opacity=0.95] (0,0.08) ellipse (0.24 and 0.19);
+  \PKmat{0,0.1}}
 \providecommand{\PKtao}{}\renewcommand{\PKtao}{%
-  \draw[PKnau,line width=2pt] (0,0.35) to[bend left] (0.08,0.66);
-  \draw[PKvien,fill=PKla] (0.06,0.5) .. controls (0.2,0.75) and (0.45,0.65) .. (0.46,0.6) .. controls (0.35,0.4) and (0.18,0.4) .. cycle;
-  \draw[PKvien,fill=TTdo!90] (0,0.36) .. controls (0.35,0.62) and (0.7,0.3) .. (0.58,-0.12)
-     .. controls (0.45,-0.62) and (0.18,-0.62) .. (0,-0.5) .. controls (-0.18,-0.62) and (-0.45,-0.62) .. (-0.58,-0.12)
-     .. controls (-0.7,0.3) and (-0.35,0.62) .. cycle;
-  \fill[white] (-0.17,0.04) circle (0.11) (0.17,0.04) circle (0.11);
-  \fill[TTmuc] (-0.15,0.03) circle (0.055) (0.15,0.03) circle (0.055);
-  \draw[white,line width=1pt] (-0.09,-0.22) arc (200:340:0.095);}
+  \PKbong{-0.62}{0.46}
+  \draw[PKnau,line width=2.2pt,line cap=round] (0,0.34) .. controls (-0.02,0.52) and (0.03,0.62) .. (0.1,0.68);
+  \draw[PKkhoi=PKla] (0.06,0.48) .. controls (0.18,0.74) and (0.42,0.7) .. (0.52,0.64) .. controls (0.4,0.42) and (0.2,0.4) .. cycle;
+  \draw[PKnet=TTdo,top color=TTdo!65,bottom color=TTdo!95!black] (0,0.36) .. controls (0.34,0.64) and (0.72,0.34) .. (0.6,-0.1)
+     .. controls (0.48,-0.6) and (0.2,-0.66) .. (0,-0.52) .. controls (-0.2,-0.66) and (-0.48,-0.6) .. (-0.6,-0.1)
+     .. controls (-0.72,0.34) and (-0.34,0.64) .. cycle;
+  \PKsang{-0.37,0.19}{-35}
+  \PKmat{0,-0.06}}
 \providecommand{\PKchanh}{}\renewcommand{\PKchanh}{%
-  \draw[PKvien,fill=TTvang!90] (-0.5,0) .. controls (-0.45,0.62) and (0.38,0.62) .. (0.45,0.08) -- (0.56,0) -- (0.45,-0.06)
-    .. controls (0.38,-0.58) and (-0.45,-0.58) .. cycle;
-  \draw[PKvien,fill=PKla] (0.18,0.4) .. controls (0.25,0.68) and (0.5,0.66) .. (0.56,0.64) .. controls (0.5,0.44) and (0.34,0.36) .. cycle;
-  \PKmat{-0.02,0}}
-\providecommand{\PKhangtru}{}\renewcommand{\PKhangtru}[5]{% y, hình, số hình, khoảng cách, phép tính
+  \PKbong{-0.58}{0.42}
+  \draw[PKnet=TTvang!80!PKnau,top color=TTvang!45,bottom color=TTvang!95!orange] (-0.6,0) .. controls (-0.52,0.02) and (-0.5,0.08) .. (-0.46,0.18)
+    .. controls (-0.28,0.64) and (0.32,0.62) .. (0.46,0.16) .. controls (0.5,0.06) and (0.54,0.02) .. (0.6,0)
+    .. controls (0.54,-0.02) and (0.5,-0.06) .. (0.46,-0.16) .. controls (0.32,-0.62) and (-0.28,-0.64) .. (-0.46,-0.18)
+    .. controls (-0.5,-0.08) and (-0.52,-0.02) .. cycle;
+  \draw[PKkhoi=PKla] (0.1,0.47) .. controls (0.2,0.76) and (0.46,0.72) .. (0.58,0.66) .. controls (0.46,0.44) and (0.26,0.42) .. cycle;
+  \PKsang{-0.24,0.26}{-50}
+  \PKmat{0,-0.03}}
+
+\providecommand{\PKhangtru}{}\renewcommand{\PKhangtru}[6]{% y, hình, số hình, khoảng cách, phép tính, màu
   \begin{scope}[shift={(0,#1)}]
-    \draw[PKtim!80!black,line width=1.2pt] (0,-0.9) rectangle (10,0.9) (7,-0.9)--(7,0.9);
-    \foreach \k in {1,...,#3}{\begin{scope}[shift={(3.5+#4*\k-#4*0.5*#3-#4*0.5,0)}]#2\end{scope}}
-    \node[PKso,anchor=west] at (7.55,0) {#5 =};
+    \draw[draw=#6!75!black,line width=1.1pt,fill=#6!8,rounded corners=10pt] (0,-0.95) rectangle (10.4,0.95);
+    \draw[draw=#6!75!black,line width=1pt,fill=white,rounded corners=7pt] (7.25,-0.72) rectangle (10.18,0.72);
+    \foreach \k in {1,...,#3}{\begin{scope}[shift={(3.6+#4*\k-#4*0.5*#3-#4*0.5,0)}]#2\end{scope}}
+    \node[PKso,anchor=west] at (7.55,0) {$\boldsymbol{#5=}$};
   \end{scope}}
 
 %=================== HÌNH BÀI 5, 6 ===================
@@ -334,17 +422,18 @@
 \begin{bt}
   Nối phép tính với kết quả.
   \PKhinh{\begin{tikzpicture}[scale=1.12,transform shape]
-    \foreach \y/\n in {0/1,-3.1/2,-6.2/3,-9.3/4,-12.4/5}{%
-      \draw[TTmuc!70,line width=1pt,rounded corners=6pt] (0,\y-1.25) rectangle (8.4,\y+1.25);
-      \node[PKso,font=\bfseries\LARGE] at (4.6,\y) {$+$};
-      \fill[TTmuc] (9,\y) circle (0.11) (13,\y) circle (0.11);
-      \node[PKso,font=\bfseries\Huge] at (14.2,\y) {\n};}
+    \foreach \y/\n/\m in {0/1/TTdo,-3.1/2/PKcam,-6.2/3/PKla,-9.3/4/TTluoi,-12.4/5/PKtim}{%
+      \draw[draw=\m!80!black,line width=1.1pt,fill=\m!7,rounded corners=10pt] (0,\y-1.3) rectangle (8.4,\y+1.3);
+      \draw[TTmuc,line width=4.5pt,line cap=round] (4.35,\y)--(4.85,\y) (4.6,\y-0.25)--(4.6,\y+0.25);
+      \shade[ball color=\m!80] (9,\y) circle (0.14); \shade[ball color=\m!80] (12.7,\y) circle (0.14);
+      \draw[draw=\m!75!black,line width=1.4pt,fill=\m!18] (14,\y) circle (0.72);
+      \node[PKso,font=\bfseries\Huge] at (14,\y) {\n};}
     % 3 + 2
     \foreach \x/\y in {0.9/0.4,2.8/0.4,1.9/-0.55,6/0,7.4/0}{\begin{scope}[shift={(\x,\y)}]\PKmut\end{scope}}
     % 2 + 1
-    \foreach \x in {1.2,2.9,6.6}{\begin{scope}[shift={(\x,-3.1)},scale=1.1]\PKduahau\end{scope}}
+    \foreach \x in {1.2,2.9,6.6}{\begin{scope}[shift={(\x,-3.1)},scale=1.25]\PKduahau\end{scope}}
     % 2 + 2
-    \foreach \x in {1.2,2.8,6,7.4}{\begin{scope}[shift={(\x,-6.3)},scale=1.1]\PKtrasua\end{scope}}
+    \foreach \x in {1.2,2.8,6,7.4}{\begin{scope}[shift={(\x,-6.3)},scale=1.3]\PKtrasua\end{scope}}
     % 2 + 0
     \begin{scope}[shift={(1.2,-9.7)}]\PKsandwich\end{scope}
     \begin{scope}[shift={(2.8,-8.8)}]\PKsandwich\end{scope}
@@ -358,16 +447,16 @@
 \begin{bt}
   Thực hiện phép tính sau.
   \PKhinh{\begin{tikzpicture}[scale=1.12,transform shape]
-    \PKhangtay{0}{0}{3}{2}{}
-    \PKhangtay{2.6}{-2.1}{1}{4}{}
-    \PKhangtay{0}{-4.2}{3}{1}{}
-    \PKhangtay{2.6}{-6.3}{4}{1}{}
-    \PKhangtay{0}{-8.4}{2}{3}{}
-    \node at (10.2,0) {\twemoji[height=1.3cm]{2728}};
-    \node at (1.1,-2.1) {\twemoji[height=1.4cm]{2601}};
-    \node at (10.2,-4.2) {\twemoji[height=1.4cm]{1f31e}};
-    \node at (1.1,-6.3) {\twemoji[height=1.4cm]{1f984}};
-    \node at (10.2,-8.4) {\twemoji[height=1.4cm]{1f47c}};
+    \PKhangtay{0}{0}{3}{2}{TTdo}
+    \PKhangtay{2.6}{-2.2}{1}{4}{PKtim}
+    \PKhangtay{0}{-4.4}{3}{1}{PKcam}
+    \PKhangtay{2.6}{-6.6}{4}{1}{TTluoi}
+    \PKhangtay{0}{-8.8}{2}{3}{PKla}
+    \PKsao{9.9,0.25}{TTvang}{0.42}\PKsao{10.65,-0.35}{PKhong}{0.27}\PKsao{9.45,-0.55}{TTluoi}{0.2}
+    \begin{scope}[shift={(1.15,-2.2)}]\PKmay\end{scope}
+    \begin{scope}[shift={(10.05,-4.4)}]\PKmattroi\end{scope}
+    \node at (1.15,-6.6) {\twemoji[height=1.5cm]{1f984}};
+    \node at (10.05,-8.8) {\twemoji[height=1.5cm]{1f47c}};
   \end{tikzpicture}}
   \loigiai{$3+2=5$; $1+4=5$; $3+1=4$; $4+1=5$; $2+3=5$.}
 \end{bt}
@@ -375,10 +464,10 @@
 \begin{bt}
   Gạch bớt và điền kết quả vào chỗ trống.
   \PKhinh{\begin{tikzpicture}[scale=1.1,transform shape]
-    \PKhangtru{0}{\PKduatron}{2}{1.8}{2 -- 1}
-    \PKhangtru{-2.15}{\PKngo}{3}{1.3}{3 -- 1}
-    \PKhangtru{-4.3}{\PKtao}{4}{1.45}{4 -- 3}
-    \PKhangtru{-6.45}{\PKchanh}{5}{1.3}{5 -- 1}
+    \PKhangtru{0}{\PKduatron}{2}{1.8}{2-1}{PKla}
+    \PKhangtru{-2.2}{\PKngo}{3}{1.3}{3-1}{PKcam}
+    \PKhangtru{-4.4}{\PKtao}{4}{1.45}{4-3}{TTdo}
+    \PKhangtru{-6.6}{\PKchanh}{5}{1.32}{5-1}{TTvang!80!PKnau}
   \end{tikzpicture}}
   \loigiai{$2-1=1$; $3-1=2$; $4-3=1$; $5-1=4$.}
 \end{bt}

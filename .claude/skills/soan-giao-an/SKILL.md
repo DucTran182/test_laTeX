@@ -27,6 +27,8 @@ Luôn đọc thêm:
 - `references/cau-truc-file.md`: khung file, cách ghép với `main.tex`, lỗi biên dịch hay gặp.
 - `references/moi-truong.md`: `bt`, `choice`, `loigiai`, `listEX`...
 - `references/macro-hinh.md`: chỉ cần khi bài có hình vẽ.
+- `references/ve-hinh.md`: **bắt buộc** khi bài có hình vẽ (chuẩn thẩm mỹ của cô).
+- `references/thu-vien-hinh.tex`: hình TikZ đã vẽ sẵn, dùng lại trước khi vẽ mới.
 
 ## 3. Quy trình
 
