@@ -86,3 +86,5 @@ Không tự vẽ lại chữ. Chép `references/tap-viet.tex` thành `TapViet.te
 - `\PKbaiviet[1,...,10]{a}`: cả 10 dòng có chữ chấm.
 
 Có sẵn: chữ thường a–z, ă â đ ê ô ơ ư, số 0–9. Chưa có dấu thanh và chữ hoa.
+
+Chữ viết của học sinh phải theo mẫu chữ của Bộ GD&ĐT, **cỡ nhỡ**: a cao 2 ly; b h k l 5 ly; g y 2 trên 3 dưới; d đ 4 ly; p q 2 trên 2 dưới; t 3 ly; r s nhỉnh hơn 2 ly; chữ số 4 ly. Thư viện lấy nét từ phông Playwrite Việt Nam (OFL). Không dùng `frcursive` hay phông chữ viết nước ngoài.
