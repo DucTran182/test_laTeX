@@ -77,3 +77,12 @@ Phiếu cho PRE1 và cấp độ A có thể chia theo buổi thay vì theo ph�
 \end{center}
 \end{document}
 ```
+
+## Trang tập viết trên ô ly
+
+Không tự vẽ lại chữ. Chép `references/tap-viet.tex` thành `TapViet.tex` cạnh file phiếu, nạp bằng `\input{\subfix{TapViet.tex}}` sau `\begin{document}`, rồi gọi:
+
+- `\PKbaiviet{a}`: một bài trọn trang, đề "Viết chữ a."
+- `\PKbaiviet[1,...,10]{a}`: cả 10 dòng có chữ chấm.
+
+Có sẵn: chữ thường a–z, ă â đ ê ô ơ ư, số 0–9. Chưa có dấu thanh và chữ hoa.
