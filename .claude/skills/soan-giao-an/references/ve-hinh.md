@@ -33,3 +33,8 @@ Mục tiêu: vẽ đẹp ngay lần đầu, cô không phải nhắc lại.
 - [ ] Số lượng vật, số ngón tay khớp phép tính; kết quả nằm trong phạm vi của bài.
 - [ ] Không chi tiết nào bị đè, lem, cụt; không lỗi biên dịch (`grep '^!'` trong log trả về rỗng).
 - [ ] Các hình trong cùng bài đồng nhất kích thước, nét, màu viền.
+
+## Giữ file phiếu ngắn gọn
+
+- Phiếu nhiều hình: để mọi định nghĩa (màu, hình, nét chữ dò, mê cung) trong `Hinh_<cấp>_Tuan_XX.tex` cùng thư mục; file phiếu chỉ giữ đề bài và nạp bằng `\input{\subfix{Hinh_<cấp>_Tuan_XX.tex}}` sau `\begin{document}`.
+- Không để khối toạ độ dài trong phần đề; nối các đoạn thẳng hàng, rút gọn đường viền dò, bỏ lệnh không dùng.
