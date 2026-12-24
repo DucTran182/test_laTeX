@@ -1,0 +1,371 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\begingroup\raggedbottom
+%=========================================================
+% TĐ_GiaoAn_PRE1_HK2_Tuan01_OnTapPhepCongTru_LamQuenAmL_BVaVanAo_Eo
+% Hình vẽ: TikZ + twemojis (đã nạp trong main.tex), không cần ảnh ngoài
+%=========================================================
+
+%---------- Bảng màu ----------
+\definecolor{TTxanh}{RGB}{0,71,171}\definecolor{TTdo}{RGB}{221,40,50}
+\definecolor{TTvang}{RGB}{255,206,62}\definecolor{TTkem}{RGB}{255,238,176}
+\definecolor{TTkemnhat}{RGB}{249,247,224}\definecolor{TTluoi}{RGB}{125,175,225}
+\definecolor{TTla}{RGB}{45,130,60}\definecolor{TTmuc}{RGB}{40,40,45}
+
+%---------- Lệnh dùng chung ----------
+\providecommand{\GAtieude}{}\renewcommand{\GAtieude}[2]{%
+  \noindent\textit{Tuần 01 -- Buổi #1}
+  \begin{center}
+    {\color{mauchinh!120}\bfseries\large CHỦ ĐỀ: #2}
+  \end{center}}
+% Chữ in (phông nét tròn như chữ lớp 1)
+\providecommand{\GAchu}{}\renewcommand{\GAchu}[1]{{\fontfamily{qag}\selectfont #1}}
+% Tranh và từ bên dưới: #1 = tọa độ, #2 = mã twemoji, #3 = từ
+\providecommand{\GAtranh}{}\renewcommand{\GAtranh}[3]{%
+  \begin{scope}[shift={(#1)}]
+    \edef\GAma{#2}%
+    \ifx\GAma\empty
+      \foreach \u/\v/\m in {-0.36/-0.1/orange,0.36/-0.1/TTluoi,0/-0.32/TTla}{%
+        \shade[ball color=\m!70] (\u,\v) circle (0.34);
+        \draw[white,line width=1pt] (\u-0.22,\v-0.05) .. controls (\u-0.05,\v+0.2) and (\u+0.05,\v-0.2) .. (\u+0.22,\v+0.05);}
+    \else
+      \node at (0,0) {\twemoji[height=1.3cm]{#2}};
+    \fi
+    \node at (0,-1.15) {\GAchu{\bfseries\large #3}};
+  \end{scope}}
+% Ô từ màu kem
+\tikzset{
+  GAthe/.style={draw=TTmuc,line width=1pt,rounded corners=4pt,fill=TTkem,
+                minimum width=1.9cm,minimum height=0.7cm,inner sep=2pt},
+  GAnet/.style={draw=#1,line width=1.6pt,line cap=round,line join=round},
+  GAnet/.default=TTmuc,
+}
+% Chữ viết thường l, b theo ô ly (đơn vị: 1 ly; gốc = kẻ ngang 1, kẻ dọc 1)
+\providecommand{\GAnetl}{}\renewcommand{\GAnetl}{%
+  (0.5,1) .. controls (1.3,1.9) and (2.05,3.5) .. (2,4.35)
+  .. controls (1.96,5.2) and (1.02,5.25) .. (1,4)
+  -- (1,0.85)
+  .. controls (1,-0.25) and (1.9,-0.2) .. (2.5,1)}
+\providecommand{\GAnetb}{}\renewcommand{\GAnetb}{%
+  (0.5,1) .. controls (1.3,1.9) and (2.05,3.5) .. (2,4.35)
+  .. controls (1.96,5.2) and (1.02,5.25) .. (1,4)
+  -- (1,0.85)
+  .. controls (1,-0.3) and (2.5,-0.25) .. (2.45,1.2)
+  .. controls (2.42,1.7) and (2.2,2.1) .. (1.95,2)
+  .. controls (1.65,1.85) and (1.95,1.35) .. (2.3,1.55)
+  .. controls (2.55,1.72) and (2.7,1.75) .. (3,1.75)}
+% Lưới ô ly 5 x 5
+\providecommand{\GAluoi}{}\renewcommand{\GAluoi}{%
+  \draw[TTluoi!55,line width=0.4pt,step=0.5] (0,0) grid (5,5);
+  \draw[TTluoi,line width=0.8pt,step=1] (0,0) grid (5,5);}
+
+% ===================== BUỔI 1 =====================
+\hktuan{2}{01}
+\renewcommand{\lop}{PRE1}
+\par\medskip
+\GAtieude{1}{ÔN TẬP CÁC PHÉP CỘNG, TRỪ TRONG PHẠM VI 5}
+
+\subsection{MỤC TIÊU}
+\begin{itemize}[nosep]
+    \item Học sinh ôn tập phép cộng trong phạm vi 5.
+    \item Học sinh ôn tập phép trừ trong phạm vi 5.
+    \item Học sinh lập được phép cộng, trừ và viết được dấu cộng, trừ.
+\end{itemize}
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\textbf{Đồ dùng dạy học:} bút, khăn ẩm, phiếu bài tập, giáo án, con dấu, hộp màu, bóng, ly giấy.
+
+%---------------------------------------------------------
+\subsubsection{SỬA BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: ôn lại bài cũ.
+    \end{itemize}
+\end{hd}
+{\color{TTdo}\itshape Giáo viên sửa bài tập về nhà, số lượng tùy tình hình mỗi lớp.\par}
+
+%---------------------------------------------------------
+\subsubsection{KHỞI ĐỘNG -- ÔN TẬP PHÉP CỘNG, TRỪ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: tạo hứng thú, nhớ lại phép cộng, trừ.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV cho HS khởi động bằng bài hát \textbf{Chị Ong Nâu}:\\
+          \url{https://youtu.be/VLmDPFiJ2GE?si=A-fkLkx1wVT8YdMK}
+    \item GV đưa một số bài toán về phép cộng, trừ cho HS xung phong trả lời và cộng điểm.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{TRÒ CHƠI “TÌM NHÀ CHO GẤU”}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 20 phút.\quad Mục tiêu: tính nhanh, đúng trong phạm vi 5.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV chuẩn bị 5 chú gấu bông (hoặc vật dụng tương tự), dán các phép tính cộng, trừ lên gấu bông và dán các số thứ tự từ 1--5 vào ghế.
+    \item GV yêu cầu HS chọn một chú gấu bông và tìm nhà cho gấu tương ứng với kết quả phép tính.
+    \item HS thực hiện nhanh và chính xác thì được 1 điểm cộng.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{LUYỆN TẬP}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 40 phút.\quad Mục tiêu: lập được phép tính, viết được dấu cộng, trừ.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV cho HS thực hiện các bài tập có trong PBT.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{CỦNG CỐ, DẶN BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: HS nhắc lại được bài học.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV cho HS nhắc lại nội dung bài học trước khi về.
+    \item GV có thể tùy vào tình hình HS mỗi lớp để cho các bài tập phù hợp.
+\end{itemize}
+
+% ===================== BUỔI 2 =====================
+\newpage
+\setcounter{subsection}{0}
+\GAtieude{2}{LÀM QUEN ÂM L, B VÀ VẦN AO, EO}
+
+\subsection{MỤC TIÊU}
+\begin{itemize}[nosep]
+    \item Học sinh làm quen âm \textbf{l, b} và vần \textbf{ao, eo}.
+    \item Học sinh tập viết chữ \textbf{l, b}.
+    \item Học sinh nhận biết được tiếng có âm l, b và vần ao, eo; nói được từ ngữ chứa tiếng có âm l, b và vần ao, eo.
+\end{itemize}
+
+\subsection{CHUẨN BỊ}
+Giáo án, bút bảng, PPT trình chiếu, PBT, tranh, bảng con, hình ảnh, \dots
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\subsubsection{KHỞI ĐỘNG}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 15 phút.\quad Mục tiêu: ôn lại âm đã học.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV cho HS ôn tập lại âm \textbf{c, x}.
+    \item GV cho HS đọc cá nhân.
+    \item GV chia nhóm cho HS đọc.
+    \item Nhóm nào đọc được các âm đã học sẽ được cộng 2 điểm.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{LÀM QUEN ÂM L, B VÀ VẦN AO, EO}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 20 phút.\quad Mục tiêu: nhận biết và đọc đúng âm l, b, vần ao, eo.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV giới thiệu về chữ l, b và vần ao, eo.
+    \item GV hướng dẫn HS đọc âm l, b, vần ao, eo và tiếng chứa âm, vần đó.
+    \item GV hướng dẫn từng phần, phát âm ba lần, cho HS phát âm lại theo GV (cả lớp).
+\end{itemize}
+
+%---------- Thẻ âm l, âm b ----------
+% #1 = chữ in hoa, #2 = đường nét chữ thường, #3 = ba tranh (mã/từ)
+\providecommand{\GAtheam}{}\renewcommand{\GAtheam}[3]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \node at (0,0.9) {\GAchu{\fontsize{54}{54}\selectfont #1}};
+    \begin{scope}[shift={(4.3,0)},scale=0.38]\draw[GAnet] #2;\end{scope}
+    \begin{scope}[shift={(9.3,0)},scale=0.38]\GAluoi\draw[GAnet] #2;\end{scope}
+    \foreach \x/\ma/\tu in {#3}{\GAtranh{\x,-1.2}{\ma}{\tu}}
+    \draw[TTmuc,line width=0.8pt] (-1.5,-2.85)--(12,-2.85);
+  \end{tikzpicture}
+  \end{center}}
+\GAtheam{L}{\GAnetl}{0/1f33f/lá,5/1f350/lê,10.2/1f95c/lạc}
+\GAtheam{B}{\GAnetb}{0/1f404/bò,5/1f476/bé,10.2//bi}
+
+%---------- Sơ đồ vần: #1 vần, #2 âm đầu vần, #3..#5 mã/từ (trái, trên, phải) ----------
+\providecommand{\GAvan}{}\renewcommand{\GAvan}[5]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[TTmuc,fill=TTkemnhat] (0,0) circle (1.3);
+    \node at (0,0) {\GAchu{\fontsize{38}{38}\selectfont #1}};
+    \foreach \x/\y/\ma/\tu in {0/2.75/#4,-3.4/0.1/#3,3.4/0.1/#5}{%
+      \node at (\x,\y) {\twemoji[height=1.25cm]{\ma}};
+      \node[GAthe] at (\x,\y-1.05) {\GAchu{\tu}};}
+    % bảng ghép vần
+    \begin{scope}[shift={(5.3,-1.3)}]
+      \draw[TTxanh,line width=1.8pt] (0,0) rectangle (3.2,2.6) (0,1.3)--(3.2,1.3) (1.6,1.3)--(1.6,2.6);
+      \node[TTdo] at (0.8,1.95) {\GAchu{\LARGE #2}};
+      \node at (2.4,1.95) {\GAchu{\LARGE o}};
+      \node at (1.6,0.65) {\GAchu{\LARGE #1}};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}}
+\GAvan{eo}{e}{1f408/mèo}{1f36d/kẹo}{1f437/heo}
+\GAvan{ao}{a}{1f98a/cáo}{1f35a/gạo}{1f997/cào cào}
+\textbf{Bài tập áp dụng:} Bài 1 trong Phiếu bài tập.
+
+%---------------------------------------------------------
+\subsubsection{NHẬN BIẾT TIẾNG CÓ ÂM L, B VÀ VẦN AO, EO}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: nhận biết và nói được từ ngữ chứa âm l, b, vần ao, eo.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV nói một số từ có chứa âm l, b và vần ao, eo cho HS thi đua nói lại các từ đã nghe.
+    \item GV hướng dẫn HS thực hiện các bài tập trong PBT.
+\end{itemize}
+
+%---------- Túi lì xì mang vần ----------
+\providecommand{\GAhoa}{}\renewcommand{\GAhoa}{%
+  \foreach \g in {90,162,234,306,18}{\fill[TTvang,draw=orange,line width=0.4pt] (\g:0.16) circle (0.13);}
+  \fill[orange] (0,0) circle (0.07);}
+\providecommand{\GAtui}{}\renewcommand{\GAtui}[2]{% #1 = tọa độ, #2 = vần
+  \begin{scope}[shift={(#1)}]
+    \draw[TTmuc,line width=1.1pt,fill=white,line join=round]
+      (-0.28,0.62) .. controls (-1.05,0.15) and (-1.1,-0.85) .. (0,-0.82)
+      .. controls (1.1,-0.85) and (1.05,0.15) .. (0.28,0.62)
+      -- (0.42,0.92) -- (0.2,0.84) -- (0,0.95) -- (-0.2,0.84) -- (-0.42,0.92) -- cycle;
+    \draw[TTmuc,line width=1.1pt] (-0.3,0.62)--(0.3,0.62);
+    \begin{scope}[shift={(0.12,0.56)}]\GAhoa\end{scope}
+    \begin{scope}[shift={(0.46,0.34)},scale=0.85]\GAhoa\end{scope}
+    \node at (0,-0.25) {\GAchu{\LARGE #2}};
+  \end{scope}}
+
+\begin{bt}
+  Tô màu \textbf{đỏ} vào túi chứa vần \textbf{eo} và tô màu \textbf{vàng} vào túi chứa vần \textbf{ao}.
+  \begin{center}
+  \begin{tikzpicture}
+    \foreach \x/\y/\v in {1.4/0/ao,3.6/0.55/eo,6/0/eo,8.7/0.45/ao,11.2/0/eo,
+        2.6/-2.35/eo,5/-2.35/eo,7.5/-1.9/ao,10/-2.35/eo,
+        1/-4.4/ao,3.9/-4.4/eo,6.6/-4.3/eo,9/-4.4/ao,11.6/-4.3/ao}{\GAtui{\x,\y}{\v}}
+    \node at (13.4,0.3) {\twemoji[height=1.2cm]{1f386}};
+    \node at (0.2,-2.2) {\twemoji[height=1.3cm]{1f387}};
+    \node at (12.8,-2.1) {\twemoji[height=1.5cm]{1f409}};
+    \node at (14,-2.6) {\twemoji[height=1.2cm]{1f466}};
+  \end{tikzpicture}
+  \end{center}
+  \loigiai{Tô đỏ 8 túi vần eo; tô vàng 6 túi vần ao.}
+\end{bt}
+
+\begin{bt}
+  Nối tên với vần tương ứng.
+  \begin{center}
+  \begin{tikzpicture}
+    \foreach \x/\y/\ma/\tu in {0/0/1f989/cú mèo,0/-2.3/1f35d/mì xào,10/0//trèo cây,10/-2.3/1f98a/con cáo}{%
+      \edef\GAma{\ma}%
+      \ifx\GAma\empty
+        \node at (\x-0.2,\y+0.05) {\twemoji[height=1.35cm]{1f333}};
+        \node at (\x+0.3,\y-0.2) {\twemoji[height=0.8cm]{1f9d2}};
+      \else
+        \node at (\x,\y) {\twemoji[height=1.2cm]{\ma}};
+      \fi
+      \node[GAthe,fill=white,rounded corners=8pt] at (\x,\y-0.98) {\GAchu{\tu}};}
+    \node at (3.9,-4.3) {\twemoji[height=1.2cm]{1f99c}};
+    \node[GAthe,fill=white,rounded corners=8pt] at (5.9,-4.5) {\GAchu{chào mào}};
+    \foreach \y/\v in {-0.55/eo,-2.55/ao}{%
+      \draw[TTmuc,line width=1pt,decorate,decoration={snake,amplitude=0.6mm,segment length=3.1mm}] (5,\y) circle (0.65);
+      \node at (5,\y) {\GAchu{\LARGE \v}};}
+  \end{tikzpicture}
+  \end{center}
+  \loigiai{eo: cú mèo, trèo cây. \quad ao: mì xào, con cáo, chào mào.}
+\end{bt}
+
+\begin{bt}
+  Nối tên với âm tương ứng.
+  \begin{center}
+  \begin{tikzpicture}
+    % khung tranh: tọa độ / góc nghiêng / mã / từ
+    \foreach \x/\y/\g/\ma/\tu in {5.5/0.3/3/1f525/ngọn lửa,1.3/-1.6/-10/1f388/bong bóng,9.7/-1.6/6/1f467/búp bê,
+        1.3/-5/8/1f6fa/xe lam,9.7/-5/-5/1f30a/lũ lụt,5.5/-6.9/4/1f98b/bươm bướm}{%
+      \begin{scope}[shift={(\x,\y)},rotate=\g]
+        \draw[TTmuc!70,dashed,line width=0.7pt,rounded corners=12pt] (-1.35,-1.3) rectangle (1.35,1.3);
+        \node[transform shape] at (0,0.35) {\twemoji[height=1.2cm]{\ma}};
+        \node[transform shape] at (0,-0.75) {{\fontfamily{qzc}\selectfont\Large \tu}};
+      \end{scope}}
+    % vòng hoa mang âm: b ở trên, l ở dưới
+    \foreach \y/\chu in {-1.9/\GAnetb,-4.4/\GAnetl}{%
+      \foreach \g in {0,30,...,330}{\begin{scope}[shift={(5.5,\y)},shift={(\g:0.85)},scale=0.6]\GAhoa\end{scope}}
+      \begin{scope}[shift={(5.5,\y)},shift={(-0.4,-0.5)},scale=0.21]\draw[GAnet] \chu;\end{scope}}
+  \end{tikzpicture}
+  \end{center}
+  \loigiai{Âm b: bong bóng, búp bê, bươm bướm. \quad Âm l: ngọn lửa, xe lam, lũ lụt.}
+\end{bt}
+
+\newpage
+%---------------------------------------------------------
+\subsubsection{TẬP VIẾT CHỮ L, B}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 25 phút.\quad Mục tiêu: viết đúng chữ l, b.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV viết mẫu chữ l, b lên bảng, vừa viết vừa nói cách viết, phân tích cấu tạo chữ l, b.
+\end{itemize}
+
+%---------- Ô ly hướng dẫn viết ----------
+\providecommand{\GAhuongdan}{}\renewcommand{\GAhuongdan}[2]{% #1 = đường nét, #2 = mũi tên nét 2
+  \begin{tikzpicture}[baseline=(current bounding box.center),scale=0.78]
+    \GAluoi
+    \foreach \i in {1,...,6}{%
+      \node[TTxanh,font=\bfseries\small] at (\i-1,5.35) {\i};
+      \node[TTxanh,font=\bfseries\small] at (-0.35,\i-1) {\i};}
+    \draw[GAnet=TTdo,line width=2.4pt] #1;
+    \fill[TTdo] (0.5,1) circle (0.1);
+    \draw[-{Stealth[length=2mm]},TTla,line width=0.9pt] (0.2,1.15)--(0.7,1.8);
+    \node[TTla,font=\bfseries\small] at (0.22,1.7) {1};
+    #2
+  \end{tikzpicture}}
+
+\par\smallskip
+\noindent\begin{tabular}{|m{11.3cm}|c|}
+\hline
+\textbf{-- Cấu tạo:} Chữ l cao 5 ly, rộng 2 ly. Gồm nét khuyết trên nối liền với nét móc ngược.\newline
+\textbf{-- Cách viết:}\newline
+\textbf{\textit{+ Nét khuyết trên:}} Điểm đặt bút trên đường kẻ ngang 2 và ở giữa 2 đường kẻ dọc 1 và 2. Đưa bút lượn lên phía trên và lượn cong sang trái sát đường kẻ ngang 6 rồi kéo thẳng xuống (trùng với đường kẻ dọc 2) tới gần đường kẻ ngang 1.\newline
+\textbf{\textit{+ Nét móc ngược:}} Từ điểm dừng bút của nét 1 ta lượn cong viết nét móc ngược, dừng bút trên đường kẻ ngang 2 và ở khoảng giữa 2 đường kẻ dọc 3, 4.
+& \GAhuongdan{\GAnetl}{\draw[-{Stealth[length=2mm]},TTla,line width=0.9pt] (2.3,0.25)--(2.65,0.85);
+      \node[TTla,font=\bfseries\small] at (2.85,0.4) {2};}\\
+\hline
+\textbf{-- Cấu tạo:} Chữ b cao 5 ly, rộng 2,5 ly. Gồm nét khuyết trên nối liền với nét thắt trên.\newline
+\textbf{-- Cách viết:}\newline
+\textbf{\textit{+ Nét khuyết trên:}} Điểm đặt bút trên đường kẻ ngang 2 và ở giữa 2 đường kẻ dọc 1 và 2. Đưa bút lượn lên phía trên và lượn cong sang trái sát đường kẻ ngang 6 rồi kéo thẳng xuống (trùng với đường kẻ dọc 2) tới gần đường kẻ ngang 1.\newline
+\textbf{\textit{+ Nét thắt trên:}} Từ điểm dừng bút của nét 1 ta lượn cong viết nét thắt trên (đưa bút lượn cong lên đến đường kẻ ngang 3 thì vòng xoắn sang trái rồi kéo sang phải). Dừng bút gần sát đường kẻ dọc 4 và dưới đường kẻ ngang 3 một chút.
+& \GAhuongdan{\GAnetb}{\draw[-{Stealth[length=2mm]},TTla,line width=0.9pt] (2.75,0.35)--(2.9,1.05);
+      \node[TTla,font=\bfseries\small] at (3.15,0.55) {2};}\\
+\hline
+\end{tabular}
+
+\begin{itemize}[nosep]
+    \item GV cho HS nhắc lại.
+    \item HS viết mẫu vào bảng con.
+    \item HS viết nhanh và đẹp sẽ được điểm cộng.
+    \item GV cho HS tập viết chữ l, b trong Phiếu bài tập.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{CỦNG CỐ -- GIAO BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: HS nhắc lại được bài học.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV cho HS nhắc lại nội dung bài học trước khi về.
+    \item GV có thể tùy vào tình hình HS mỗi lớp để cho các bài tập phù hợp.
+\end{itemize}
+
+\begin{center}
+  \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
+\newpage\endgroup
+\end{document}
