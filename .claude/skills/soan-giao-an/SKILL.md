@@ -53,6 +53,8 @@ Luôn đọc thêm:
 - Câu lệnh đề ngắn, từ ngữ đời thường, đúng lứa tuổi: "Đặt tính rồi tính.", "Điền số thích hợp vào chỗ trống."
 - Bài đi từ dễ đến khó, mỗi hàng hoặc mỗi nhóm tăng một bậc khó.
 - Hình minh họa nhiều, gần gũi (con vật, hoa quả, đồ vật), chữ trong hình cùng phông với bài.
+- **Phông và cỡ chữ theo `main.tex`** (mẫu: phiếu HK1 Tuần 14): chữ thường 12pt, không đổi `\familydefault`, không đặt `\large` cho cả phiếu; chỉ dòng "Họ và tên" dùng `qag`.
+- **Hình và số vừa phải:** số trong hình chỉ nhỉnh hơn chữ đề bài một chút; không phóng to hình để lấp đầy trang, còn trống thì để trống hoặc cho bài sau dồn lên.
 - Đề bài và hình của nó nằm cùng một trang; hình không tràn lề, không đè chữ.
 - Chừa đủ chỗ cho học sinh viết.
 

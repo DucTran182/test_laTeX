@@ -1,15 +1,13 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
+\begingroup\raggedbottom % không giãn dòng để lấp đầy trang
 %=========================================================
 % TĐ_PBT_IQA_HK2_Tuan01_CacSoTronChuc_OnTapCacSoTrongPhamVi100
 % Phiếu bài tập Toán tư duy cấp độ A - 2 buổi (12 bài + 10 bài)
 % Toàn bộ hình vẽ bằng TikZ, không cần ảnh ngoài
 %=========================================================
 
-%---------- Một phông chữ cho cả phiếu (trùng phông nhãn "Bài") ----------
-\begingroup
-\renewcommand{\rmdefault}{qag}\renewcommand{\sfdefault}{qag}\renewcommand{\familydefault}{qag}%
-\normalfont\selectfont\large
+%---------- Phông chữ: giữ phông và cỡ chữ mặc định của main.tex ----------
 
 %---------- Bảng màu ----------
 \definecolor{TTxanh}{RGB}{52,152,219}\definecolor{TTxanhdam}{RGB}{31,97,156}
@@ -27,22 +25,25 @@
 \tikzset{
   every picture/.append style={line cap=round,line join=round},
   TTso/.style={font=\bfseries\Large,text=TTmuc,inner sep=0pt},
-  TTnho/.style={font=\bfseries\large,text=TTmuc,inner sep=0pt},
+  TTnho/.style={font=\bfseries\Large,text=TTmuc,inner sep=0pt},
   TTo/.style={draw=TTxanhdam,line width=1pt,fill=white,rounded corners=3pt},
 }
-\providecommand{\TTve}{}\renewcommand{\TTve}[1]{\par\nopagebreak\vspace{6pt}\nopagebreak{\centering #1\par}\vspace{4pt}}
-\providecommand{\TTcong}{}\renewcommand{\TTcong}{+}
-\providecommand{\TTtru}{}\renewcommand{\TTtru}{\textminus}
-\providecommand{\TTbang}{}\renewcommand{\TTbang}{=}
+% Mọi hình thu về cùng một tỉ lệ 0.72: chữ số in đậm cỡ \Large còn khoảng 12,5pt, bằng cỡ chữ đề bài
+\providecommand{\TTve}{}\renewcommand{\TTve}[2][0.72]{\par\nopagebreak\vspace{4pt}\nopagebreak
+  {\centering\scalebox{#1}{\begin{tabular}{@{}c@{}}#2\end{tabular}}\par}\vspace{4pt}}
+\providecommand{\TTcong}{}\renewcommand{\TTcong}{{\boldmath$+$}}
+\providecommand{\TTtru}{}\renewcommand{\TTtru}{{\boldmath$-$}}
+\providecommand{\TTbang}{}\renewcommand{\TTbang}{{\boldmath$=$}}
 \makeatletter
 \providecommand{\TTdatlaibai}{\@ifundefined{c@bt}{}{\setcounter{bt}{0}}}
 \makeatother
+% Đầu phiếu theo mẫu của cô (HK1_Tuan14)
 \providecommand{\TTtieude}{}\renewcommand{\TTtieude}[1]{%
-  {\centering\color{mauchinh}\bfseries\large
-   PHIẾU BÀI TẬP TOÁN PHÁT TRIỂN TƯ DUY CẤP ĐỘ A\\[5pt]
-   CHỦ ĐỀ: #1\par}
-  \vspace{8pt}
-  \noindent{\bfseries\normalsize Họ và Tên HS:\ \makebox[6.2cm]{\dotfill}\hfill Lớp:\ \makebox[2.6cm]{\dotfill}\hfill Ngày:\ \makebox[2.6cm]{\dotfill}}\par\vspace{8pt}}
+  \begin{center}
+    {\color{mauchinh!120}\bfseries\large PHIẾU BÀI TẬP TOÁN PHÁT TRIỂN TƯ DUY CẤP ĐỘ A\\[4pt]
+    \Large CHỦ ĐỀ: #1}
+  \end{center}
+  {\color{black}\bfseries\fontfamily{qag}\selectfont\noindent Họ và tên:\dotfill Lớp:\dotfill Ngày:\dotfill\par}\medskip}
 
 %=================== HÌNH DÙNG CHUNG ===================
 % Đám mây: tâm (0,0), rộng khoảng 3,2cm; #1 = kiểu nét
@@ -111,8 +112,8 @@
     \fill[TTlanhat] (0,0) rectangle (16.6,-0.9);
     \foreach \y in {0,-0.9,-4.5,-8.1,-11.6,-16.2,-19.8}{\draw[TTladam,line width=0.8pt] (0,\y)--(16.6,\y);}
     \foreach \x in {0,11,13,16.6}{\draw[TTladam,line width=0.8pt] (\x,0)--(\x,-19.8);}
-    \node[TTnho] at (12,-0.45) {Viết số}; \node[TTnho] at (14.8,-0.45) {Đọc số};
-    \node[TTso] at (12,-2.7) {40}; \node[TTnho,font=\large] at (14.8,-2.7) {Bốn chục};
+    \node[TTnho,font=\bfseries\large] at (12,-0.45) {Viết số}; \node[TTnho,font=\bfseries\large] at (14.8,-0.45) {Đọc số};
+    \node[TTso] at (12,-2.7) {40}; \node[TTnho,font=\Large] at (14.8,-2.7) {Bốn chục};
     \foreach \i in {0,...,3}{\begin{scope}[shift={(0.55+2.6*\i,-3.3)},scale=1.2]\TTkhaytrung\end{scope}}
     \foreach \i in {0,...,5}{\begin{scope}[shift={(1.35+1.66*\i,-7.6)},scale=1.55]\TThu\end{scope}}
     \foreach \i in {0,...,2}{\begin{scope}[shift={(2+3.5*\i,-10.8)},scale=1.35]\TTthaplon\end{scope}}
@@ -121,7 +122,6 @@
   \end{tikzpicture}}
   \loigiai{60 (Sáu chục); 30 (Ba chục); 90 (Chín chục); 20 (Hai chục).}
 \end{bt}
-\newpage
 
 %---------------- Bài 2 ----------------
 \begin{bt}
@@ -175,7 +175,6 @@
   \end{tikzpicture}}
   \loigiai{Cột 1: $<$, $=$, $>$. \quad Cột 2: $=$, $<$, $<$. \quad Cột 3: $=$, $>$, $>$.}
 \end{bt}
-\newpage
 
 %---------- Đoàn tàu: \TTtau{màu}{4 số} ----------
 \providecommand{\TTbanhxe}{}\renewcommand{\TTbanhxe}[2]{%
@@ -207,17 +206,15 @@
 %---------------- Bài 5 ----------------
 \begin{bt}
   Sắp xếp các số theo thứ tự từ \textbf{bé đến lớn}.
-  \TTve{\TTtau{TTxanh}{40,30,80,10}\\[34pt]\TTtau{TTla}{80,40,50,70}}
+  \TTve{\TTtau{TTxanh}{40,30,80,10}\\[14pt]\TTtau{TTla}{80,40,50,70}}
   \loigiai{a) 10, 30, 40, 80. \quad b) 40, 50, 70, 80.}
 \end{bt}
-\vspace{26pt}
 %---------------- Bài 6 ----------------
 \begin{bt}
   Sắp xếp các số theo thứ tự từ \textbf{lớn đến bé}.
-  \TTve{\TTtau{TTdo}{20,90,30,60}\\[34pt]\TTtau{TTtim}{40,100,10,50}}
+  \TTve{\TTtau{TTdo}{20,90,30,60}\\[14pt]\TTtau{TTtim}{40,100,10,50}}
   \loigiai{a) 90, 60, 30, 20. \quad b) 100, 50, 40, 10.}
 \end{bt}
-\newpage
 
 %---------------- Bài 7 ----------------
 \begin{bt}
@@ -271,7 +268,6 @@
   \end{tikzpicture}}
   \loigiai{30; 70; 20; 80; 50. \quad 40; 100; 60; 10; 90.}
 \end{bt}
-\newpage
 
 %---------------- Bài 9 ----------------
 \begin{bt}
@@ -304,7 +300,6 @@
   \end{tikzpicture}}
   \loigiai{$20+30=60-10=50$; \ $40-10=80-50=30$; \ $90-30=40+20=60$.}
 \end{bt}
-\newpage
 
 %---------- Cú mèo: \TTcu{màu}{màu bụng} ----------
 \providecommand{\TTcu}{}\renewcommand{\TTcu}[2]{%
@@ -370,9 +365,9 @@
   \end{tikzpicture}}
   \loigiai{Xét riêng từng cân: cân 1: hình tròn là 3; cân 2: hình tròn là 3; cân 3: hình vuông là 5; cân 4: hình tròn là 1.}
 \end{bt}
-\newpage
 
 % ================= BUỔI 2 =================
+\newpage
 \TTdatlaibai\renewcommand{\theHbt}{B2.\arabic{bt}}
 \hktuan{2}{01}
 \par\medskip
@@ -385,9 +380,9 @@
     \fill[TTvangnhat] (0,0) rectangle (16.6,-0.9);
     \foreach \y in {0,-0.9,-3.4,-5.9,-8.4,-12.6,-16.8}{\draw[TTcamdam,line width=0.8pt] (0,\y)--(16.6,\y);}
     \foreach \x in {0,7.6,9.3,11,12.7,16.6}{\draw[TTcamdam,line width=0.8pt] (\x,0)--(\x,-16.8);}
-    \foreach \x/\t in {8.45/Chục,10.15/Đơn vị,11.85/Viết số,14.65/Đọc số}{\node[TTnho] at (\x,-0.45) {\t};}
+    \foreach \x/\t in {8.45/Chục,10.15/Đơn vị,11.85/Viết số,14.65/Đọc số}{\node[TTnho,font=\bfseries\normalsize] at (\x,-0.45) {\t};}
     \foreach \x/\t in {8.45/2,10.15/1,11.85/21}{\node[TTso,text=TTdo] at (\x,-2.15) {\t};}
-    \node[TTnho,text=TTdo] at (14.65,-2.15) {Hai mươi mốt};
+    \node[TTnho,text=TTdo,font=\bfseries\large] at (14.65,-2.15) {Hai mươi mốt};
     % hàng 21
     \foreach \x in {2,3.4}{\begin{scope}[shift={(\x,-3.15)},scale=1.1]\TThu\end{scope}}
     \begin{scope}[shift={(5,-2.95)},scale=1.3]\TTbanhquy\end{scope}
@@ -406,7 +401,6 @@
   \end{tikzpicture}}
   \loigiai{24 (2 chục 4 đơn vị, hai mươi tư); 35 (ba mươi lăm); 52 (năm mươi hai); 74 (bảy mươi tư).}
 \end{bt}
-\newpage
 
 %---------- Trang trí ----------
 \providecommand{\TTtim}{}\renewcommand{\TTtim}[1]{\fill[#1] (0,-0.16) .. controls (-0.34,0.04) and (-0.16,0.3) .. (0,0.11) .. controls (0.16,0.3) and (0.34,0.04) .. (0,-0.16);}
@@ -478,7 +472,6 @@
   \end{tikzpicture}}
   \loigiai{Cột 1: $>$, $=$, $>$, $<$, $<$, $>$. \quad Cột 2: $>$, $>$, $=$, $<$, $<$, $>$. \quad Cột 3: $>$, $>$, $>$, $<$, $>$, $=$.}
 \end{bt}
-\newpage
 
 %---------- Đám mây kéo 4 toa hàng ----------
 \providecommand{\TTxehang}{}\renewcommand{\TTxehang}[2]{% #1 = màu, #2 = dãy số
@@ -501,17 +494,16 @@
 %---------------- Bài 4 (buổi 2) ----------------
 \begin{bt}
   Sắp xếp các số theo thứ tự từ \textbf{lớn đến bé}.
-  \TTve{\TTxehang{TTxanh}{8, 1, 4, 10}\\[22pt]\TTxehang{TTla}{13, 7, 12, 3}\\[22pt]\TTxehang{TTcam}{23, 27, 89, 17}}
+  \TTve{\TTxehang{TTxanh}{8, 1, 4, 10}\\[12pt]\TTxehang{TTla}{13, 7, 12, 3}\\[12pt]\TTxehang{TTcam}{23, 27, 89, 17}}
   \loigiai{10, 8, 4, 1. \quad 13, 12, 7, 3. \quad 89, 27, 23, 17.}
 \end{bt}
 \vspace{6pt}
 %---------------- Bài 5 (buổi 2) ----------------
 \begin{bt}
   Sắp xếp các số theo thứ tự từ \textbf{bé đến lớn}.
-  \TTve{\TTxehang{TTtim}{24, 57, 12, 3}\\[22pt]\TTxehang{TTdo}{36, 87, 45, 90}\\[22pt]\TTxehang{TThong}{45, 96, 18, 44}}
+  \TTve{\TTxehang{TTtim}{24, 57, 12, 3}\\[12pt]\TTxehang{TTdo}{36, 87, 45, 90}\\[12pt]\TTxehang{TThong}{45, 96, 18, 44}}
   \loigiai{3, 12, 24, 57. \quad 36, 45, 87, 90. \quad 18, 44, 45, 96.}
 \end{bt}
-\newpage
 
 %---------- Trang trí Tết ----------
 \providecommand{\TTquat}{}\renewcommand{\TTquat}[1]{%
@@ -556,12 +548,11 @@
   \end{tikzpicture}}
   \loigiai{23, 25; \ 77, 79; \ 11, 13; \ 90, 92; \ 58, 60; \ 44, 46; \ 66, 68; \ 82, 84; \ 98, 100.}
 \end{bt}
-\newpage
 
 %---------- Khung "... gồm ... chục và ... đơn vị" ----------
 \providecommand{\TTgom}{}\renewcommand{\TTgom}[2]{% #1 = tọa độ, #2 = nội dung
-  \draw[TTo] ([shift={(-3.75,-0.45)}]#1) rectangle ([shift={(3.75,0.45)}]#1);
-  \node[TTnho] at (#1) {#2};}
+  \draw[TTo] ([shift={(-4.05,-0.45)}]#1) rectangle ([shift={(4.05,0.45)}]#1);
+  \node[TTnho,font=\bfseries\large] at (#1) {#2};}
 \providecommand{\TTcham}{}\renewcommand{\TTcham}{\makebox[0.55cm]{\dotfill}}
 
 %---------------- Bài 7 (buổi 2) ----------------
@@ -599,7 +590,6 @@
   \end{tikzpicture}}
   \loigiai{Cột trái: S, Đ, S. \quad Cột phải: Đ, S, Đ.}
 \end{bt}
-\newpage
 
 %---------- Sơ đồ tách gộp: \TTtach{tọa độ}{tổng}{trái}{phải} ----------
 \providecommand{\TTtach}{}\renewcommand{\TTtach}[4]{%
@@ -625,11 +615,11 @@
     % canh cột: số hạng, dấu, số hạng, dấu =, kết quả (hàng đơn vị thẳng nhau)
     \foreach \sa/\dau/\sb/\kq [count=\k from 0] in {10/\TTcong/5/15,5/\TTcong/10/15,15/\TTtru/5/10,15/\TTtru/10/5}{%
       \begin{scope}[shift={(0,-0.1-0.55*\k)}]
-        \node[TTnho,anchor=base east] at (3.0,0) {\sa};
-        \node[TTnho,anchor=base] at (3.35,0) {\dau};
-        \node[TTnho,anchor=base east] at (4.25,0) {\sb};
-        \node[TTnho,anchor=base] at (4.65,0) {\TTbang};
-        \node[TTnho,anchor=base east] at (5.58,0) {\kq};
+        \node[TTnho,anchor=base east] at (2.9,0) {\sa};
+        \node[TTnho,anchor=base] at (3.25,0) {\dau};
+        \node[TTnho,anchor=base east] at (4.2,0) {\sb};
+        \node[TTnho,anchor=base] at (4.6,0) {\TTbang};
+        \node[TTnho,anchor=base east] at (5.68,0) {\kq};
       \end{scope}}
   \end{tikzpicture}}
   \loigiai{12 gồm 7 và 5; 48 gồm 40 và 8; 28 gồm 20 và 8; 7 gồm 4 và 3; 18 gồm 12 và 6. Mỗi sơ đồ viết 2 phép cộng và 2 phép trừ như mẫu.}
@@ -639,7 +629,7 @@
 \begin{bt}
   Hoàn thành bức tranh sau (nối các số theo thứ tự từ 1 đến 40).
   % Tọa độ lấy theo tranh gốc (đơn vị: điểm ảnh), trục y hướng xuống
-  \TTve{\begin{tikzpicture}[x=0.0183cm,y=-0.0183cm]
+  \TTve[0.85]{\begin{tikzpicture}[x=0.0183cm,y=-0.0183cm]
     % --- sừng ---
     \foreach \p in {%
       {(287,1122) .. controls (283,1075) and (300,1030) .. (335,1012) .. controls (338,1050) and (330,1095) .. (327,1122) -- cycle},%
@@ -707,5 +697,5 @@
 \begin{center}
   \faGg\faGg\quad Hết \quad\faGg\faGg
 \end{center}
-\endgroup
+\newpage\endgroup
 \end{document}
