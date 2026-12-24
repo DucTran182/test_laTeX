@@ -45,6 +45,16 @@
   \end{center}
   {\color{black}\bfseries\fontfamily{qag}\selectfont\noindent Họ và tên:\dotfill Lớp:\dotfill Ngày:\dotfill\par}\medskip}
 
+%---------- Bóng bay mang số: \TTbong{màu}{số} ----------
+\providecommand{\TTbong}{}\renewcommand{\TTbong}[2]{%
+  \draw[TTmuc!60,line width=0.7pt] (0,-0.92) .. controls (0.2,-1.3) and (-0.2,-1.55) .. (0.05,-1.9);
+  \draw[#1!80!black,line width=1pt,fill=#1!35] (0,0) ellipse (0.72 and 0.85);
+  \fill[#1!70] (-0.12,-0.98)--(0,-0.83)--(0.12,-0.98)--cycle;
+  \fill[white,opacity=0.8] (-0.36,0.38) ellipse (0.1 and 0.18);
+  \node[TTso] at (0,0) {#2};}
+% Hai dòng để học sinh viết bài giải
+\providecommand{\TTbaigiai}{}\renewcommand{\TTbaigiai}{\par\smallskip\noindent Phép tính: \dotfill\par\bigskip\noindent Trả lời: \dotfill\par\smallskip}
+
 %=================== HÌNH DÙNG CHUNG ===================
 % Đám mây: tâm (0,0), rộng khoảng 3,2cm; #1 = kiểu nét
 \providecommand{\TTmay}{}\renewcommand{\TTmay}[1]{%
@@ -102,6 +112,7 @@
 
 % ================= BUỔI 1 =================
 \hktuan{2}{01}
+\renewcommand{\lop}{B}
 \par\medskip
 \TTtieude{ÔN TẬP CÁC SỐ TRÒN CHỤC}
 
@@ -123,6 +134,30 @@
   \loigiai{60 (Sáu chục); 30 (Ba chục); 90 (Chín chục); 20 (Hai chục).}
 \end{bt}
 
+\begin{bt}
+  Điền số còn thiếu vào chỗ trống.
+  \TTve{\begin{tikzpicture}
+    \foreach \d/\day in {0/{10,20,,,50,,,80,,},1/{100,,80,,,,40,30,,}}{%
+      \foreach \s [count=\k from 0] in \day{%
+        \begin{scope}[shift={(1.65*\k,-2.25*\d)}]
+          \draw[TTtim,line width=1pt,fill=white] (-0.68,0) rectangle (0.68,0.85);
+          \draw[TTtim,line width=1pt,fill=TTtimnhat] (-0.82,0.78)--(0,1.45)--(0.82,0.78)--cycle;
+          \node[TTso] at (0,0.4) {\s};
+        \end{scope}}}
+  \end{tikzpicture}}
+  \loigiai{Hàng trên: 30, 40, 60, 70, 90, 100. \quad Hàng dưới: 90, 70, 60, 50, 20, 10.}
+\end{bt}
+%---------------- Bổ sung: đọc, viết số ----------------
+\begin{bt}
+  Viết số hoặc cách đọc số vào chỗ chấm.
+  \par\smallskip
+  {\renewcommand{\arraystretch}{1.5}\noindent
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    Ba mươi: \makebox[2cm]{\dotfill} & 70: \makebox[2.8cm]{\dotfill} & Chín mươi: \makebox[2cm]{\dotfill}\\
+    50: \makebox[2.8cm]{\dotfill} & Tám mươi: \makebox[2cm]{\dotfill} & 100: \makebox[2.8cm]{\dotfill}
+  \end{tabular*}}
+  \loigiai{30; bảy mươi; 90; năm mươi; 80; một trăm.}
+\end{bt}
 %---------------- Bài 2 ----------------
 \begin{bt}
   Tô màu các số tròn chục.
@@ -144,20 +179,6 @@
 \end{bt}
 
 %---------------- Bài 3 ----------------
-\begin{bt}
-  Điền số còn thiếu vào chỗ trống.
-  \TTve{\begin{tikzpicture}
-    \foreach \d/\day in {0/{10,20,,,50,,,80,,},1/{100,,80,,,,40,30,,}}{%
-      \foreach \s [count=\k from 0] in \day{%
-        \begin{scope}[shift={(1.65*\k,-2.25*\d)}]
-          \draw[TTtim,line width=1pt,fill=white] (-0.68,0) rectangle (0.68,0.85);
-          \draw[TTtim,line width=1pt,fill=TTtimnhat] (-0.82,0.78)--(0,1.45)--(0.82,0.78)--cycle;
-          \node[TTso] at (0,0.4) {\s};
-        \end{scope}}}
-  \end{tikzpicture}}
-  \loigiai{Hàng trên: 30, 40, 60, 70, 90, 100. \quad Hàng dưới: 90, 70, 60, 50, 20, 10.}
-\end{bt}
-
 %---------------- Bài 4 ----------------
 \begin{bt}
   Điền dấu $>$, $<$, $=$.
@@ -208,6 +229,16 @@
   Sắp xếp các số theo thứ tự từ \textbf{bé đến lớn}.
   \TTve{\TTtau{TTxanh}{40,30,80,10}\\[14pt]\TTtau{TTla}{80,40,50,70}}
   \loigiai{a) 10, 30, 40, 80. \quad b) 40, 50, 70, 80.}
+\end{bt}
+%---------------- Bổ sung: số lớn nhất, bé nhất ----------------
+\begin{bt}
+  Khoanh tròn số lớn nhất, gạch chéo số bé nhất trong mỗi chùm bóng.
+  \TTve{\begin{tikzpicture}
+    \foreach \x/\m/\n in {0/TTdo/30,1.7/TTvang/70,3.4/TTla/10,5.1/TTxanh/50,9/TTtim/80,10.7/TTcam/20,12.4/TThong/90,14.1/TTla/60}{%
+      \begin{scope}[shift={(\x,0)}]\TTbong{\m}{\n}\end{scope}}
+    \draw[gray!45,line width=1.4pt] (7.05,0.9)--(7.05,-1.8);
+  \end{tikzpicture}}
+  \loigiai{Chùm 1: lớn nhất 70, bé nhất 10. Chùm 2: lớn nhất 90, bé nhất 20.}
 \end{bt}
 %---------------- Bài 6 ----------------
 \begin{bt}
@@ -269,6 +300,18 @@
   \loigiai{30; 70; 20; 80; 50. \quad 40; 100; 60; 10; 90.}
 \end{bt}
 
+%---------------- Bổ sung: chuỗi phép tính ----------------
+\begin{bt}
+  Điền số thích hợp vào ô trống.
+  \TTve{\begin{tikzpicture}
+    \draw[TTo] (-0.65,-0.55) rectangle (0.65,0.55); \node[TTso] at (0,0) {10};
+    \foreach \i/\t in {1/{\TTcong\ 20},2/{\TTcong\ 40},3/{\TTtru\ 30},4/{\TTcong\ 50}}{%
+      \draw[-{Latex[length=3mm]},TTcamdam,line width=1.3pt] (3.6*\i-2.85,0)--(3.6*\i-0.75,0);
+      \node[TTnho] at (3.6*\i-1.8,0.4) {\t};
+      \draw[TTo] (3.6*\i-0.65,-0.55) rectangle (3.6*\i+0.65,0.55);}
+  \end{tikzpicture}}
+  \loigiai{30; 70; 40; 90.}
+\end{bt}
 %---------------- Bài 9 ----------------
 \begin{bt}
   Điền số còn thiếu vào ô trống để hoàn thành các phép tính sau.
@@ -366,6 +409,84 @@
   \loigiai{Xét riêng từng cân: cân 1: hình tròn là 3; cân 2: hình tròn là 3; cân 3: hình vuông là 5; cân 4: hình tròn là 1.}
 \end{bt}
 
+\begin{bt}
+  Hoàn thành bức tranh sau (nối các số theo thứ tự từ 1 đến 40).
+  % Tọa độ lấy theo tranh gốc (đơn vị: điểm ảnh), trục y hướng xuống
+  \TTve[0.85]{\begin{tikzpicture}[x=0.0183cm,y=-0.0183cm]
+    % --- sừng ---
+    \foreach \p in {%
+      {(287,1122) .. controls (283,1075) and (300,1030) .. (335,1012) .. controls (338,1050) and (330,1095) .. (327,1122) -- cycle},%
+      {(357,927) .. controls (390,955) and (404,995) .. (401,1036) .. controls (392,1042) and (384,1040) .. (374,1036) .. controls (378,995) and (370,955) .. (357,927) -- cycle},%
+      {(440,901) .. controls (470,940) and (488,990) .. (487,1043) .. controls (475,1052) and (462,1050) .. (452,1040) .. controls (458,990) and (450,940) .. (440,901) -- cycle}}{%
+      \draw[TTmuc,line width=1.6pt,fill=TTvangnhat] \p;}
+    % --- đốm lưng ---
+    \foreach \x/\y/\rx/\ry/\g in {750/1115/32/22/25,708/1160/45/28/28,791/1169/25/17/40,772/1200/19/12/40,815/1223/11/7/50}{%
+      \draw[TTmuc,line width=1pt,fill=TTlanhat,rotate around={\g:(\x,\y)}] (\x,\y) ellipse [x radius=\rx,y radius=\ry];}
+    \draw[TTmuc,line width=1pt] (680,1058) .. controls (725,1065) and (720,1100) .. (680,1100);
+    % --- mắt ---
+    \draw[TTmuc,line width=1.6pt,fill=white] (345,1160) ellipse [x radius=21,y radius=36];
+    \fill[TTmuc] (342,1162) ellipse [x radius=9,y radius=17];
+    \draw[TTmuc,line width=1.2pt] (325,1185) .. controls (335,1203) and (355,1200) .. (365,1190);
+    \fill[TTmuc] (374,1102) ellipse [x radius=10,y radius=16] (421,1108) ellipse [x radius=10,y radius=19];
+    \draw[TTmuc,line width=1.2pt] (362,1074) .. controls (370,1065) and (380,1064) .. (388,1068) (405,1069) .. controls (418,1063) and (428,1068) .. (434,1080);
+    % --- các nét đã vẽ sẵn ---
+    \draw[TTmuc,line width=1.9pt]
+      (236,1154) .. controls (225,1125) and (250,1105) .. (268,1112)
+      (272,1122) .. controls (310,1100) and (370,1115) .. (410,1163)
+      (330,1274) .. controls (390,1285) and (445,1260) .. (450,1200) (425,1197) .. controls (440,1192) and (455,1198) .. (456,1208)
+      (401,1024) .. controls (415,1018) and (435,1018) .. (452,1024)
+      (487,1043) .. controls (515,1070) and (528,1150) .. (527,1195) .. controls (525,1250) and (500,1275) .. (463,1303)
+      (520,1245) .. controls (580,1210) and (660,1190) .. (674,1130) .. controls (682,1095) and (676,1065) .. (676,1043)
+      (248,1026) .. controls (240,1035) and (250,1055) .. (258,1063) (248,1026)--(260,1025)
+      (300,953) .. controls (295,920) and (310,915) .. (321,925)
+      (395,877) .. controls (400,840) and (415,845) .. (426,862)
+      (567,875) .. controls (567,840) and (550,845) .. (540,857)
+      (652,953) .. controls (690,945) and (685,975) .. (668,992);
+    \draw[TTmuc,line width=1pt]
+      (270,1052)--(292,1083) (323,955) .. controls (340,985) and (350,1015) .. (352,1040)
+      (408,890) .. controls (405,930) and (418,975) .. (420,1003) (542,885) .. controls (520,930) and (515,985) .. (498,1028)
+      (640,995) .. controls (600,1020) and (560,1055) .. (530,1090)
+      (548,1200) .. controls (575,1180) and (625,1165) .. (655,1150)
+      (503,1268) .. controls (515,1290) and (520,1300) .. (527,1300) (480,1305)--(512,1280);
+    % --- chân, đuôi ---
+    \draw[TTmuc,line width=1.9pt]
+      (474,1322) .. controls (495,1340) and (510,1350) .. (525,1352) .. controls (515,1375) and (505,1395) .. (504,1412)
+      (520,1285) .. controls (510,1310) and (518,1340) .. (527,1358)
+      (592,1272) .. controls (630,1290) and (628,1370) .. (629,1412)
+      (700,1233) .. controls (650,1255) and (640,1310) .. (660,1355) .. controls (672,1380) and (690,1385) .. (681,1419)
+      (773,1291) .. controls (800,1315) and (808,1350) .. (811,1381)
+      (796,1290) .. controls (805,1310) and (800,1320) .. (808,1330);
+    \draw[TTmuc,line width=1.3pt] (811,1358) .. controls (860,1345) and (915,1330) .. (942,1292)
+      (635,1383)--(682,1390) (527,1355) .. controls (545,1368) and (560,1365) .. (570,1366)
+      (675,1325) .. controls (690,1318) and (705,1322) .. (715,1328) (678,1335) .. controls (690,1340) and (702,1338) .. (712,1334);
+    % --- cỏ dưới chân ---
+    \draw[TTladam,line width=1.3pt]
+      (464,1396) .. controls (470,1355) and (490,1355) .. (496,1385) .. controls (500,1370) and (505,1372) .. (508,1385)
+      (508,1418) .. controls (520,1385) and (540,1385) .. (543,1430) .. controls (550,1390) and (570,1390) .. (575,1432) .. controls (580,1400) and (598,1400) .. (602,1436)
+      (685,1420) .. controls (695,1388) and (715,1388) .. (718,1430) .. controls (728,1390) and (752,1390) .. (752,1436) .. controls (757,1400) and (775,1405) .. (780,1434);
+    % --- chấm số: tọa độ / số / vị trí nhãn ---
+    \foreach \x/\y/\n/\v in {236/1154/1/left,215/1220/2/left,239/1274/3/below left,287/1302/4/below,330/1274/5/below,374/1302/6/below,421/1314/7/below,
+      463/1303/8/above left,474/1322/9/left,462/1357/10/left,459/1400/11/left,504/1412/12/below left,507/1432/13/below,555/1444/14/below,621/1431/15/below,
+      629/1412/16/left,681/1419/17/below left,685/1437/18/below,745/1445/19/below,809/1432/20/below right,811/1381/21/below right,877/1359/22/below,
+      920/1328/23/below right,945/1278/24/above right,907/1280/25/above,865/1263/26/above right,843/1208/27/above right,821/1152/28/above right,
+      790/1104/29/above right,740/1063/30/above,676/1043/31/above right,657/975/32/left,621/916/33/above right,567/875/34/above right,
+      480/858/35/above,395/877/36/above left,338/916/37/above left,283/985/38/above left,258/1063/39/left,282/1102/40/left}{%
+      \fill[TTdo] (\x,\y) circle[radius=6.5];
+      \node[\v=1.5pt,inner sep=0pt,font=\bfseries\footnotesize,text=TTmuc] at (\x,\y) {\n};}
+  \end{tikzpicture}}
+  \loigiai{Nối lần lượt $1 \to 2 \to 3 \to \dots \to 40$ để được chú khủng long ba sừng.}
+\end{bt}
+%---------------- Bổ sung: toán có lời văn ----------------
+\begin{bt}
+  Lan có 30 nhãn vở, mẹ cho Lan thêm 20 nhãn vở. Hỏi Lan có tất cả bao nhiêu nhãn vở?
+  \TTbaigiai
+  \loigiai{$30+20=50$. Lan có tất cả 50 nhãn vở.}
+\end{bt}
+\begin{bt}
+  Trên cây có 80 quả cam, bố hái xuống 30 quả. Hỏi trên cây còn lại bao nhiêu quả cam?
+  \TTbaigiai
+  \loigiai{$80-30=50$. Trên cây còn lại 50 quả cam.}
+\end{bt}
 % ================= BUỔI 2 =================
 \newpage
 \TTdatlaibai\renewcommand{\theHbt}{B2.\arabic{bt}}
@@ -549,6 +670,31 @@
   \loigiai{23, 25; \ 77, 79; \ 11, 13; \ 90, 92; \ 58, 60; \ 44, 46; \ 66, 68; \ 82, 84; \ 98, 100.}
 \end{bt}
 
+%---------------- Bổ sung: cấu tạo số ----------------
+\begin{bt}
+  Viết số thích hợp vào chỗ chấm.
+  \par\smallskip
+  {\renewcommand{\arraystretch}{1.6}\noindent
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+    Số gồm 6 chục và 3 đơn vị là \makebox[2cm]{\dotfill} & Số gồm 4 chục và 8 đơn vị là \makebox[2cm]{\dotfill}\\
+    Số gồm 9 chục và 0 đơn vị là \makebox[2cm]{\dotfill} & Số gồm 7 đơn vị và 5 chục là \makebox[2cm]{\dotfill}
+  \end{tabular*}}
+  \loigiai{63; 48; 90; 57.}
+\end{bt}
+\begin{bt}
+  Tô màu quả bóng ghi số lớn nhất, khoanh tròn quả bóng ghi số bé nhất.
+  \TTve{\begin{tikzpicture}
+    \foreach \x/\m/\n in {0/TTdo/45,1.7/TTvang/54,3.4/TTla/34,5.1/TTxanh/43,9/TTtim/67,10.7/TTcam/76,12.4/TThong/66,14.1/TTla/77}{%
+      \begin{scope}[shift={(\x,0)}]\TTbong{\m}{\n}\end{scope}}
+    \draw[gray!45,line width=1.4pt] (7.05,0.9)--(7.05,-1.8);
+  \end{tikzpicture}}
+  \loigiai{Chùm 1: lớn nhất 54, bé nhất 34. Chùm 2: lớn nhất 77, bé nhất 66.}
+\end{bt}
+\begin{bt}
+  Nam có 25 viên bi, An cho Nam thêm 4 viên bi. Hỏi Nam có tất cả bao nhiêu viên bi?
+  \TTbaigiai
+  \loigiai{$25+4=29$. Nam có tất cả 29 viên bi.}
+\end{bt}
 %---------- Khung "... gồm ... chục và ... đơn vị" ----------
 \providecommand{\TTgom}{}\renewcommand{\TTgom}[2]{% #1 = tọa độ, #2 = nội dung
   \draw[TTo] ([shift={(-4.05,-0.45)}]#1) rectangle ([shift={(4.05,0.45)}]#1);
@@ -626,73 +772,6 @@
 \end{bt}
 
 %---------------- Bài 10 (buổi 2) ----------------
-\begin{bt}
-  Hoàn thành bức tranh sau (nối các số theo thứ tự từ 1 đến 40).
-  % Tọa độ lấy theo tranh gốc (đơn vị: điểm ảnh), trục y hướng xuống
-  \TTve[0.85]{\begin{tikzpicture}[x=0.0183cm,y=-0.0183cm]
-    % --- sừng ---
-    \foreach \p in {%
-      {(287,1122) .. controls (283,1075) and (300,1030) .. (335,1012) .. controls (338,1050) and (330,1095) .. (327,1122) -- cycle},%
-      {(357,927) .. controls (390,955) and (404,995) .. (401,1036) .. controls (392,1042) and (384,1040) .. (374,1036) .. controls (378,995) and (370,955) .. (357,927) -- cycle},%
-      {(440,901) .. controls (470,940) and (488,990) .. (487,1043) .. controls (475,1052) and (462,1050) .. (452,1040) .. controls (458,990) and (450,940) .. (440,901) -- cycle}}{%
-      \draw[TTmuc,line width=1.6pt,fill=TTvangnhat] \p;}
-    % --- đốm lưng ---
-    \foreach \x/\y/\rx/\ry/\g in {750/1115/32/22/25,708/1160/45/28/28,791/1169/25/17/40,772/1200/19/12/40,815/1223/11/7/50}{%
-      \draw[TTmuc,line width=1pt,fill=TTlanhat,rotate around={\g:(\x,\y)}] (\x,\y) ellipse [x radius=\rx,y radius=\ry];}
-    \draw[TTmuc,line width=1pt] (680,1058) .. controls (725,1065) and (720,1100) .. (680,1100);
-    % --- mắt ---
-    \draw[TTmuc,line width=1.6pt,fill=white] (345,1160) ellipse [x radius=21,y radius=36];
-    \fill[TTmuc] (342,1162) ellipse [x radius=9,y radius=17];
-    \draw[TTmuc,line width=1.2pt] (325,1185) .. controls (335,1203) and (355,1200) .. (365,1190);
-    \fill[TTmuc] (374,1102) ellipse [x radius=10,y radius=16] (421,1108) ellipse [x radius=10,y radius=19];
-    \draw[TTmuc,line width=1.2pt] (362,1074) .. controls (370,1065) and (380,1064) .. (388,1068) (405,1069) .. controls (418,1063) and (428,1068) .. (434,1080);
-    % --- các nét đã vẽ sẵn ---
-    \draw[TTmuc,line width=1.9pt]
-      (236,1154) .. controls (225,1125) and (250,1105) .. (268,1112)
-      (272,1122) .. controls (310,1100) and (370,1115) .. (410,1163)
-      (330,1274) .. controls (390,1285) and (445,1260) .. (450,1200) (425,1197) .. controls (440,1192) and (455,1198) .. (456,1208)
-      (401,1024) .. controls (415,1018) and (435,1018) .. (452,1024)
-      (487,1043) .. controls (515,1070) and (528,1150) .. (527,1195) .. controls (525,1250) and (500,1275) .. (463,1303)
-      (520,1245) .. controls (580,1210) and (660,1190) .. (674,1130) .. controls (682,1095) and (676,1065) .. (676,1043)
-      (248,1026) .. controls (240,1035) and (250,1055) .. (258,1063) (248,1026)--(260,1025)
-      (300,953) .. controls (295,920) and (310,915) .. (321,925)
-      (395,877) .. controls (400,840) and (415,845) .. (426,862)
-      (567,875) .. controls (567,840) and (550,845) .. (540,857)
-      (652,953) .. controls (690,945) and (685,975) .. (668,992);
-    \draw[TTmuc,line width=1pt]
-      (270,1052)--(292,1083) (323,955) .. controls (340,985) and (350,1015) .. (352,1040)
-      (408,890) .. controls (405,930) and (418,975) .. (420,1003) (542,885) .. controls (520,930) and (515,985) .. (498,1028)
-      (640,995) .. controls (600,1020) and (560,1055) .. (530,1090)
-      (548,1200) .. controls (575,1180) and (625,1165) .. (655,1150)
-      (503,1268) .. controls (515,1290) and (520,1300) .. (527,1300) (480,1305)--(512,1280);
-    % --- chân, đuôi ---
-    \draw[TTmuc,line width=1.9pt]
-      (474,1322) .. controls (495,1340) and (510,1350) .. (525,1352) .. controls (515,1375) and (505,1395) .. (504,1412)
-      (520,1285) .. controls (510,1310) and (518,1340) .. (527,1358)
-      (592,1272) .. controls (630,1290) and (628,1370) .. (629,1412)
-      (700,1233) .. controls (650,1255) and (640,1310) .. (660,1355) .. controls (672,1380) and (690,1385) .. (681,1419)
-      (773,1291) .. controls (800,1315) and (808,1350) .. (811,1381)
-      (796,1290) .. controls (805,1310) and (800,1320) .. (808,1330);
-    \draw[TTmuc,line width=1.3pt] (811,1358) .. controls (860,1345) and (915,1330) .. (942,1292)
-      (635,1383)--(682,1390) (527,1355) .. controls (545,1368) and (560,1365) .. (570,1366)
-      (675,1325) .. controls (690,1318) and (705,1322) .. (715,1328) (678,1335) .. controls (690,1340) and (702,1338) .. (712,1334);
-    % --- cỏ dưới chân ---
-    \draw[TTladam,line width=1.3pt]
-      (464,1396) .. controls (470,1355) and (490,1355) .. (496,1385) .. controls (500,1370) and (505,1372) .. (508,1385)
-      (508,1418) .. controls (520,1385) and (540,1385) .. (543,1430) .. controls (550,1390) and (570,1390) .. (575,1432) .. controls (580,1400) and (598,1400) .. (602,1436)
-      (685,1420) .. controls (695,1388) and (715,1388) .. (718,1430) .. controls (728,1390) and (752,1390) .. (752,1436) .. controls (757,1400) and (775,1405) .. (780,1434);
-    % --- chấm số: tọa độ / số / vị trí nhãn ---
-    \foreach \x/\y/\n/\v in {236/1154/1/left,215/1220/2/left,239/1274/3/below left,287/1302/4/below,330/1274/5/below,374/1302/6/below,421/1314/7/below,
-      463/1303/8/above left,474/1322/9/left,462/1357/10/left,459/1400/11/left,504/1412/12/below left,507/1432/13/below,555/1444/14/below,621/1431/15/below,
-      629/1412/16/left,681/1419/17/below left,685/1437/18/below,745/1445/19/below,809/1432/20/below right,811/1381/21/below right,877/1359/22/below,
-      920/1328/23/below right,945/1278/24/above right,907/1280/25/above,865/1263/26/above right,843/1208/27/above right,821/1152/28/above right,
-      790/1104/29/above right,740/1063/30/above,676/1043/31/above right,657/975/32/left,621/916/33/above right,567/875/34/above right,
-      480/858/35/above,395/877/36/above left,338/916/37/above left,283/985/38/above left,258/1063/39/left,282/1102/40/left}{%
-      \fill[TTdo] (\x,\y) circle[radius=6.5];
-      \node[\v=1.5pt,inner sep=0pt,font=\bfseries\footnotesize,text=TTmuc] at (\x,\y) {\n};}
-  \end{tikzpicture}}
-  \loigiai{Nối lần lượt $1 \to 2 \to 3 \to \dots \to 40$ để được chú khủng long ba sừng.}
-\end{bt}
 
 \begin{center}
   \faGg\faGg\quad Hết \quad\faGg\faGg
