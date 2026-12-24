@@ -34,7 +34,9 @@ Mục tiêu: vẽ đẹp ngay lần đầu, cô không phải nhắc lại.
 - [ ] Không chi tiết nào bị đè, lem, cụt; không lỗi biên dịch (`grep '^!'` trong log trả về rỗng).
 - [ ] Các hình trong cùng bài đồng nhất kích thước, nét, màu viền.
 
-## Giữ file phiếu ngắn gọn
+## Trình bày file phiếu
 
-- Phiếu nhiều hình: để mọi định nghĩa (màu, hình, nét chữ dò, mê cung) trong `Hinh_<cấp>_Tuan_XX.tex` cùng thư mục; file phiếu chỉ giữ đề bài và nạp bằng `\input{\subfix{Hinh_<cấp>_Tuan_XX.tex}}` sau `\begin{document}`.
-- Không để khối toạ độ dài trong phần đề; nối các đoạn thẳng hàng, rút gọn đường viền dò, bỏ lệnh không dùng.
+- **Mặc định một file `.tex` duy nhất** (chỉ tách file hình khi cô yêu cầu).
+- Sau `\begin{document}`: phần A là định nghĩa (màu gom một chỗ, lệnh chia mục theo môn và bài, dữ liệu nét chữ để cuối); phần B là đề bài, mỗi bài có dòng `%---------- MÔN - Bài n ----------`.
+- Toán và Tiếng Việt dùng chung một lệnh tiêu đề.
+- Nối các đoạn thẳng hàng, rút gọn đường viền dò, bỏ lệnh và màu không dùng.
