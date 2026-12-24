@@ -23,6 +23,7 @@ Mục tiêu: vẽ đẹp ngay lần đầu, cô không phải nhắc lại.
 
 - **Bàn tay đếm số:** dùng `\PKtay{k}`. Các ngón phải tách nhau, đếm được ngay; ngón gập và ngón cái nhìn khác ngón giơ.
 - **Ô ly tập viết:** dùng `\PKtapviet`, nét chữ và chấm tô theo mẫu (`\PKchuL`, `\PKmoL`...). Chữ chưa có trong thư viện thì dò nét từ ảnh trong PDF mẫu (`pdfimages`, lấy đường đồng mức), không vẽ tay.
+- Trong phiếu PRE1, cô viết "chữ L, B" để chỉ chữ **l, b thường** như mẫu. "Có chấm sẵn" là mọi dòng đều có chữ chấm để đồ; không tự vẽ chữ hoa khi chưa có mẫu.
 - **Mê cung:** sinh bằng mã (cây khung) để chắc chắn có đường đi.
 
 ## Bảng kiểm trước khi gửi
