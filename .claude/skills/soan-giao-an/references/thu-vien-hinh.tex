@@ -276,10 +276,12 @@
   \draw[PKcam,line width=1.8pt] (-0.25,-0.92)--(-0.25,-1.1) (0.25,-0.92)--(0.25,-1.1);}
 \providecommand{\PKcotcu}{}\renewcommand{\PKcotcu}[4]{% x, màu thẻ, màu cú, danh sách phép tính
   \begin{scope}[shift={(#1,0)}]
-    \fill[#2,rounded corners=14pt] (-1.95,-9.5) rectangle (1.95,0);
-    \draw[TTmuc,dotted,line width=1.2pt,rounded corners=14pt] (-1.95,-9.5) rectangle (1.95,0);
+    \fill[#2,rounded corners=14pt] (-2.15,-9.5) rectangle (2.15,0);
+    \draw[TTmuc,dotted,line width=1.2pt,rounded corners=14pt] (-2.15,-9.5) rectangle (2.15,0);
     \begin{scope}[shift={(0,0.15)}]\PKcu{#3}{#3!35}\end{scope}
-    \foreach \pt [count=\k] in {#4}{\node[PKso,anchor=west] at (-1.65,-0.5-0.95*\k) {\pt\,\makebox[1.3cm]{\hrulefill}};}
+    % dòng trả lời luôn dừng trong thẻ (mép phải x=1.85), không phụ thuộc cỡ chữ
+    \foreach \pt [count=\k] in {#4}{\node[PKso,anchor=west] (pt) at (-1.85,-0.5-0.95*\k) {\pt};
+      \draw[TTmuc,line width=0.5pt] ([xshift=3pt]pt.base east) -- (1.85,0 |- pt.base);}
   \end{scope}}
 \providecommand{\PKkemque}{}\renewcommand{\PKkemque}[5]{% x, y, số trên, dấu, số dưới
   \begin{scope}[shift={(#1,#2)}]
