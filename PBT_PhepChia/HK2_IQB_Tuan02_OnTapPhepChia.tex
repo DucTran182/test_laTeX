@@ -1,140 +1,130 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
 \begingroup\raggedbottom% raggedbottom: không giãn khoảng trống giữa các bài khi sang trang (chỉ trong file này)
-% Mọi lệnh \PC..., màu pc..., kiểu vẽ dưới đây chỉ có hiệu lực trong file này,
+% Mọi lệnh \PK..., màu pk..., kiểu vẽ dưới đây chỉ có hiệu lực trong file này,
 % nên dùng chung main với file của người khác không bị trùng tên hay lỗi.
 %=====================================================================
 % TĐ_PBT_IQB_HK1_Tuan15_16_PhepChia -- Buổi 3, Buổi 4
 % Phiếu bài tập Phát triển tư duy cấp độ B, chủ đề PHÉP CHIA
 % Soạn theo bài mẫu (\hktuan, bt, tiêu đề mauchinh). Chạy với main.tex, không sửa main.
 % Chỉ dùng gói và thư viện TikZ mà main.tex đã nạp (không \usetikzlibrary thêm).
-% Hình nhỏ dùng twemoji của main; chữ số trong hình viết trong $...$. Mọi lệnh có tiền tố \PC.
+% Hình nhỏ dùng twemoji của main; chữ số trong hình viết trong $...$. Mọi lệnh có tiền tố PK.
 %=====================================================================
-% \PCdef\lenh[số tham số]{...}: định nghĩa lại an toàn (không đụng lệnh của main)
-\providecommand{\PCdef}[1]{\providecommand#1{}\renewcommand#1}
 
 %==================== DÀN TRANG ====================
 \makeatletter
-\PCdef\PCdatlaibai{\@ifundefined{c@bt}{}{\setcounter{bt}{0}}}
+\providecommand{\PKdatlaibai}{}\renewcommand{\PKdatlaibai}{\@ifundefined{c@bt}{}{\setcounter{bt}{0}}}
 \makeatother
-% Tiêu đề mỗi buổi: \PCtieude{học kì}{tuần}{buổi}
-\PCdef\PCtieude[3]{%
-  \hktuan{#1}{#2}
-  \begin{center}
-    {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B\\[3pt] CHỦ ĐỀ: PHÉP CHIA (BUỔI #3)}
-  \end{center}
-  {\color{black}\bfseries\fontfamily{qag}\selectfont Họ và tên:\dotfill.\dotfill.\dotfill Lớp:\dotfill\par}
-  \vspace{6pt}}
-\PCdef\PChinh[1]{\par\nopagebreak\vspace{4pt}\nopagebreak{\centering#1\par}\vspace{2pt}}
-\PCdef\PCgach[1][1cm]{\fbox{\rule{0pt}{.5cm}\hspace{#1}}}
-\PCdef\PCcham{\ldots\ldots}
+\providecommand{\PKhinh}{}\renewcommand{\PKhinh}[1]{\par\nopagebreak\vspace{4pt}\nopagebreak{\centering#1\par}\vspace{2pt}}
+\providecommand{\PKgach}{}\renewcommand{\PKgach}[1][1cm]{\fbox{\rule{0pt}{.5cm}\hspace{#1}}}
+\providecommand{\PKcham}{}\renewcommand{\PKcham}{\ldots\ldots}
 % Phần trả lời toán lời văn (kiểu vở bài tập)
-\PCdef\PCtraloi{\par\nopagebreak\medskip
-  \noindent Phép chia: \PCgach[.8cm] $:$ \PCgach[.8cm] $=$ \PCgach[.8cm]\par\nopagebreak\medskip
+\providecommand{\PKtraloi}{}\renewcommand{\PKtraloi}{\par\nopagebreak\medskip
+  \noindent Phép chia: \PKgach[.8cm] $:$ \PKgach[.8cm] $=$ \PKgach[.8cm]\par\nopagebreak\medskip
   \noindent Đáp số: \makebox[6cm]{\dotfill}\par\smallskip}
 
 %==================== MÀU ====================
-\definecolor{pcDo}{RGB}{226,62,58}      \definecolor{pcDoDam}{RGB}{165,30,38}
-\definecolor{pcCam}{RGB}{247,148,52}    \definecolor{pcVang}{RGB}{255,206,60}
-\definecolor{pcLa}{RGB}{88,172,78}      \definecolor{pcLaDam}{RGB}{40,112,56}
-\definecolor{pcLaNhat}{RGB}{176,220,130}
-\definecolor{pcXanh}{RGB}{58,132,212}   \definecolor{pcXanhNhat}{RGB}{196,222,247}
-\definecolor{pcNau}{RGB}{152,98,58}     \definecolor{pcNauNhat}{RGB}{222,180,130}
-\definecolor{pcTim}{RGB}{128,92,178}    \definecolor{pcXamTim}{RGB}{190,190,232}
-\definecolor{pcVien}{RGB}{72,62,58}
+\definecolor{pkDo}{RGB}{226,62,58}      \definecolor{pkDoDam}{RGB}{165,30,38}
+\definecolor{pkCam}{RGB}{247,148,52}    \definecolor{pkVang}{RGB}{255,206,60}
+\definecolor{pkLa}{RGB}{88,172,78}      \definecolor{pkLaDam}{RGB}{40,112,56}
+\definecolor{pkLaNhat}{RGB}{176,220,130}
+\definecolor{pkXanh}{RGB}{58,132,212}   \definecolor{pkXanhNhat}{RGB}{196,222,247}
+\definecolor{pkNau}{RGB}{152,98,58}     \definecolor{pkNauNhat}{RGB}{222,180,130}
+\definecolor{pkTim}{RGB}{128,92,178}    \definecolor{pkXamTim}{RGB}{190,190,232}
+\definecolor{pkVien}{RGB}{72,62,58}
 
 %==================== KIỂU VẼ ====================
 \tikzset{
-  pcbong/.style={inner color=black!55,outer color=white,opacity=.35},% bóng đổ mềm
-  pcnhom/.style={draw=pcXanh!70,dashed,line width=.8pt,rounded corners=7pt,fill=pcXanhNhat!30},
-  pco/.style={draw=pcVien,line width=.9pt,fill=white,rounded corners=2pt},% ô trống để điền
-  pcso/.style={font=\large},% chữ số trong hình (nội dung viết trong $...$)
+  pkbong/.style={inner color=black!55,outer color=white,opacity=.35},% bóng đổ mềm
+  pknhom/.style={draw=pkXanh!70,dashed,line width=.8pt,rounded corners=7pt,fill=pkXanhNhat!30},
+  pko/.style={draw=pkVien,line width=.9pt,fill=white,rounded corners=2pt},% ô trống để điền
+  pkso/.style={font=\large},% chữ số trong hình (nội dung viết trong $...$)
 }
-% Đặt hình: \PCdat{x}{y}{tỉ lệ}{lệnh vẽ}
-\PCdef\PCdat[4]{\begin{scope}[shift={({#1},{#2})},scale=#3,transform shape]#4\end{scope}}
-% Lưới hình: \PCluoi{x}{y}{cột}{hàng}{khoảng cách}{tỉ lệ}{lệnh vẽ}
-\PCdef\PCluoi[7]{\foreach \pci in {1,...,#3}{\foreach \pcj in {1,...,#4}{%
-  \PCdat{#1+(\pci-1)*#5}{#2-(\pcj-1)*#5}{#6}{#7}}}}
-% Ô số có bóng: \PCoso{x}{y}{nội dung}
-\PCdef\PCoso[3]{%
+% Đặt hình: \PKdat{x}{y}{tỉ lệ}{lệnh vẽ}
+\providecommand{\PKdat}{}\renewcommand{\PKdat}[4]{\begin{scope}[shift={({#1},{#2})},scale=#3,transform shape]#4\end{scope}}
+% Lưới hình: \PKluoi{x}{y}{cột}{hàng}{khoảng cách}{tỉ lệ}{lệnh vẽ}
+\providecommand{\PKluoi}{}\renewcommand{\PKluoi}[7]{\foreach \pki in {1,...,#3}{\foreach \pkj in {1,...,#4}{%
+  \PKdat{#1+(\pki-1)*#5}{#2-(\pkj-1)*#5}{#6}{#7}}}}
+% Ô số có bóng: \PKoso{x}{y}{nội dung}
+\providecommand{\PKoso}{}\renewcommand{\PKoso}[3]{%
   \fill[black!15] (#1-.6,#2-.48) rectangle (#1+.7,#2+.36);
-  \draw[pco,rounded corners=3pt] (#1-.65,#2-.42) rectangle (#1+.65,#2+.42);
-  \node[pcso] at (#1,#2) {$#3$};}
-% Mũi tên cong có nhãn: \PCmuiten{x1}{y1}{x2}{y2}{nhãn}
-\PCdef\PCmuiten[5]{%
-  \draw[pcVien,line width=1.3pt,-stealth] (#1,#2) .. controls ({(#1+#3)/2},{#2+.15}) .. (#3,#4);
-  \node[pcso,above] at ({(#1+#3)/2},{#2+.15}) {$#5$};}
+  \draw[pko,rounded corners=3pt] (#1-.65,#2-.42) rectangle (#1+.65,#2+.42);
+  \node[pkso] at (#1,#2) {$#3$};}
+% Mũi tên cong có nhãn: \PKmuiten{x1}{y1}{x2}{y2}{nhãn}
+\providecommand{\PKmuiten}{}\renewcommand{\PKmuiten}[5]{%
+  \draw[pkVien,line width=1.3pt,-stealth] (#1,#2) .. controls ({(#1+#3)/2},{#2+.15}) .. (#3,#4);
+  \node[pkso,above] at ({(#1+#3)/2},{#2+.15}) {$#5$};}
 
 %==================== HÌNH NHỎ ====================
-\PCdef\PCem[2][.92cm]{\shade[pcbong] (0,-.44) ellipse (.36 and .07);\node[inner sep=0] at (0,0) {\twemoji[height=#1]{#2}};}
-\PCdef\PCHuMat{\PCem{honey pot}}
-\PCdef\PCOng{\PCem{honeybee}}
-\PCdef\PCGaMai{\PCem{chicken}}
-\PCdef\PCGaCon{\PCem{baby chick}}
-\PCdef\PCTrungNo{\PCem{hatching chick}}
-\PCdef\PCGaTrong{\PCem{rooster}}
-\PCdef\PCBanTrai{\PCem{boy}}
-\PCdef\PCBanGai{\PCem{girl}}
-\PCdef\PCXeHoa{\PCem{bouquet}}
-\PCdef\PCRan{\PCem{snake}}
-\PCdef\PCXucXac{\PCem{game die}}
-\PCdef\PCDia{% đĩa sứ
-  \shade[pcbong] (.03,-.1) ellipse (.62 and .22);
+\providecommand{\PKem}{}\renewcommand{\PKem}[2][.92cm]{\shade[pkbong] (0,-.44) ellipse (.36 and .07);\node[inner sep=0] at (0,0) {\twemoji[height=#1]{#2}};}
+\providecommand{\PKHuMat}{}\renewcommand{\PKHuMat}{\PKem{honey pot}}
+\providecommand{\PKOng}{}\renewcommand{\PKOng}{\PKem{honeybee}}
+\providecommand{\PKGaMai}{}\renewcommand{\PKGaMai}{\PKem{chicken}}
+\providecommand{\PKGaCon}{}\renewcommand{\PKGaCon}{\PKem{baby chick}}
+\providecommand{\PKTrungNo}{}\renewcommand{\PKTrungNo}{\PKem{hatching chick}}
+\providecommand{\PKGaTrong}{}\renewcommand{\PKGaTrong}{\PKem{rooster}}
+\providecommand{\PKBanTrai}{}\renewcommand{\PKBanTrai}{\PKem{boy}}
+\providecommand{\PKBanGai}{}\renewcommand{\PKBanGai}{\PKem{girl}}
+\providecommand{\PKXeHoa}{}\renewcommand{\PKXeHoa}{\PKem{bouquet}}
+\providecommand{\PKRan}{}\renewcommand{\PKRan}{\PKem{snake}}
+\providecommand{\PKXucXac}{}\renewcommand{\PKXucXac}{\PKem{game die}}
+\providecommand{\PKDia}{}\renewcommand{\PKDia}{% đĩa sứ
+  \shade[pkbong] (.03,-.1) ellipse (.62 and .22);
   \shade[inner color=white,outer color=black!12] (0,0) ellipse (.6 and .22);
   \draw[black!30,line width=.5pt] (0,0) ellipse (.6 and .22);
-  \draw[pcXanh!50,line width=.6pt] (0,0) ellipse (.52 and .18);}
-\PCdef\PCToOng{%
-  \draw[pcNau,line width=2pt] (0,.55)--(0,.75);
-  \foreach \pcy/\pcw in {.45/.25,.22/.45,0/.55,-.22/.5,-.42/.32}{\filldraw[fill=pcCam!90!pcVang,draw=pcCam!60!black,line width=.6pt,rounded corners=3pt] (-\pcw,\pcy-.11) rectangle (\pcw,\pcy+.11);}
-  \fill[pcNau!60!black] (0,-.08) circle (.15);}
-\PCdef\PCBi{% viên bi
-  \shade[ball color=pcXanh] (0,0) circle (.19);}
-\PCdef\PCTui{% túi vải
-  \filldraw[fill=pcNauNhat,draw=pcNau!70!black,line width=.8pt] (-.3,.3) .. controls (-.8,-.1) and (-.7,-.65) .. (0,-.65) .. controls (.7,-.65) and (.8,-.1) .. (.3,.3) -- cycle;
-  \filldraw[fill=pcNauNhat,draw=pcNau!70!black,line width=.8pt] (-.3,.3) -- (-.4,.55) -- (.4,.55) -- (.3,.3) -- cycle;
-  \draw[pcDo,line width=1.4pt] (-.34,.3) -- (.34,.3);}
-\PCdef\PCBan{% bàn học hai ghế
-  \filldraw[fill=pcNauNhat,draw=pcNau!70!black,line width=.8pt] (-1.1,0) rectangle (1.1,.18);
-  \draw[pcNau!70!black,line width=2pt] (-.95,0)--(-.95,-.7) (.95,0)--(.95,-.7);
-  \foreach \pcx in {-.45,.45}{\draw[pcXanh!70!black,line width=1.6pt] (\pcx-.25,-.3)--(\pcx+.25,-.3) (\pcx-.2,-.3)--(\pcx-.2,-.7) (\pcx+.2,-.3)--(\pcx+.2,-.7);}}
-% Mũi tên "Chia đều": \PCchiadeu{x1}{x2}{y}
-\PCdef\PCchiadeu[3]{\draw[pcVien,line width=1.2pt,-stealth] (#1,#3) -- (#2,#3) node[midway,above,font=\small\bfseries] {Chia đều};}
+  \draw[pkXanh!50,line width=.6pt] (0,0) ellipse (.52 and .18);}
+\providecommand{\PKToOng}{}\renewcommand{\PKToOng}{%
+  \draw[pkNau,line width=2pt] (0,.55)--(0,.75);
+  \foreach \pky/\pkw in {.45/.25,.22/.45,0/.55,-.22/.5,-.42/.32}{\filldraw[fill=pkCam!90!pkVang,draw=pkCam!60!black,line width=.6pt,rounded corners=3pt] (-\pkw,\pky-.11) rectangle (\pkw,\pky+.11);}
+  \fill[pkNau!60!black] (0,-.08) circle (.15);}
+\providecommand{\PKBi}{}\renewcommand{\PKBi}{% viên bi
+  \shade[ball color=pkXanh] (0,0) circle (.19);}
+\providecommand{\PKTui}{}\renewcommand{\PKTui}{% túi vải
+  \filldraw[fill=pkNauNhat,draw=pkNau!70!black,line width=.8pt] (-.3,.3) .. controls (-.8,-.1) and (-.7,-.65) .. (0,-.65) .. controls (.7,-.65) and (.8,-.1) .. (.3,.3) -- cycle;
+  \filldraw[fill=pkNauNhat,draw=pkNau!70!black,line width=.8pt] (-.3,.3) -- (-.4,.55) -- (.4,.55) -- (.3,.3) -- cycle;
+  \draw[pkDo,line width=1.4pt] (-.34,.3) -- (.34,.3);}
+\providecommand{\PKBan}{}\renewcommand{\PKBan}{% bàn học hai ghế
+  \filldraw[fill=pkNauNhat,draw=pkNau!70!black,line width=.8pt] (-1.1,0) rectangle (1.1,.18);
+  \draw[pkNau!70!black,line width=2pt] (-.95,0)--(-.95,-.7) (.95,0)--(.95,-.7);
+  \foreach \pkx in {-.45,.45}{\draw[pkXanh!70!black,line width=1.6pt] (\pkx-.25,-.3)--(\pkx+.25,-.3) (\pkx-.2,-.3)--(\pkx-.2,-.7) (\pkx+.2,-.3)--(\pkx+.2,-.7);}}
+% Mũi tên "Chia đều": \PKchiadeu{x1}{x2}{y}
+\providecommand{\PKchiadeu}{}\renewcommand{\PKchiadeu}[3]{\draw[pkVien,line width=1.2pt,-stealth] (#1,#3) -- (#2,#3) node[midway,above,font=\small\bfseries] {Chia đều};}
 % Nhãn ô cần tìm
-\PCdef\PCnhan[3]{\node[fill=white,draw=pcVien,line width=.6pt,rounded corners=4pt,inner sep=3pt,font=\normalsize\bfseries] at (#1,#2) {#3};}
+\providecommand{\PKnhan}{}\renewcommand{\PKnhan}[3]{\node[fill=white,draw=pkVien,line width=.6pt,rounded corners=4pt,inner sep=3pt,font=\normalsize\bfseries] at (#1,#2) {#3};}
 
 %==================== THẺ BÀI, THANG, THÁP SỐ, DÒNG KẺ ====================
-\PCdef\PCdongchia[1]{\node[font=\Large] at (4.35,#1) {\makebox[2cm]{\dotfill}\ \ $:$\ \ \makebox[2cm]{\dotfill}\ \ $=$\ \ \makebox[2cm]{\dotfill}};}
-\PCdef\PCThang[2]{%
+\providecommand{\PKdongchia}{}\renewcommand{\PKdongchia}[1]{\node[font=\Large] at (4.35,#1) {\makebox[2cm]{\dotfill}\ \ $:$\ \ \makebox[2cm]{\dotfill}\ \ $=$\ \ \makebox[2cm]{\dotfill}};}
+\providecommand{\PKThang}{}\renewcommand{\PKThang}[2]{%
   \draw[#1,line width=2pt] (-.18,-#2/2)--(-.18,#2/2) (.18,-#2/2)--(.18,#2/2);
-  \foreach \pck in {1,...,6}{\draw[#1,line width=1.4pt] (-.18,-#2/2+\pck*#2/7)--(.18,-#2/2+\pck*#2/7);}}
-\PCdef\PCUno[2]{%
+  \foreach \pkk in {1,...,6}{\draw[#1,line width=1.4pt] (-.18,-#2/2+\pkk*#2/7)--(.18,-#2/2+\pkk*#2/7);}}
+\providecommand{\PKUno}{}\renewcommand{\PKUno}[2]{%
   \filldraw[fill=white,draw=black,line width=.8pt,rounded corners=6pt] (#1-1.2,-1.8) rectangle (#1+1.2,1.8);
-  \fill[pcDo,rounded corners=4pt] (#1-1.03,-1.62) rectangle (#1+1.03,1.62);
+  \fill[pkDo,rounded corners=4pt] (#1-1.03,-1.62) rectangle (#1+1.03,1.62);
   \fill[white,rotate around={-30:(#1,0)}] (#1,0) ellipse (.8 and 1.35);
-  \node[font=\fontsize{34}{36}\selectfont,text=pcDoDam] at (#1,0) {$\mathbf{#2}$};
+  \node[font=\fontsize{34}{36}\selectfont,text=pkDoDam] at (#1,0) {$\mathbf{#2}$};
   \node[font=\large,text=white] at (#1-.66,1.3) {$\mathbf{#2}$};
   \node[font=\large,text=white,rotate=180] at (#1+.66,-1.3) {$\mathbf{#2}$};}
 % Chất bài: 1 = cơ, 2 = rô, 3 = bích, 4 = chuồn
-\PCdef\PCchat[1]{\ifcase#1\or$\heartsuit$\or$\diamondsuit$\or$\spadesuit$\or$\clubsuit$\fi}
-\PCdef\PCBaiTay[4]{%
+\providecommand{\PKchat}{}\renewcommand{\PKchat}[1]{\ifcase#1\or$\heartsuit$\or$\diamondsuit$\or$\spadesuit$\or$\clubsuit$\fi}
+\providecommand{\PKBaiTay}{}\renewcommand{\PKBaiTay}[4]{%
   \filldraw[fill=white,draw=black,line width=.8pt,rounded corners=6pt] (#1-1.2,-1.8) rectangle (#1+1.2,1.8);
-  \node[text=#4,align=center,inner sep=0pt] at (#1-.92,1.3) {$\mathbf{#2}$\\\PCchat{#3}};
-  \node[text=#4,align=center,inner sep=0pt,rotate=180] at (#1+.92,-1.3) {$\mathbf{#2}$\\\PCchat{#3}};
-  \ifcase#2\or\or\def\PCcho{0/.8,0/-.8}\or\def\PCcho{0/.9,0/0,0/-.9}%
-    \or\def\PCcho{-.38/.8,.38/.8,-.38/-.8,.38/-.8}%
-    \or\def\PCcho{-.38/.85,.38/.85,0/0,-.38/-.85,.38/-.85}%
-    \or\def\PCcho{-.38/.9,.38/.9,-.38/0,.38/0,-.38/-.9,.38/-.9}%
-    \or\def\PCcho{-.38/.95,.38/.95,0/.48,-.38/0,.38/0,-.38/-.95,.38/-.95}%
-    \or\def\PCcho{-.38/.95,.38/.95,0/.48,-.38/0,.38/0,0/-.48,-.38/-.95,.38/-.95}%
-    \or\def\PCcho{-.38/1.05,.38/1.05,-.38/.35,.38/.35,0/0,-.38/-.35,.38/-.35,-.38/-1.05,.38/-1.05}%
-    \or\def\PCcho{-.5/1.05,.5/1.05,0/.7,-.5/.35,.5/.35,-.5/-.35,.5/-.35,0/-.7,-.5/-1.05,.5/-1.05}\fi
-  \def\PCco{\Large}\ifnum#2=10 \def\PCco{\normalsize}\fi
-  \foreach \pcx/\pcy in \PCcho{\node[text=#4,font=\PCco,inner sep=0pt] at (#1+\pcx,\pcy) {\PCchat{#3}};}}
-\PCdef\PCThap[5]{%
+  \node[text=#4,align=center,inner sep=0pt] at (#1-.92,1.3) {$\mathbf{#2}$\\\PKchat{#3}};
+  \node[text=#4,align=center,inner sep=0pt,rotate=180] at (#1+.92,-1.3) {$\mathbf{#2}$\\\PKchat{#3}};
+  \ifcase#2\or\or\def\PKcho{0/.8,0/-.8}\or\def\PKcho{0/.9,0/0,0/-.9}%
+    \or\def\PKcho{-.38/.8,.38/.8,-.38/-.8,.38/-.8}%
+    \or\def\PKcho{-.38/.85,.38/.85,0/0,-.38/-.85,.38/-.85}%
+    \or\def\PKcho{-.38/.9,.38/.9,-.38/0,.38/0,-.38/-.9,.38/-.9}%
+    \or\def\PKcho{-.38/.95,.38/.95,0/.48,-.38/0,.38/0,-.38/-.95,.38/-.95}%
+    \or\def\PKcho{-.38/.95,.38/.95,0/.48,-.38/0,.38/0,0/-.48,-.38/-.95,.38/-.95}%
+    \or\def\PKcho{-.38/1.05,.38/1.05,-.38/.35,.38/.35,0/0,-.38/-.35,.38/-.35,-.38/-1.05,.38/-1.05}%
+    \or\def\PKcho{-.5/1.05,.5/1.05,0/.7,-.5/.35,.5/.35,-.5/-.35,.5/-.35,0/-.7,-.5/-1.05,.5/-1.05}\fi
+  \def\PKco{\Large}\ifnum#2=10 \def\PKco{\normalsize}\fi
+  \foreach \pkx/\pky in \PKcho{\node[text=#4,font=\PKco,inner sep=0pt] at (#1+\pkx,\pky) {\PKchat{#3}};}}
+\providecommand{\PKThap}{}\renewcommand{\PKThap}[5]{%
   \begin{scope}[shift={(#1,#2)}]
-    \filldraw[fill=pcCam!35,draw=pcNau,line width=1.2pt] (-.95,0) rectangle (.95,1.3);
-    \filldraw[fill=pcVang!35,draw=pcNau,line width=1.2pt] (-1.9,-1.3) rectangle (0,0) (0,-1.3) rectangle (1.9,0);
-    \filldraw[fill=pcDo,draw=pcDoDam,line width=1pt] (-1.2,1.3)--(0,2.1)--(1.2,1.3)--cycle;
+    \filldraw[fill=pkCam!35,draw=pkNau,line width=1.2pt] (-.95,0) rectangle (.95,1.3);
+    \filldraw[fill=pkVang!35,draw=pkNau,line width=1.2pt] (-1.9,-1.3) rectangle (0,0) (0,-1.3) rectangle (1.9,0);
+    \filldraw[fill=pkDo,draw=pkDoDam,line width=1pt] (-1.2,1.3)--(0,2.1)--(1.2,1.3)--cycle;
     \node[font=\LARGE] at (0,.65) {$#3$};
     \node[font=\LARGE] at (-.95,-.65) {$#4$};
     \node[font=\LARGE] at (.95,-.65) {$#5$};
@@ -143,7 +133,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                              BUỔI 3
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\PCtieude{2}{1}{3}
+\hktuan{2}{1}
+\begin{center}
+  {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B\\[3pt] CHỦ ĐỀ: PHÉP CHIA (BUỔI 3)}
+\end{center}
+{\color{black}\bfseries\fontfamily{qag}\selectfont Họ và tên:\dotfill.\dotfill.\dotfill Lớp:\dotfill\par}
+\vspace{6pt}
 \setcounter{bt}{0}
 %---------- BUỔI 3 - Bài 1 ----------
 \begin{bt}
@@ -166,26 +161,26 @@
 %---------- BUỔI 3 - Bài 2 ----------
 \begin{bt}
   Điền số thích hợp vào chỗ trống
-  \PChinh{\begin{tikzpicture}[scale=1.15,every node/.append style={transform shape}]
+  \PKhinh{\begin{tikzpicture}[scale=1.15,every node/.append style={transform shape}]
     % hàng 1: gà
-    \PCdat{0}{.25}{1.45}{\PCGaMai}\PCoso{0}{-1.05}{20}
-    \PCmuiten{1.0}{.1}{2.9}{.1}{: 5}
-    \PCdat{3.6}{.15}{1.1}{\PCTrungNo}\PCdat{4.4}{.15}{1.1}{\PCTrungNo}
-    \PCoso{4.0}{-1.05}{}
-    \PCmuiten{5.0}{.1}{6.9}{.1}{\times 3}
-    \PCdat{7.6}{.3}{1.35}{\PCGaMai}\PCdat{8.35}{-.05}{.75}{\PCGaCon}
-    \PCoso{7.8}{-1.05}{}
-    \PCmuiten{9.0}{.1}{10.8}{.1}{: 6}
-    \PCdat{11.7}{.3}{1.45}{\PCGaTrong}\PCoso{11.7}{-1.05}{}
+    \PKdat{0}{.25}{1.45}{\PKGaMai}\PKoso{0}{-1.05}{20}
+    \PKmuiten{1.0}{.1}{2.9}{.1}{: 5}
+    \PKdat{3.6}{.15}{1.1}{\PKTrungNo}\PKdat{4.4}{.15}{1.1}{\PKTrungNo}
+    \PKoso{4.0}{-1.05}{}
+    \PKmuiten{5.0}{.1}{6.9}{.1}{\times 3}
+    \PKdat{7.6}{.3}{1.35}{\PKGaMai}\PKdat{8.35}{-.05}{.75}{\PKGaCon}
+    \PKoso{7.8}{-1.05}{}
+    \PKmuiten{9.0}{.1}{10.8}{.1}{: 6}
+    \PKdat{11.7}{.3}{1.45}{\PKGaTrong}\PKoso{11.7}{-1.05}{}
     % hàng 2: ong
     \begin{scope}[shift={(0,-3.4)}]
-      \PCdat{0}{.25}{1.4}{\PCOng}\PCoso{0}{-1.05}{12}
-      \PCmuiten{1.0}{.1}{2.9}{.1}{: 4}
-      \PCdat{4.0}{.15}{1.05}{\PCXeHoa}\PCoso{4.0}{-1.05}{}
-      \PCmuiten{5.1}{.1}{6.9}{.1}{\times 10}
-      \PCdat{7.55}{.3}{1.25}{\PCOng}\PCdat{8.3}{.0}{.95}{\PCHuMat}\PCoso{7.8}{-1.05}{}
-      \PCmuiten{9.0}{.1}{10.8}{.1}{: 5}
-      \PCdat{11.7}{.12}{.85}{\PCToOng}\PCoso{11.7}{-1.05}{}
+      \PKdat{0}{.25}{1.4}{\PKOng}\PKoso{0}{-1.05}{12}
+      \PKmuiten{1.0}{.1}{2.9}{.1}{: 4}
+      \PKdat{4.0}{.15}{1.05}{\PKXeHoa}\PKoso{4.0}{-1.05}{}
+      \PKmuiten{5.1}{.1}{6.9}{.1}{\times 10}
+      \PKdat{7.55}{.3}{1.25}{\PKOng}\PKdat{8.3}{.0}{.95}{\PKHuMat}\PKoso{7.8}{-1.05}{}
+      \PKmuiten{9.0}{.1}{10.8}{.1}{: 5}
+      \PKdat{11.7}{.12}{.85}{\PKToOng}\PKoso{11.7}{-1.05}{}
     \end{scope}
   \end{tikzpicture}}
   \loigiai{Hàng 1: $20:5=4$; $4\times3=12$; $12:6=2$. Hàng 2: $12:4=3$; $3\times10=30$; $30:5=6$.}
@@ -195,13 +190,13 @@
 %---------- BUỔI 3 - Bài 3 ----------
 \begin{bt}
   Từ các thẻ bài sau đây, em hãy lập phép chia thích hợp
-  \PChinh{\begin{tikzpicture}
-    \foreach \pcs [count=\pck from 0] in {28,35,7,4}{\PCUno{\pck*3.1}{\pcs}}
-    \begin{scope}[shift={(.3,-3.0)}]\PCdongchia{0}\PCdongchia{-1.3}\end{scope}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pks [count=\pkk from 0] in {28,35,7,4}{\PKUno{\pkk*3.1}{\pks}}
+    \begin{scope}[shift={(.3,-3.0)}]\PKdongchia{0}\PKdongchia{-1.3}\end{scope}
     \begin{scope}[shift={(0,-7.6)}]
-      \PCBaiTay{0}{10}{1}{pcDo}\PCBaiTay{3.1}{2}{4}{black}\PCBaiTay{6.2}{4}{2}{pcDo}\PCBaiTay{9.3}{5}{3}{black}
+      \PKBaiTay{0}{10}{1}{pkDo}\PKBaiTay{3.1}{2}{4}{black}\PKBaiTay{6.2}{4}{2}{pkDo}\PKBaiTay{9.3}{5}{3}{black}
     \end{scope}
-    \begin{scope}[shift={(.3,-10.6)}]\PCdongchia{0}\PCdongchia{-1.3}\end{scope}
+    \begin{scope}[shift={(.3,-10.6)}]\PKdongchia{0}\PKdongchia{-1.3}\end{scope}
   \end{tikzpicture}}
   \loigiai{Thẻ số: $28:4=7$; $28:7=4$. Thẻ bài: $10:2=5$; $10:5=2$.}
 \end{bt}
@@ -210,48 +205,48 @@
 %---------- BUỔI 3 - Bài 4 ----------
 \begin{bt}
   Em hãy giúp con rắn đi về đích bằng cách thực hiện các phép chia sau:
-  \PChinh{\begin{tikzpicture}[scale=1.38,every node/.append style={transform shape}]
-    \def\pcrr{1.0}\def\pcRR{2.6}
+  \PKhinh{\begin{tikzpicture}[scale=1.38,every node/.append style={transform shape}]
+    \def\pkrr{1.0}\def\pkRR{2.6}
     \coordinate (C1) at (6.6,3.5); \coordinate (C2) at (3.0,3.5);
     % các ô đường đi (vẽ 2 lần: lần 1 làm viền bóng tím, lần 2 là ô trắng)
-    \PCdef\PCduongdi[1]{%
-      \foreach \pca in {0,36,72,108,144}{\path[#1] ($(C1)+(\pca:\pcrr)$) -- ($(C1)+(\pca:\pcRR)$) arc[start angle=\pca,end angle=\pca+36,radius=\pcRR] -- ($(C1)+(\pca+36:\pcrr)$) arc[start angle=\pca+36,end angle=\pca,radius=\pcrr] -- cycle;}
-      \foreach \pca in {0,-36,-72,-108,-144}{\path[#1] ($(C2)+(\pca:\pcrr)$) -- ($(C2)+(\pca:\pcRR)$) arc[start angle=\pca,end angle=\pca-36,radius=\pcRR] -- ($(C2)+(\pca-36:\pcrr)$) arc[start angle=\pca-36,end angle=\pca,radius=\pcrr] -- cycle;}
+    \providecommand{\PKduongdi}{}\renewcommand{\PKduongdi}[1]{%
+      \foreach \pka in {0,36,72,108,144}{\path[#1] ($(C1)+(\pka:\pkrr)$) -- ($(C1)+(\pka:\pkRR)$) arc[start angle=\pka,end angle=\pka+36,radius=\pkRR] -- ($(C1)+(\pka+36:\pkrr)$) arc[start angle=\pka+36,end angle=\pka,radius=\pkrr] -- cycle;}
+      \foreach \pka in {0,-36,-72,-108,-144}{\path[#1] ($(C2)+(\pka:\pkrr)$) -- ($(C2)+(\pka:\pkRR)$) arc[start angle=\pka,end angle=\pka-36,radius=\pkRR] -- ($(C2)+(\pka-36:\pkrr)$) arc[start angle=\pka-36,end angle=\pka,radius=\pkrr] -- cycle;}
       \path[#1] (7.6,3.5) rectangle (9.2,2.3); \path[#1] (7.6,2.3) rectangle (9.2,1.1); \path[#1] (7.6,1.1) arc (180:360:.8) -- cycle;
       \path[#1] (.4,3.5) rectangle (2.0,4.7); \path[#1] (.4,4.7) rectangle (2.0,5.9); \path[#1] (.4,5.9) arc (180:0:.8) -- cycle;}
-    \begin{scope}[shift={(-.14,-.12)}]\PCduongdi{fill=pcXamTim,draw=pcXamTim,line width=9pt,line join=round}\end{scope}
-    \PCduongdi{fill=white,draw=black,line width=1.6pt}
-    \foreach \pca/\pct in {0/8 : 2 =,36/0 : 8 =,72/15 : 5 =,108/12 : 4 =,144/14 : 7 =}{%
-      \pgfmathsetmacro\pcm{\pca+18}\pgfmathsetmacro\pcq{\pcm>90?\pcm-180:\pcm}
-      \node[font=\small,rotate=\pcq] at ($(C1)+(\pcm:1.8)$) {$\pct$};}
-    \foreach \pca/\pct in {0/16 : 8 =,-36/16 : 4 =,-72/20 : 10 =,-108/18 : 6 =,-144/24 : 8 =}{%
-      \pgfmathsetmacro\pcm{\pca-18}\pgfmathsetmacro\pcq{\pcm<-90?\pcm+180:\pcm}
-      \node[font=\small,rotate=\pcq] at ($(C2)+(\pcm:1.8)$) {$\pct$};}
+    \begin{scope}[shift={(-.14,-.12)}]\PKduongdi{fill=pkXamTim,draw=pkXamTim,line width=9pt,line join=round}\end{scope}
+    \PKduongdi{fill=white,draw=black,line width=1.6pt}
+    \foreach \pka/\pkt in {0/8 : 2 =,36/0 : 8 =,72/15 : 5 =,108/12 : 4 =,144/14 : 7 =}{%
+      \pgfmathsetmacro\pkm{\pka+18}\pgfmathsetmacro\pkq{\pkm>90?\pkm-180:\pkm}
+      \node[font=\small,rotate=\pkq] at ($(C1)+(\pkm:1.8)$) {$\pkt$};}
+    \foreach \pka/\pkt in {0/16 : 8 =,-36/16 : 4 =,-72/20 : 10 =,-108/18 : 6 =,-144/24 : 8 =}{%
+      \pgfmathsetmacro\pkm{\pka-18}\pgfmathsetmacro\pkq{\pkm<-90?\pkm+180:\pkm}
+      \node[font=\small,rotate=\pkq] at ($(C2)+(\pkm:1.8)$) {$\pkt$};}
     \node[font=\small] at (8.4,2.9) {$6 : 3 =$};
     \node[font=\small] at (8.4,1.7) {$2 : 2 =$};
     \node[font=\small] at (1.2,4.1) {$24 : 12 =$};
     \node[font=\small] at (1.2,5.3) {$75 : 25 =$};
-    \foreach \pcx in {0,...,7}{\fill[black] (.4+\pcx*.2,5.9) rectangle ++(.1,.1); \fill[black] (.5+\pcx*.2,6.0) rectangle ++(.1,.1);}
+    \foreach \pkx in {0,...,7}{\fill[black] (.4+\pkx*.2,5.9) rectangle ++(.1,.1); \fill[black] (.5+\pkx*.2,6.0) rectangle ++(.1,.1);}
     % đích
-    \fill[pcNau!80!black] (1.1,6.6) rectangle (1.25,7.6);
-    \filldraw[fill=pcDo,draw=pcDoDam,line width=1pt] (.3,7.3) -- (1.9,7.3) -- (2.25,7.55) -- (1.9,7.8) -- (.3,7.8) -- cycle;
+    \fill[pkNau!80!black] (1.1,6.6) rectangle (1.25,7.6);
+    \filldraw[fill=pkDo,draw=pkDoDam,line width=1pt] (.3,7.3) -- (1.9,7.3) -- (2.25,7.55) -- (1.9,7.8) -- (.3,7.8) -- cycle;
     \node[font=\bfseries,text=white] at (1.2,7.55) {FINISH};
-    \PCdat{.75}{8.35}{.95}{\PCRan}
+    \PKdat{.75}{8.35}{.95}{\PKRan}
     % xuất phát
-    \node[star,star points=8,star point ratio=1.7,fill=pcTim!60,draw=pcVien,line width=.8pt,minimum size=1.7cm,rotate=10] at (9.9,.4) {};
-    \node[font=\bfseries,text=pcVang,rotate=-20] at (9.9,.4) {START};
-    \PCdat{5.2}{.05}{1.05}{\PCXucXac}
+    \node[star,star points=8,star point ratio=1.7,fill=pkTim!60,draw=pkVien,line width=.8pt,minimum size=1.7cm,rotate=10] at (9.9,.4) {};
+    \node[font=\bfseries,text=pkVang,rotate=-20] at (9.9,.4) {START};
+    \PKdat{5.2}{.05}{1.05}{\PKXucXac}
     % thang và rắn
-    \begin{scope}[shift={(5.75,2.35)}]\PCThang{pcDo}{1.75}\end{scope}
-    \draw[pcDo,line width=2.5pt,-stealth] (7.2,1.75) -- (6.1,1.75);
-    \PCdat{6.6}{3.8}{.95}{\PCRan}
-    \begin{scope}[shift={(2.15,4.55)}]\PCThang{pcLa}{1.75}\end{scope}
-    \draw[pcLa!80!black,line width=2.5pt,-stealth] (2.5,5.2) -- (3.6,5.2);
-    \PCdat{3.0}{3.3}{.9}{\PCRan}
-    \node[star,star points=10,star point ratio=1.5,fill=pcVang,draw=pcDo,line width=.7pt,minimum size=1.3cm] at (3.7,6.4) {};
-    \node[font=\footnotesize\bfseries,text=pcTim,rotate=-25] at (3.7,6.4) {OH NO!};
-    \node[star,star points=10,star point ratio=1.4,fill=pcLaNhat,draw=pcLaDam,line width=.7pt,minimum size=1.2cm] at (6.5,.75) {};
-    \node[font=\footnotesize\bfseries,text=pcTim,rotate=-25] at (6.5,.75) {YES!};
+    \begin{scope}[shift={(5.75,2.35)}]\PKThang{pkDo}{1.75}\end{scope}
+    \draw[pkDo,line width=2.5pt,-stealth] (7.2,1.75) -- (6.1,1.75);
+    \PKdat{6.6}{3.8}{.95}{\PKRan}
+    \begin{scope}[shift={(2.15,4.55)}]\PKThang{pkLa}{1.75}\end{scope}
+    \draw[pkLa!80!black,line width=2.5pt,-stealth] (2.5,5.2) -- (3.6,5.2);
+    \PKdat{3.0}{3.3}{.9}{\PKRan}
+    \node[star,star points=10,star point ratio=1.5,fill=pkVang,draw=pkDo,line width=.7pt,minimum size=1.3cm] at (3.7,6.4) {};
+    \node[font=\footnotesize\bfseries,text=pkTim,rotate=-25] at (3.7,6.4) {OH NO!};
+    \node[star,star points=10,star point ratio=1.4,fill=pkLaNhat,draw=pkLaDam,line width=.7pt,minimum size=1.2cm] at (6.5,.75) {};
+    \node[font=\footnotesize\bfseries,text=pkTim,rotate=-25] at (6.5,.75) {YES!};
   \end{tikzpicture}}
   \loigiai{Lần lượt từ START đến FINISH: $2:2=1$; $6:3=2$; $8:2=4$; $0:8=0$; $15:5=3$; $12:4=3$; $14:7=2$; $16:8=2$; $16:4=4$; $20:10=2$; $18:6=3$; $24:8=3$; $24:12=2$; $75:25=3$.}
 \end{bt}
@@ -260,50 +255,50 @@
 %---------- BUỔI 3 - Bài 5 ----------
 \begin{bt}
   $18$ bạn được chia vào $3$ nhóm. Hỏi mỗi nhóm có tất cả bao nhiêu bạn?
-  \PChinh{\begin{tikzpicture}
-    \foreach \pcx in {0,...,5}{%
-      \PCdat{\pcx*.85}{0}{.75}{\PCBanTrai}\PCdat{\pcx*.85}{-.85}{.75}{\PCBanGai}\PCdat{\pcx*.85}{-1.7}{.75}{\PCBanTrai}}
-    \PCchiadeu{5.0}{6.9}{-.85}
-    \foreach \pck in {1,2,3}{\draw[pcnhom] (7.3,{1.2-\pck*1.05}) rectangle (12.5,{.3-\pck*1.05});
-      \PCnhan{9.9}{.75-\pck*1.05}{Nhóm $\pck$: ? bạn}}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx in {0,...,5}{%
+      \PKdat{\pkx*.85}{0}{.75}{\PKBanTrai}\PKdat{\pkx*.85}{-.85}{.75}{\PKBanGai}\PKdat{\pkx*.85}{-1.7}{.75}{\PKBanTrai}}
+    \PKchiadeu{5.0}{6.9}{-.85}
+    \foreach \pkk in {1,2,3}{\draw[pknhom] (7.3,{1.2-\pkk*1.05}) rectangle (12.5,{.3-\pkk*1.05});
+      \PKnhan{9.9}{.75-\pkk*1.05}{Nhóm $\pkk$: ? bạn}}
   \end{tikzpicture}}
-  \PCtraloi
+  \PKtraloi
   \loigiai{Mỗi nhóm có: $18:3=6$ (bạn).}
 \end{bt}
 
 %---------- BUỔI 3 - Bài 6 ----------
 \begin{bt}
   An có $35$ viên bi, An muốn chia đều số bi thành $7$ túi nhỏ. Hỏi mỗi túi có bao nhiêu viên bi?
-  \PChinh{\begin{tikzpicture}
-    \foreach \pcx in {0,...,6}{\foreach \pcy in {0,...,4}{\PCdat{\pcx*.5}{-\pcy*.5}{1}{\PCBi}}}
-    \PCchiadeu{3.5}{5.4}{-1}
-    \foreach \pck in {0,1,2,3}{\PCdat{6.3+\pck*1.6}{-.2}{.95}{\PCTui}}
-    \foreach \pck in {0,1,2}{\PCdat{7.1+\pck*1.6}{-1.8}{.95}{\PCTui}}
-    \PCnhan{11.9}{-1.9}{? viên}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx in {0,...,6}{\foreach \pky in {0,...,4}{\PKdat{\pkx*.5}{-\pky*.5}{1}{\PKBi}}}
+    \PKchiadeu{3.5}{5.4}{-1}
+    \foreach \pkk in {0,1,2,3}{\PKdat{6.3+\pkk*1.6}{-.2}{.95}{\PKTui}}
+    \foreach \pkk in {0,1,2}{\PKdat{7.1+\pkk*1.6}{-1.8}{.95}{\PKTui}}
+    \PKnhan{11.9}{-1.9}{? viên}
   \end{tikzpicture}}
-  \PCtraloi
+  \PKtraloi
   \loigiai{Mỗi túi có: $35:7=5$ (viên bi).}
 \end{bt}
 
 %---------- BUỔI 3 - Bài 7 ----------
 \begin{bt}
   Lớp IQ2 có $10$ bạn học sinh, $2$ bạn cùng ngồi một bàn. Hỏi có bao nhiêu bàn được ngồi vào?
-  \PChinh{\begin{tikzpicture}
-    \foreach \pcx in {0,...,4}{\PCdat{\pcx*.95}{0}{.9}{\PCBanTrai}\PCdat{\pcx*.95}{-1.05}{.9}{\PCBanGai}}
-    \draw[pcVien,line width=1.2pt,-stealth] (4.7,-.5) -- (7.0,-.5) node[midway,above,font=\small\bfseries] {$2$ bạn một bàn};
-    \PCdat{8.8}{-.45}{1.1}{\PCBanTrai}\PCdat{9.8}{-.45}{1.1}{\PCBanGai}\PCdat{9.3}{-1.05}{1.2}{\PCBan}
-    \PCnhan{12}{-.8}{? bàn}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx in {0,...,4}{\PKdat{\pkx*.95}{0}{.9}{\PKBanTrai}\PKdat{\pkx*.95}{-1.05}{.9}{\PKBanGai}}
+    \draw[pkVien,line width=1.2pt,-stealth] (4.7,-.5) -- (7.0,-.5) node[midway,above,font=\small\bfseries] {$2$ bạn một bàn};
+    \PKdat{8.8}{-.45}{1.1}{\PKBanTrai}\PKdat{9.8}{-.45}{1.1}{\PKBanGai}\PKdat{9.3}{-1.05}{1.2}{\PKBan}
+    \PKnhan{12}{-.8}{? bàn}
   \end{tikzpicture}}
-  \PCtraloi
+  \PKtraloi
   \loigiai{Số bàn được ngồi là: $10:2=5$ (bàn).}
 \end{bt}
 
 %---------- BUỔI 3 - Bài 8 ----------
 \begin{bt}
   Điền số thích hợp vào chỗ trống
-  \PChinh{\begin{tikzpicture}
-    \PCThap{0}{0}{10}{2}{5}\PCThap{5.2}{0}{}{4}{5}\PCThap{10.4}{0}{15}{5}{}
-    \PCThap{0}{-4.0}{12}{2}{}\PCThap{5.2}{-4.0}{12}{4}{}\PCThap{10.4}{-4.0}{}{5}{5}
+  \PKhinh{\begin{tikzpicture}
+    \PKThap{0}{0}{10}{2}{5}\PKThap{5.2}{0}{}{4}{5}\PKThap{10.4}{0}{15}{5}{}
+    \PKThap{0}{-4.0}{12}{2}{}\PKThap{5.2}{-4.0}{12}{4}{}\PKThap{10.4}{-4.0}{}{5}{5}
   \end{tikzpicture}}
   \loigiai{Hàng trên: $20$ (đỉnh tháp thứ hai); $3$ (tháp thứ ba). Hàng dưới: $6$; $3$; $25$.}
 \end{bt}
@@ -313,17 +308,17 @@
 \begin{bt}
   \par\nopagebreak
   {\centering\itshape\Large Tìm đường về nhà cho chú ong, biết chú ong\\ chỉ đi qua các ô phép tính có kết quả nhỏ hơn $6$.\\ Hãy tô màu đường về nhà của chú ong\par}
-  \PChinh{\begin{tikzpicture}[scale=1.3]
-    \PCdef\PClucgiacO[4]{% cột, hàng, nội dung, màu
-      \pgfmathsetmacro\pcx{#1*1.5}\pgfmathsetmacro\pcy{-#2*1.732-(mod(#1,2)==0?.866:0)}
-      \filldraw[fill=#4,draw=black,line width=2.6pt,line join=round] (\pcx,\pcy) ++(0:1) -- ++(120:1) -- ++(180:1) -- ++(240:1) -- ++(300:1) -- ++(0:1) -- cycle;
-      \node[font=\Large] at (\pcx,\pcy) {$#3$};}
-    \foreach \pcc/\pcr/\pct in {0/0/5 \times 3,0/1/15 : 3,0/2/16 : 4,1/1/12 : 3,1/2/30 : 5,1/3/2 \times 2,2/0/30 : 3,2/1/3 \times 3,2/2/24 : 12,3/0/8 \times 3,3/1/6 : 3,3/2/0 : 15,3/3/6 \times 7,4/0/44 : 44,4/1/6 \times 6,4/2/18 : 2,5/0/4 \times 7,5/1/24 : 6,5/2/45 : 15}{\PClucgiacO{\pcc}{\pcr}{\pct}{white}}
-    \PClucgiacO{1}{0}{}{pcVang}\PCdat{1.5}{0}{1.6}{\PCOng}
-    \PClucgiacO{5}{3}{}{pcVang}
+  \PKhinh{\begin{tikzpicture}[scale=1.3]
+    \providecommand{\PKlucgiacO}{}\renewcommand{\PKlucgiacO}[4]{% cột, hàng, nội dung, màu
+      \pgfmathsetmacro\pkx{#1*1.5}\pgfmathsetmacro\pky{-#2*1.732-(mod(#1,2)==0?.866:0)}
+      \filldraw[fill=#4,draw=black,line width=2.6pt,line join=round] (\pkx,\pky) ++(0:1) -- ++(120:1) -- ++(180:1) -- ++(240:1) -- ++(300:1) -- ++(0:1) -- cycle;
+      \node[font=\Large] at (\pkx,\pky) {$#3$};}
+    \foreach \pkc/\pkr/\pkt in {0/0/5 \times 3,0/1/15 : 3,0/2/16 : 4,1/1/12 : 3,1/2/30 : 5,1/3/2 \times 2,2/0/30 : 3,2/1/3 \times 3,2/2/24 : 12,3/0/8 \times 3,3/1/6 : 3,3/2/0 : 15,3/3/6 \times 7,4/0/44 : 44,4/1/6 \times 6,4/2/18 : 2,5/0/4 \times 7,5/1/24 : 6,5/2/45 : 15}{\PKlucgiacO{\pkc}{\pkr}{\pkt}{white}}
+    \PKlucgiacO{1}{0}{}{pkVang}\PKdat{1.5}{0}{1.6}{\PKOng}
+    \PKlucgiacO{5}{3}{}{pkVang}
     \begin{scope}[shift={(7.5,-5.25)},scale=.9]
-      \foreach \pcy/\pcw in {.45/.25,.22/.45,0/.55,-.22/.5,-.42/.32}{\filldraw[fill=pcCam!90!pcVang,draw=pcCam!60!black,line width=.6pt,rounded corners=3pt] (-\pcw,\pcy-.1) rectangle (\pcw,\pcy+.1);}
-      \fill[pcNau!60!black] (0,-.05) circle (.17);
+      \foreach \pky/\pkw in {.45/.25,.22/.45,0/.55,-.22/.5,-.42/.32}{\filldraw[fill=pkCam!90!pkVang,draw=pkCam!60!black,line width=.6pt,rounded corners=3pt] (-\pkw,\pky-.1) rectangle (\pkw,\pky+.1);}
+      \fill[pkNau!60!black] (0,-.05) circle (.17);
     \end{scope}
   \end{tikzpicture}}
   \loigiai{Đường về nhà đi qua các ô: $12:3$; $15:3$; $16:4$; $2\times2$; $24:12$; $0:15$; $6:3$; $44:44$; $24:6$; $45:15$.}
@@ -333,19 +328,24 @@
 %                              BUỔI 4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\PCtieude{2}{1}{4}
+\hktuan{2}{1}
+\begin{center}
+  {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B\\[3pt] CHỦ ĐỀ: PHÉP CHIA (BUỔI 4)}
+\end{center}
+{\color{black}\bfseries\fontfamily{qag}\selectfont Họ và tên:\dotfill.\dotfill.\dotfill Lớp:\dotfill\par}
+\vspace{6pt}
 \setcounter{bt}{0}
 %---------- BUỔI 4 - Bài 1 ----------
 \begin{bt}
   Nhìn hình, viết một phép nhân và hai phép chia thích hợp.
-  \PChinh{\begin{tikzpicture}
-    \foreach \pcx/\pcy/\pcc/\pcr/\pch in {0/0/4/3/red apple, 8.4/0/5/2/cookie, 0/-5.9/5/4/strawberry, 8.4/-5.9/6/3/candy}{%
-      \begin{scope}[shift={(\pcx,\pcy)}]
-        \draw[pcnhom] (-.2,.6) rectangle (7.3,-2.6);
-        \foreach \pci in {1,...,\pcc}{\foreach \pcj in {1,...,\pcr}{\PCdat{3.55+(\pci-.5-\pcc/2)*.85}{-(\pcj-1)*.68}{.68}{\PCem{\pch}}}}
-        \node[font=\large] at (3.55,-3.1) {\PCcham\ $\times$ \PCcham\ $=$ \PCcham};
-        \node[font=\large] at (3.55,-3.85) {\PCcham\ $:$ \PCcham\ $=$ \PCcham};
-        \node[font=\large] at (3.55,-4.6) {\PCcham\ $:$ \PCcham\ $=$ \PCcham};
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx/\pky/\pkc/\pkr/\pkh in {0/0/4/3/red apple, 8.4/0/5/2/cookie, 0/-5.9/5/4/strawberry, 8.4/-5.9/6/3/candy}{%
+      \begin{scope}[shift={(\pkx,\pky)}]
+        \draw[pknhom] (-.2,.6) rectangle (7.3,-2.6);
+        \foreach \pki in {1,...,\pkc}{\foreach \pkj in {1,...,\pkr}{\PKdat{3.55+(\pki-.5-\pkc/2)*.85}{-(\pkj-1)*.68}{.68}{\PKem{\pkh}}}}
+        \node[font=\large] at (3.55,-3.1) {\PKcham\ $\times$ \PKcham\ $=$ \PKcham};
+        \node[font=\large] at (3.55,-3.85) {\PKcham\ $:$ \PKcham\ $=$ \PKcham};
+        \node[font=\large] at (3.55,-4.6) {\PKcham\ $:$ \PKcham\ $=$ \PKcham};
       \end{scope}}
   \end{tikzpicture}}
   \loigiai{Táo: $4\times3=12$; $12:4=3$; $12:3=4$. Bánh: $5\times2=10$; $10:5=2$; $10:2=5$. Dâu: $5\times4=20$; $20:5=4$; $20:4=5$. Kẹo: $6\times3=18$; $18:6=3$; $18:3=6$.}
@@ -355,13 +355,13 @@
 \begin{bt}
   Điền dấu $>$, $<$, $=$ thích hợp vào ô trống.
   \par\nopagebreak\medskip
-  \PCdef\PCss[2]{$#1$\ \ \fbox{\rule{0pt}{.55cm}\hspace{.6cm}}\ \ $#2$}
+  \providecommand{\PKss}{}\renewcommand{\PKss}[2]{$#1$\ \ \fbox{\rule{0pt}{.55cm}\hspace{.6cm}}\ \ $#2$}
   {\centering\renewcommand{\arraystretch}{2.2}\large
   \begin{tabular}{|c|c|c|}
     \hline
-    \PCss{12 : 3}{20 : 5} & \PCss{18 : 2}{40 : 5} & \PCss{16 : 4}{15 : 3}\\ \hline
-    \PCss{24 : 4}{5} & \PCss{30 : 5}{2 \times 3} & \PCss{14 : 2}{27 : 3}\\ \hline
-    \PCss{35 : 5}{32 : 4} & \PCss{21 : 3}{10 : 2} & \PCss{4 \times 2}{45 : 5}\\ \hline
+    \PKss{12 : 3}{20 : 5} & \PKss{18 : 2}{40 : 5} & \PKss{16 : 4}{15 : 3}\\ \hline
+    \PKss{24 : 4}{5} & \PKss{30 : 5}{2 \times 3} & \PKss{14 : 2}{27 : 3}\\ \hline
+    \PKss{35 : 5}{32 : 4} & \PKss{21 : 3}{10 : 2} & \PKss{4 \times 2}{45 : 5}\\ \hline
   \end{tabular}\par}
   \loigiai{Hàng 1: $=$; $>$; $<$. Hàng 2: $>$; $=$; $<$. Hàng 3: $<$; $>$; $<$.}
 \end{bt}
@@ -370,19 +370,19 @@
 %---------- BUỔI 4 - Bài 3 ----------
 \begin{bt}
   Nối mỗi quả bóng bay với giỏ ghi kết quả đúng.
-  \PChinh{\begin{tikzpicture}
-    \foreach \pct/\pcm [count=\pck from 0] in {8 : 4/pcDo,25 : 5/pcXanh,24 : 8/pcVang,16 : 4/pcLa,45 : 9/pcTim,18 : 9/pcCam,32 : 8/pcXamTim,15 : 5/pcLaNhat}{%
-      \pgfmathsetmacro\pcx{mod(\pck,4)*4+mod(div(\pck,4),2)*.6}
-      \pgfmathsetmacro\pcy{-div(\pck,4)*2.7}
-      \draw[pcVien,line width=.7pt] (\pcx,\pcy-.95) .. controls (\pcx-.2,\pcy-1.3) and (\pcx+.2,\pcy-1.5) .. (\pcx,\pcy-1.8);
-      \filldraw[fill=\pcm!55,draw=\pcm!70!black,line width=1pt] (\pcx,\pcy) ellipse (1.05 and .9);
-      \filldraw[fill=\pcm!70!black,draw=\pcm!70!black] (\pcx,\pcy-.88) -- (\pcx-.14,\pcy-1.05) -- (\pcx+.14,\pcy-1.05) -- cycle;
-      \node[font=\Large] at (\pcx,\pcy) {$\pct$};}
-    \foreach \pcl [count=\pck from 0] in {2,3,4,5}{%
-      \filldraw[fill=pcNauNhat,draw=pcNau!70!black,line width=1pt] (\pck*4-.9,-7) -- (\pck*4+1.5,-7) -- (\pck*4+1.2,-8.5) -- (\pck*4-.6,-8.5) -- cycle;
-      \draw[pcNau!70!black,line width=2pt] (\pck*4-.6,-7) .. controls (\pck*4-.4,-6) and (\pck*4+1,-6) .. (\pck*4+1.2,-7);
-      \filldraw[fill=white,draw=pcVien] (\pck*4+.3,-7.7) circle (.48);
-      \node[font=\Large] at (\pck*4+.3,-7.7) {$\pcl$};}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkt/\pkm [count=\pkk from 0] in {8 : 4/pkDo,25 : 5/pkXanh,24 : 8/pkVang,16 : 4/pkLa,45 : 9/pkTim,18 : 9/pkCam,32 : 8/pkXamTim,15 : 5/pkLaNhat}{%
+      \pgfmathsetmacro\pkx{mod(\pkk,4)*4+mod(div(\pkk,4),2)*.6}
+      \pgfmathsetmacro\pky{-div(\pkk,4)*2.7}
+      \draw[pkVien,line width=.7pt] (\pkx,\pky-.95) .. controls (\pkx-.2,\pky-1.3) and (\pkx+.2,\pky-1.5) .. (\pkx,\pky-1.8);
+      \filldraw[fill=\pkm!55,draw=\pkm!70!black,line width=1pt] (\pkx,\pky) ellipse (1.05 and .9);
+      \filldraw[fill=\pkm!70!black,draw=\pkm!70!black] (\pkx,\pky-.88) -- (\pkx-.14,\pky-1.05) -- (\pkx+.14,\pky-1.05) -- cycle;
+      \node[font=\Large] at (\pkx,\pky) {$\pkt$};}
+    \foreach \pkl [count=\pkk from 0] in {2,3,4,5}{%
+      \filldraw[fill=pkNauNhat,draw=pkNau!70!black,line width=1pt] (\pkk*4-.9,-7) -- (\pkk*4+1.5,-7) -- (\pkk*4+1.2,-8.5) -- (\pkk*4-.6,-8.5) -- cycle;
+      \draw[pkNau!70!black,line width=2pt] (\pkk*4-.6,-7) .. controls (\pkk*4-.4,-6) and (\pkk*4+1,-6) .. (\pkk*4+1.2,-7);
+      \filldraw[fill=white,draw=pkVien] (\pkk*4+.3,-7.7) circle (.48);
+      \node[font=\Large] at (\pkk*4+.3,-7.7) {$\pkl$};}
   \end{tikzpicture}}
   \loigiai{Giỏ $2$: $8:4$; $18:9$. Giỏ $3$: $24:8$; $15:5$. Giỏ $4$: $16:4$; $32:8$. Giỏ $5$: $25:5$; $45:9$.}
 \end{bt}
@@ -405,11 +405,11 @@
 \begin{bt}
   Đúng ghi Đ, sai ghi S vào ô trống.
   \par\nopagebreak\medskip
-  \PCdef\PCds[1]{$#1$\hspace{.6cm}\fbox{\rule{0pt}{.55cm}\hspace{.6cm}}}
+  \providecommand{\PKds}{}\renewcommand{\PKds}[1]{$#1$\hspace{.6cm}\fbox{\rule{0pt}{.55cm}\hspace{.6cm}}}
   {\centering\large\renewcommand{\arraystretch}{2.6}%
   \begin{tabular}{cccc}
-    \PCds{12 : 2 = 6} & \PCds{20 : 4 = 4} & \PCds{15 : 3 = 5} & \PCds{24 : 3 = 7}\\
-    \PCds{36 : 4 = 9} & \PCds{40 : 5 = 9} & \PCds{27 : 3 = 9} & \PCds{16 : 2 = 6}
+    \PKds{12 : 2 = 6} & \PKds{20 : 4 = 4} & \PKds{15 : 3 = 5} & \PKds{24 : 3 = 7}\\
+    \PKds{36 : 4 = 9} & \PKds{40 : 5 = 9} & \PKds{27 : 3 = 9} & \PKds{16 : 2 = 6}
   \end{tabular}\par}
   \loigiai{Hàng 1: Đ, S, Đ, S. Hàng 2: Đ, S, Đ, S.}
 \end{bt}
@@ -418,15 +418,15 @@
 %---------- BUỔI 4 - Bài 6 ----------
 \begin{bt}
   Điền kết quả vào vòng ngoài của bánh xe phép chia.
-  \PChinh{\begin{tikzpicture}
-    \foreach \pcx/\pcchia/\pcm/\pcds in {0/{: 2}/pcVang/{4,10,16,8,20,14,6,18},8.2/{: 5}/pcXanhNhat/{10,25,40,15,50,30,5,45}}{%
-      \begin{scope}[shift={(\pcx,0)}]
-        \filldraw[fill=white,draw=pcVien,line width=1.2pt] (0,0) circle (3.6);
-        \filldraw[fill=\pcm!60,draw=pcVien,line width=1pt] (0,0) circle (2.35);
-        \foreach \pcg in {0,45,...,315}{\draw[pcVien,line width=.8pt] (\pcg+22.5:1) -- (\pcg+22.5:3.6);}
-        \filldraw[fill=pcCam!70,draw=pcVien,line width=1pt] (0,0) circle (1);
-        \node[font=\LARGE] at (0,0) {$\pcchia$};
-        \foreach \pcv [count=\pck from 0] in \pcds {\node[font=\Large] at (90-\pck*45:1.72) {$\pcv$};}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx/\pkchia/\pkm/\pkds in {0/{: 2}/pkVang/{4,10,16,8,20,14,6,18},8.2/{: 5}/pkXanhNhat/{10,25,40,15,50,30,5,45}}{%
+      \begin{scope}[shift={(\pkx,0)}]
+        \filldraw[fill=white,draw=pkVien,line width=1.2pt] (0,0) circle (3.6);
+        \filldraw[fill=\pkm!60,draw=pkVien,line width=1pt] (0,0) circle (2.35);
+        \foreach \pkg in {0,45,...,315}{\draw[pkVien,line width=.8pt] (\pkg+22.5:1) -- (\pkg+22.5:3.6);}
+        \filldraw[fill=pkCam!70,draw=pkVien,line width=1pt] (0,0) circle (1);
+        \node[font=\LARGE] at (0,0) {$\pkchia$};
+        \foreach \pkv [count=\pkk from 0] in \pkds {\node[font=\Large] at (90-\pkk*45:1.72) {$\pkv$};}
       \end{scope}}
   \end{tikzpicture}}
   \loigiai{Bánh xe chia $2$ (từ số trên cùng, theo chiều kim đồng hồ): $2,5,8,4,10,7,3,9$. Bánh xe chia $5$: $2,5,8,3,10,6,1,9$.}
@@ -442,11 +442,11 @@
     \textbf{Kết quả} & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$\\ \hline
     \textbf{Chữ cái} & H & C & G & Ọ & I & Ỏ & A & N\\ \hline
   \end{tabular}\par}
-  \PChinh{\begin{tikzpicture}
-    \foreach \pct/\pcx in {6 : 3/0,25 : 5/2,12 : 4/4,16 : 4/7,30 : 5/9,21 : 3/11,18 : 3/13}{%
-      \filldraw[fill=pcXanhNhat,draw=pcXanh!70!black,line width=1pt,rounded corners=4pt] (\pcx,0) rectangle (\pcx+1.8,.9);
-      \node[font=\large] at (\pcx+.9,.45) {$\pct$};
-      \draw[pco] (\pcx+.2,-1.3) rectangle (\pcx+1.6,-.2);}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkt/\pkx in {6 : 3/0,25 : 5/2,12 : 4/4,16 : 4/7,30 : 5/9,21 : 3/11,18 : 3/13}{%
+      \filldraw[fill=pkXanhNhat,draw=pkXanh!70!black,line width=1pt,rounded corners=4pt] (\pkx,0) rectangle (\pkx+1.8,.9);
+      \node[font=\large] at (\pkx+.9,.45) {$\pkt$};
+      \draw[pko] (\pkx+.2,-1.3) rectangle (\pkx+1.6,-.2);}
   \end{tikzpicture}}
   \noindent Câu bí mật là: \makebox[8cm]{\dotfill}
   \loigiai{Kết quả: $2,5,3,4,6,7,6$. Câu bí mật là: HỌC GIỎI.}
@@ -456,34 +456,34 @@
 %---------- BUỔI 4 - Bài 8 ----------
 \begin{bt}
   Có $20$ cái bánh quy, mẹ xếp vào mỗi đĩa $4$ cái. Hỏi mẹ xếp được mấy đĩa bánh?
-  \PChinh{\begin{tikzpicture}
-    \foreach \pci in {0,...,9}{\foreach \pcj in {0,1}{\PCdat{\pci*.7}{-\pcj*.7}{.68}{\PCem{cookie}}}}
-    \draw[pcVien,line width=1.2pt,-stealth] (7,-.35) -- (10,-.35) node[midway,above,font=\small\bfseries] {Mỗi đĩa $4$ cái};
-    \PCdat{11.4}{-.45}{1.7}{\PCDia}
-    \foreach \pcx/\pcy in {11/-.3,11.45/-.22,11.8/-.38,11.3/-.55}{\PCdat{\pcx}{\pcy}{.45}{\PCem{cookie}}}
-    \PCnhan{13.5}{-.45}{? đĩa}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pki in {0,...,9}{\foreach \pkj in {0,1}{\PKdat{\pki*.7}{-\pkj*.7}{.68}{\PKem{cookie}}}}
+    \draw[pkVien,line width=1.2pt,-stealth] (7,-.35) -- (10,-.35) node[midway,above,font=\small\bfseries] {Mỗi đĩa $4$ cái};
+    \PKdat{11.4}{-.45}{1.7}{\PKDia}
+    \foreach \pkx/\pky in {11/-.3,11.45/-.22,11.8/-.38,11.3/-.55}{\PKdat{\pkx}{\pky}{.45}{\PKem{cookie}}}
+    \PKnhan{13.5}{-.45}{? đĩa}
   \end{tikzpicture}}
-  \PCtraloi
+  \PKtraloi
   \loigiai{Số đĩa bánh là: $20:4=5$ (đĩa).}
 \end{bt}
 
 %---------- BUỔI 4 - Bài 9 ----------
 \begin{bt}
   Cô có $3$ túi kẹo, mỗi túi có $6$ cái. Cô chia đều tất cả số kẹo cho $2$ bạn. Hỏi mỗi bạn được bao nhiêu cái kẹo?
-  \PChinh{\begin{tikzpicture}
-    \foreach \pck in {0,1,2}{%
-      \begin{scope}[shift={(\pck*2.6,0)}]
-        \draw[pcnhom] (-.45,.45) rectangle (1.85,-1.15);
-        \foreach \pci in {0,1,2}{\foreach \pcj in {0,1}{\PCdat{\pci*.7}{-\pcj*.7}{.65}{\PCem{candy}}}}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkk in {0,1,2}{%
+      \begin{scope}[shift={(\pkk*2.6,0)}]
+        \draw[pknhom] (-.45,.45) rectangle (1.85,-1.15);
+        \foreach \pki in {0,1,2}{\foreach \pkj in {0,1}{\PKdat{\pki*.7}{-\pkj*.7}{.65}{\PKem{candy}}}}
       \end{scope}}
-    \PCchiadeu{7.5}{9.5}{-.35}
-    \PCdat{10.6}{-.1}{1.3}{\PCBanTrai}\PCdat{12.6}{-.1}{1.3}{\PCBanGai}
-    \PCnhan{10.6}{-1.2}{? cái}\PCnhan{12.6}{-1.2}{? cái}
+    \PKchiadeu{7.5}{9.5}{-.35}
+    \PKdat{10.6}{-.1}{1.3}{\PKBanTrai}\PKdat{12.6}{-.1}{1.3}{\PKBanGai}
+    \PKnhan{10.6}{-1.2}{? cái}\PKnhan{12.6}{-1.2}{? cái}
   \end{tikzpicture}}
   \par\medskip
   \noindent\textbf{Bài giải}\par\medskip
-  \noindent Số kẹo cô có là: \PCgach[.8cm] $\times$ \PCgach[.8cm] $=$ \PCgach[.8cm] (cái)\par\medskip
-  \noindent Mỗi bạn được số kẹo là: \PCgach[.8cm] $:$ \PCgach[.8cm] $=$ \PCgach[.8cm] (cái)\par\medskip
+  \noindent Số kẹo cô có là: \PKgach[.8cm] $\times$ \PKgach[.8cm] $=$ \PKgach[.8cm] (cái)\par\medskip
+  \noindent Mỗi bạn được số kẹo là: \PKgach[.8cm] $:$ \PKgach[.8cm] $=$ \PKgach[.8cm] (cái)\par\medskip
   \noindent Đáp số: \makebox[6cm]{\dotfill}
   \loigiai{Số kẹo cô có là: $3\times6=18$ (cái). Mỗi bạn được: $18:2=9$ (cái).}
 \end{bt}
