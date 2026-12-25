@@ -542,7 +542,7 @@
       \foreach \c in {12,20,28,36,44,52,60}{\fill[black] (\c+#4,\yo+1) circle[radius=0.3mm];}}
   \end{tikzpicture}}}
 \providecommand{\PKcham}{}\renewcommand{\PKcham}[1]{%
-  \draw[black,line width=0.34mm,line cap=round] \foreach \p in {#1}{\p--++(0,0)};}
+  \fill[black] \foreach \p in {#1}{\p circle[radius=0.19mm]};}
 
 %==============================================================
 % DỮ LIỆU NÉT CHỮ l, b (dò từ bản gốc, không cần sửa)
