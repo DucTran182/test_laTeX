@@ -1,0 +1,143 @@
+%=========================================================
+% BUỔI 4 -- PHÉP CHIA
+% Dán đoạn này vào NGAY TRƯỚC \endgroup\end{document} của phiếu buổi 3.
+% Dùng lại các lệnh \PC... và màu pc... đã khai báo ở đầu phiếu.
+%=========================================================
+\newpage
+\makeatletter\@ifundefined{c@bt}{}{\setcounter{bt}{0}}\makeatother
+
+% Bông hoa mang phép tính: \PCbHoa{tọa độ}{phép tính}
+\providecommand{\PCbHoa}{}
+\renewcommand{\PCbHoa}[2]{%
+  \begin{scope}[shift={(#1)}]
+    \foreach \pcg in {0,45,...,315}{\filldraw[fill=white,draw=pcTim,line width=.8pt] (\pcg:.86) circle (.34);}
+    \filldraw[fill=white,draw=pcTim,line width=.8pt] (0,0) circle (.86);
+    \node[font=\large] at (0,0) {$#2$};
+  \end{scope}}
+% Ô số trong sơ đồ: \PCbO{tọa độ}{số}
+\providecommand{\PCbO}{}
+\renewcommand{\PCbO}[2]{\node[draw=pcTim,line width=1pt,rounded corners=4pt,fill=white,minimum width=1.3cm,minimum height=.95cm,font=\Large] at (#1) {$#2$};}
+% Mũi tên có phép tính: \PCbTen{x đầu}{x cuối}{y}{phép tính}
+\providecommand{\PCbTen}{}
+\renewcommand{\PCbTen}[4]{\draw[pcDo,line width=1.4pt,-stealth] (#1,#3) -- node[above,text=black,font=\large] {$#4$} (#2,#3);}
+
+{\centering\color{mauchinh!120}\bfseries\Large BUỔI 4: LUYỆN TẬP PHÉP CHIA\par}
+\medskip
+{\bfseries\fontfamily{qag}\selectfont\noindent Họ và tên HS:\dotfill Lớp:\dotfill Ngày:\dotfill\par}
+\medskip
+
+\begin{bt}
+  Tính nhẩm.
+  \par\nopagebreak\medskip
+  {\centering\renewcommand{\arraystretch}{2}\large
+  \begin{tabular}{@{}*{4}{p{.23\linewidth}}@{}}
+    $12 : 2 = \ldots\ldots$ & $27 : 3 = \ldots\ldots$ & $32 : 4 = \ldots\ldots$ & $45 : 5 = \ldots\ldots$\\
+    $18 : 2 = \ldots\ldots$ & $24 : 3 = \ldots\ldots$ & $36 : 4 = \ldots\ldots$ & $30 : 5 = \ldots\ldots$\\
+    $42 : 6 = \ldots\ldots$ & $49 : 7 = \ldots\ldots$ & $56 : 8 = \ldots\ldots$ & $63 : 9 = \ldots\ldots$\\
+    $54 : 6 = \ldots\ldots$ & $35 : 7 = \ldots\ldots$ & $72 : 8 = \ldots\ldots$ & $81 : 9 = \ldots\ldots$\\
+  \end{tabular}\par}
+  \loigiai{Cột 1: 6, 9, 7, 9. Cột 2: 9, 8, 7, 5. Cột 3: 8, 9, 7, 9. Cột 4: 9, 6, 7, 9.}
+\end{bt}
+
+\begin{bt}
+  Điền số thích hợp vào chỗ trống.
+  \PChinh{\begin{tikzpicture}
+    \PCThap{0}{0}{18}{3}{}\PCThap{5.2}{0}{}{4}{6}\PCThap{10.4}{0}{24}{}{8}
+    \PCThap{0}{-4.0}{36}{4}{}\PCThap{5.2}{-4.0}{}{7}{5}\PCThap{10.4}{-4.0}{42}{}{7}
+  \end{tikzpicture}}
+  \loigiai{Hàng trên: 6; 24; 3. Hàng dưới: 9; 35; 6.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Điền số thích hợp vào ô trống.
+  \PChinh{\begin{tikzpicture}
+    \PCdat{0}{.2}{1.25}{\PCOng}
+    \PCbO{0,-1.2}{48}\PCbTen{.8}{2.4}{-1.2}{: 6}\PCbO{3.2,-1.2}{}\PCbTen{4.0}{5.6}{-1.2}{\times 4}
+    \PCbO{6.4,-1.2}{}\PCbTen{7.2}{8.8}{-1.2}{: 8}\PCbO{9.6,-1.2}{}\PCbTen{10.4}{12.0}{-1.2}{\times 5}\PCbO{12.8,-1.2}{}
+    \PCdat{12.8}{.2}{.85}{\PCToOng}
+    \begin{scope}[shift={(0,-3.6)}]
+      \PCdat{0}{.2}{1.3}{\PCGaMai}
+      \PCbO{0,-1.2}{63}\PCbTen{.8}{2.4}{-1.2}{: 9}\PCbO{3.2,-1.2}{}\PCbTen{4.0}{5.6}{-1.2}{\times 2}
+      \PCbO{6.4,-1.2}{}\PCbTen{7.2}{8.8}{-1.2}{: 7}\PCbO{9.6,-1.2}{}\PCbTen{10.4}{12.0}{-1.2}{\times 9}\PCbO{12.8,-1.2}{}
+      \PCdat{12.8}{.2}{1.3}{\PCGaTrong}
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{Hàng 1: 8; 32; 4; 20. Hàng 2: 7; 14; 2; 18.}
+\end{bt}
+
+\begin{bt}
+  Điền dấu $>$, $<$, $=$ vào ô trống.
+  \par\nopagebreak\medskip
+  {\centering\renewcommand{\arraystretch}{2.3}\large
+  \begin{tabular}{r c l @{\hspace{2cm}} r c l}
+    $24 : 4$ & \fbox{\rule{0pt}{.55cm}\hspace{.65cm}} & $30 : 5$ & $35 : 7$ & \fbox{\rule{0pt}{.55cm}\hspace{.65cm}} & $16 : 2$\\
+    $27 : 3$ & \fbox{\rule{0pt}{.55cm}\hspace{.65cm}} & $32 : 8$ & $45 : 9$ & \fbox{\rule{0pt}{.55cm}\hspace{.65cm}} & $20 : 5$\\
+    $18 : 2$ & \fbox{\rule{0pt}{.55cm}\hspace{.65cm}} & $3 \times 3$ & $56 : 7$ & \fbox{\rule{0pt}{.55cm}\hspace{.65cm}} & $63 : 9$\\
+  \end{tabular}\par}
+  \loigiai{Cột trái: $=$; $>$; $=$. Cột phải: $<$; $>$; $>$.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tô màu những bông hoa ghi phép chia có kết quả bằng $5$.
+  \PChinh{\begin{tikzpicture}
+    \PCbHoa{0,0}{10 : 2}\PCbHoa{3.3,-.4}{16 : 4}\PCbHoa{6.6,0}{15 : 3}\PCbHoa{9.9,-.4}{24 : 4}\PCbHoa{13.2,0}{20 : 4}
+    \PCbHoa{0,-3.2}{12 : 2}\PCbHoa{3.3,-3.6}{30 : 6}\PCbHoa{6.6,-3.2}{35 : 7}\PCbHoa{9.9,-3.6}{18 : 3}\PCbHoa{13.2,-3.2}{45 : 9}
+  \end{tikzpicture}}
+  \loigiai{Tô 6 bông: $10:2$; $15:3$; $20:4$; $30:6$; $35:7$; $45:9$.}
+\end{bt}
+
+\begin{bt}
+  Từ các thẻ bài sau, em hãy lập hai phép nhân và hai phép chia thích hợp.
+  \PChinh{\begin{tikzpicture}
+    \foreach \pcs [count=\pck from 0] in {42,6,7}{\PCUno{\pck*3.1}{\pcs}}
+  \end{tikzpicture}}
+  \par\nopagebreak\medskip
+  {\centering\renewcommand{\arraystretch}{2.2}\Large
+  \begin{tabular}{c@{\hspace{2.5cm}}c}
+    $\ldots\ldots \times \ldots\ldots = \ldots\ldots$ & $\ldots\ldots : \ldots\ldots = \ldots\ldots$\\
+    $\ldots\ldots \times \ldots\ldots = \ldots\ldots$ & $\ldots\ldots : \ldots\ldots = \ldots\ldots$\\
+  \end{tabular}\par}
+  \loigiai{$6 \times 7 = 42$; $7 \times 6 = 42$; $42 : 6 = 7$; $42 : 7 = 6$.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Cô giáo có $24$ quyển vở, chia đều cho $4$ tổ. Hỏi mỗi tổ được bao nhiêu quyển vở?
+  \PCdongke{3}
+  \loigiai{Mỗi tổ được: $24 : 4 = 6$ (quyển vở).}
+\end{bt}
+
+\begin{bt}
+  Có $30$ cái bánh, xếp vào mỗi hộp $5$ cái. Hỏi xếp được bao nhiêu hộp bánh?
+  \PCdongke{3}
+  \loigiai{Số hộp bánh là: $30 : 5 = 6$ (hộp).}
+\end{bt}
+
+\begin{bt}
+  Mẹ mua $3$ túi cam, mỗi túi có $8$ quả. Mẹ chia đều số cam đó vào $4$ đĩa. Hỏi mỗi đĩa có bao nhiêu quả cam?
+  \PCdongke{5}
+  \loigiai{Số quả cam mẹ mua: $3 \times 8 = 24$ (quả). Mỗi đĩa có: $24 : 4 = 6$ (quả).}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Có $32$ bạn xếp đều thành $4$ hàng. Hỏi $2$ hàng như thế có bao nhiêu bạn?
+  \PCdongke{5}
+  \loigiai{Mỗi hàng có: $32 : 4 = 8$ (bạn). Hai hàng có: $8 \times 2 = 16$ (bạn).}
+\end{bt}
+
+\begin{bt}
+  Thử thách: Tìm số bí ẩn.
+  \begin{enumerate}
+    \item Một số chia cho $3$ thì được $7$. Số đó là: \dotfill
+    \item $36$ chia cho một số thì được $4$. Số đó là: \dotfill
+    \item Một số chia cho $5$ thì được kết quả bằng $16 : 2$. Số đó là: \dotfill
+  \end{enumerate}
+  \loigiai{a) 21. b) 9. c) 40.}
+\end{bt}
+
+\begin{center}
+  \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
