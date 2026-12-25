@@ -1,0 +1,153 @@
+% BUỔI 4 -- Phép nhân, phép chia
+% Cách dùng: dán vào file phiếu, sau bài cuối của buổi 3 và TRƯỚC dòng \endgroup
+% Dùng lại các lệnh \PC... đã khai báo cho buổi 3
+\newpage
+% đánh lại số bài từ 1
+\makeatletter\@ifundefined{c@bt}{}{\setcounter{bt}{0}}\makeatother
+
+\begin{bt}
+  Điền số thích hợp vào chỗ trống
+  \par\nopagebreak\medskip
+  {\centering\renewcommand{\arraystretch}{2.1}\Large
+  \begin{tabular}{|>{\centering\arraybackslash}p{5cm}|>{\centering\arraybackslash}p{5cm}|}
+    \hline
+    $\mathbf{4 \times 1 = 4}$ & $\mathbf{4 : 4 = 1}$\\ \hline
+    $4 \times 2 = \underline{\hspace{1cm}}$ & $8 : \underline{\hspace{.8cm}} = 2$\\ \hline
+    $4 \times \underline{\hspace{.8cm}} = 24$ & $24 : \underline{\hspace{.8cm}} = 6$\\ \hline
+    $\underline{\hspace{1cm}} \times 5 = 20$ & $\underline{\hspace{1cm}} : 3 = 5$\\ \hline
+    $8 \times 3 = \underline{\hspace{1cm}}$ & $32 : \underline{\hspace{1cm}} = 8$\\ \hline
+    $6 \times \underline{\hspace{.8cm}} = 18$ & $\underline{\hspace{1cm}} : 4 = 3$\\ \hline
+    $18 : \underline{\hspace{.8cm}} = 9$ & $36 : 4 = \underline{\hspace{1cm}}$\\ \hline
+  \end{tabular}\par}
+\end{bt}
+
+\begin{bt}
+  Điền số thích hợp vào chỗ trống
+  \PChinh{\begin{tikzpicture}[scale=1.15,every node/.append style={transform shape}]
+    % hàng 1: gà
+    \PCdat{0}{.25}{1.45}{\PCGaMai}\PCoso{0}{-1.05}{30}
+    \PCmuiten{1.0}{.1}{2.9}{.1}{: 5}
+    \PCdat{3.6}{.15}{1.1}{\PCTrungNo}\PCdat{4.4}{.15}{1.1}{\PCTrungNo}
+    \PCoso{4.0}{-1.05}{}
+    \PCmuiten{5.0}{.1}{6.9}{.1}{\times 2}
+    \PCdat{7.6}{.3}{1.35}{\PCGaMai}\PCdat{8.35}{-.05}{.75}{\PCGaCon}
+    \PCoso{7.8}{-1.05}{}
+    \PCmuiten{9.0}{.1}{10.8}{.1}{: 4}
+    \PCdat{11.7}{.3}{1.45}{\PCGaTrong}\PCoso{11.7}{-1.05}{}
+    % hàng 2: ong
+    \begin{scope}[shift={(0,-3.4)}]
+      \PCdat{0}{.25}{1.4}{\PCOng}\PCoso{0}{-1.05}{18}
+      \PCmuiten{1.0}{.1}{2.9}{.1}{: 3}
+      \PCdat{4.0}{.15}{1.05}{\PCXeHoa}\PCoso{4.0}{-1.05}{}
+      \PCmuiten{5.1}{.1}{6.9}{.1}{\times 5}
+      \PCdat{7.55}{.3}{1.25}{\PCOng}\PCdat{8.3}{.0}{.95}{\PCHuMat}\PCoso{7.8}{-1.05}{}
+      \PCmuiten{9.0}{.1}{10.8}{.1}{: 10}
+      \PCdat{11.7}{.12}{.85}{\PCToOng}\PCoso{11.7}{-1.05}{}
+    \end{scope}
+  \end{tikzpicture}}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Từ các thẻ bài sau đây, em hãy lập phép chia thích hợp
+  \PChinh{\begin{tikzpicture}
+    \foreach \pcs [count=\pck from 0] in {18,24,6,3}{\PCUno{\pck*3.1}{\pcs}}
+    \begin{scope}[shift={(.3,-3.0)}]\PCdongchia{0}\PCdongchia{-1.3}\end{scope}
+    \begin{scope}[shift={(0,-7.6)}]
+      \PCBaiTay{0}{8}{3}{black}\PCBaiTay{3.1}{6}{1}{pcDo}\PCBaiTay{6.2}{2}{2}{pcDo}\PCBaiTay{9.3}{4}{4}{black}
+    \end{scope}
+    \begin{scope}[shift={(.3,-10.6)}]\PCdongchia{0}\PCdongchia{-1.3}\end{scope}
+  \end{tikzpicture}}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Em hãy giúp con rắn đi về đích bằng cách thực hiện các phép chia sau:
+  \PChinh{\begin{tikzpicture}[scale=1.38,every node/.append style={transform shape}]
+    \def\pcrr{1.0}\def\pcRR{2.6}
+    \coordinate (C1) at (6.6,3.5); \coordinate (C2) at (3.0,3.5);
+    % các ô đường đi (vẽ 2 lần: lần 1 làm viền bóng tím, lần 2 là ô trắng)
+    \PCdef\PCduongdi[1]{%
+      \foreach \pca in {0,36,72,108,144}{\path[#1] ($(C1)+(\pca:\pcrr)$) -- ($(C1)+(\pca:\pcRR)$) arc[start angle=\pca,end angle=\pca+36,radius=\pcRR] -- ($(C1)+(\pca+36:\pcrr)$) arc[start angle=\pca+36,end angle=\pca,radius=\pcrr] -- cycle;}
+      \foreach \pca in {0,-36,-72,-108,-144}{\path[#1] ($(C2)+(\pca:\pcrr)$) -- ($(C2)+(\pca:\pcRR)$) arc[start angle=\pca,end angle=\pca-36,radius=\pcRR] -- ($(C2)+(\pca-36:\pcrr)$) arc[start angle=\pca-36,end angle=\pca,radius=\pcrr] -- cycle;}
+      \path[#1] (7.6,3.5) rectangle (9.2,2.3); \path[#1] (7.6,2.3) rectangle (9.2,1.1); \path[#1] (7.6,1.1) arc (180:360:.8) -- cycle;
+      \path[#1] (.4,3.5) rectangle (2.0,4.7); \path[#1] (.4,4.7) rectangle (2.0,5.9); \path[#1] (.4,5.9) arc (180:0:.8) -- cycle;}
+    \begin{scope}[shift={(-.14,-.12)}]\PCduongdi{fill=pcXamTim,draw=pcXamTim,line width=9pt,line join=round}\end{scope}
+    \PCduongdi{fill=white,draw=black,line width=1.6pt}
+    \foreach \pca/\pct in {0/10 : 2 =,36/12 : 3 =,72/20 : 4 =,108/0 : 5 =,144/18 : 2 =}{%
+      \pgfmathsetmacro\pcm{\pca+18}\pgfmathsetmacro\pcq{\pcm>90?\pcm-180:\pcm}
+      \node[font=\small,rotate=\pcq] at ($(C1)+(\pcm:1.8)$) {$\pct$};}
+    \foreach \pca/\pct in {0/24 : 4 =,-36/15 : 3 =,-72/28 : 4 =,-108/30 : 5 =,-144/16 : 2 =}{%
+      \pgfmathsetmacro\pcm{\pca-18}\pgfmathsetmacro\pcq{\pcm<-90?\pcm+180:\pcm}
+      \node[font=\small,rotate=\pcq] at ($(C2)+(\pcm:1.8)$) {$\pct$};}
+    \node[font=\small] at (8.4,2.9) {$12 : 2 =$};
+    \node[font=\small] at (8.4,1.7) {$9 : 3 =$};
+    \node[font=\small] at (1.2,4.1) {$32 : 4 =$};
+    \node[font=\small] at (1.2,5.3) {$45 : 5 =$};
+    \foreach \pcx in {0,...,7}{\fill[black] (.4+\pcx*.2,5.9) rectangle ++(.1,.1); \fill[black] (.5+\pcx*.2,6.0) rectangle ++(.1,.1);}
+    % đích
+    \fill[pcNau!80!black] (1.1,6.6) rectangle (1.25,7.6);
+    \filldraw[fill=pcDo,draw=pcDoDam,line width=1pt] (.3,7.3) -- (1.9,7.3) -- (2.25,7.55) -- (1.9,7.8) -- (.3,7.8) -- cycle;
+    \node[font=\bfseries,text=white] at (1.2,7.55) {FINISH};
+    \PCdat{.75}{8.35}{.95}{\PCRan}
+    % xuất phát
+    \node[star,star points=8,star point ratio=1.7,fill=pcTim!60,draw=pcVien,line width=.8pt,minimum size=1.7cm,rotate=10] at (9.9,.4) {};
+    \node[font=\bfseries,text=pcVang,rotate=-20] at (9.9,.4) {START};
+    \PCdat{5.2}{.05}{1.05}{\PCXucXac}
+    % thang và rắn
+    \begin{scope}[shift={(5.75,2.35)}]\PCThang{pcDo}{1.75}\end{scope}
+    \draw[pcDo,line width=2.5pt,-stealth] (7.2,1.75) -- (6.1,1.75);
+    \PCdat{6.6}{3.8}{.95}{\PCRan}
+    \begin{scope}[shift={(2.15,4.55)}]\PCThang{pcLa}{1.75}\end{scope}
+    \draw[pcLa!80!black,line width=2.5pt,-stealth] (2.5,5.2) -- (3.6,5.2);
+    \PCdat{3.0}{3.3}{.9}{\PCRan}
+    \node[star,star points=10,star point ratio=1.5,fill=pcVang,draw=pcDo,line width=.7pt,minimum size=1.3cm] at (3.7,6.4) {};
+    \node[font=\footnotesize\bfseries,text=pcTim,rotate=-25] at (3.7,6.4) {OH NO!};
+    \node[star,star points=10,star point ratio=1.4,fill=pcLaNhat,draw=pcLaDam,line width=.7pt,minimum size=1.2cm] at (6.5,.75) {};
+    \node[font=\footnotesize\bfseries,text=pcTim,rotate=-25] at (6.5,.75) {YES!};
+  \end{tikzpicture}}
+\end{bt}
+
+\begin{bt}
+  Có $24$ quyển vở chia đều cho $4$ bạn. Hỏi mỗi bạn được bao nhiêu quyển vở?
+  \PCdongke{3}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Cô giáo có $30$ bông hoa, cô cắm vào mỗi lọ $5$ bông. Hỏi cô cắm được bao nhiêu lọ hoa?
+  \PCdongke{3}
+\end{bt}
+
+\begin{bt}
+  Mẹ xếp đều $27$ quả cam vào $3$ đĩa. Hỏi mỗi đĩa có bao nhiêu quả cam?
+  \PCdongke{3}
+\end{bt}
+
+\begin{bt}
+  Điền số thích hợp vào chỗ trống
+  \PChinh{\begin{tikzpicture}
+    \PCThap{0}{0}{20}{4}{}\PCThap{5.2}{0}{}{3}{6}\PCThap{10.4}{0}{16}{}{2}
+    \PCThap{0}{-4.0}{21}{3}{}\PCThap{5.2}{-4.0}{35}{}{5}\PCThap{10.4}{-4.0}{}{4}{8}
+  \end{tikzpicture}}
+\end{bt}
+
+\newpage
+\begin{bt}
+  \par\nopagebreak
+  {\centering\itshape\Large Tìm đường về nhà cho chú ong, biết chú ong\\ chỉ đi qua các ô phép tính có kết quả lớn hơn $5$.\\ Hãy tô màu đường về nhà của chú ong\par}
+  \PChinh{\begin{tikzpicture}[scale=1.3]
+    \PCdef\PClucgiacO[4]{% cột, hàng, nội dung, màu
+      \pgfmathsetmacro\pcx{#1*1.5}\pgfmathsetmacro\pcy{-#2*1.732-(mod(#1,2)==0?.866:0)}
+      \filldraw[fill=#4,draw=black,line width=2.6pt,line join=round] (\pcx,\pcy) ++(0:1) -- ++(120:1) -- ++(180:1) -- ++(240:1) -- ++(300:1) -- ++(0:1) -- cycle;
+      \node[font=\Large] at (\pcx,\pcy) {$#3$};}
+    % đường đúng: 0/0, 0/1, 1/2, 2/1, 3/1, 4/1, 4/2
+    \foreach \pcc/\pcr/\pct in {0/0/3 \times 4,0/1/18 : 3,0/2/16 : 4,1/1/12 : 3,1/2/5 \times 2,1/3/2 \times 2,2/0/15 : 3,2/1/24 : 3,2/2/20 : 5,3/0/0 : 5,3/1/4 \times 4,3/2/18 : 9,3/3/25 : 5,4/0/8 : 2,4/1/35 : 5,4/2/2 \times 8,5/0/10 : 2,5/1/4 \times 1,5/2/30 : 6}{\PClucgiacO{\pcc}{\pcr}{\pct}{white}}
+    \PClucgiacO{1}{0}{}{pcVang}\PCdat{1.5}{0}{1.6}{\PCOng}
+    \PClucgiacO{5}{3}{}{pcVang}
+    \begin{scope}[shift={(7.5,-5.25)},scale=.9]
+      \foreach \pcy/\pcw in {.45/.25,.22/.45,0/.55,-.22/.5,-.42/.32}{\filldraw[fill=pcCam!90!pcVang,draw=pcCam!60!black,line width=.6pt,rounded corners=3pt] (-\pcw,\pcy-.1) rectangle (\pcw,\pcy+.1);}
+      \fill[pcNau!60!black] (0,-.05) circle (.17);
+    \end{scope}
+  \end{tikzpicture}}
+\end{bt}
