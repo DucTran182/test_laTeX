@@ -133,7 +133,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                              BUỔI 3
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\hktuan{2}{1}
+\hktuan{2}{2}
 \begin{center}
   {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B\\[3pt] CHỦ ĐỀ: PHÉP CHIA (BUỔI 3)}
 \end{center}
@@ -200,7 +200,53 @@
   \end{tikzpicture}}
   \loigiai{Thẻ số: $28:4=7$; $28:7=4$. Thẻ bài: $10:2=5$; $10:5=2$.}
 \end{bt}
+\begin{bt}
+  $18$ bạn được chia vào $3$ nhóm. Hỏi mỗi nhóm có tất cả bao nhiêu bạn?
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx in {0,...,5}{%
+      \PKdat{\pkx*.85}{0}{.75}{\PKBanTrai}\PKdat{\pkx*.85}{-.85}{.75}{\PKBanGai}\PKdat{\pkx*.85}{-1.7}{.75}{\PKBanTrai}}
+    \PKchiadeu{5.0}{6.9}{-.85}
+    \foreach \pkk in {1,2,3}{\draw[pknhom] (7.3,{1.2-\pkk*1.05}) rectangle (12.5,{.3-\pkk*1.05});
+      \PKnhan{9.9}{.75-\pkk*1.05}{Nhóm $\pkk$: ? bạn}}
+  \end{tikzpicture}}
+  \PKtraloi
+  \loigiai{Mỗi nhóm có: $18:3=6$ (bạn).}
+\end{bt}
+\begin{bt}
+  An có $35$ viên bi, An muốn chia đều số bi thành $7$ túi nhỏ. Hỏi mỗi túi có bao nhiêu viên bi?
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx in {0,...,6}{\foreach \pky in {0,...,4}{\PKdat{\pkx*.5}{-\pky*.5}{1}{\PKBi}}}
+    \PKchiadeu{3.5}{5.4}{-1}
+    \foreach \pkk in {0,1,2,3}{\PKdat{6.3+\pkk*1.6}{-.2}{.95}{\PKTui}}
+    \foreach \pkk in {0,1,2}{\PKdat{7.1+\pkk*1.6}{-1.8}{.95}{\PKTui}}
+    \PKnhan{11.9}{-1.9}{? viên}
+  \end{tikzpicture}}
+  \PKtraloi
+  \loigiai{Mỗi túi có: $35:7=5$ (viên bi).}
+\end{bt}
 
+%---------- BUỔI 3 - Bài 7 ----------
+\begin{bt}
+  Lớp IQ2 có $10$ bạn học sinh, $2$ bạn cùng ngồi một bàn. Hỏi có bao nhiêu bàn được ngồi vào?
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx in {0,...,4}{\PKdat{\pkx*.95}{0}{.9}{\PKBanTrai}\PKdat{\pkx*.95}{-1.05}{.9}{\PKBanGai}}
+    \draw[pkVien,line width=1.2pt,-stealth] (4.7,-.5) -- (7.0,-.5) node[midway,above,font=\small\bfseries] {$2$ bạn một bàn};
+    \PKdat{8.8}{-.45}{1.1}{\PKBanTrai}\PKdat{9.8}{-.45}{1.1}{\PKBanGai}\PKdat{9.3}{-1.05}{1.2}{\PKBan}
+    \PKnhan{12}{-.8}{? bàn}
+  \end{tikzpicture}}
+  \PKtraloi
+  \loigiai{Số bàn được ngồi là: $10:2=5$ (bàn).}
+\end{bt}
+
+%---------- BUỔI 3 - Bài 8 ----------
+\begin{bt}
+  Điền số thích hợp vào chỗ trống
+  \PKhinh{\begin{tikzpicture}
+    \PKThap{0}{0}{10}{2}{5}\PKThap{5.2}{0}{}{4}{5}\PKThap{10.4}{0}{15}{5}{}
+    \PKThap{0}{-4.0}{12}{2}{}\PKThap{5.2}{-4.0}{12}{4}{}\PKThap{10.4}{-4.0}{}{5}{5}
+  \end{tikzpicture}}
+  \loigiai{Hàng trên: $20$ (đỉnh tháp thứ hai); $3$ (tháp thứ ba). Hàng dưới: $6$; $3$; $25$.}
+\end{bt}
 \newpage
 %---------- BUỔI 3 - Bài 4 ----------
 \begin{bt}
@@ -250,64 +296,8 @@
   \end{tikzpicture}}
   \loigiai{Lần lượt từ START đến FINISH: $2:2=1$; $6:3=2$; $8:2=4$; $0:8=0$; $15:5=3$; $12:4=3$; $14:7=2$; $16:8=2$; $16:4=4$; $20:10=2$; $18:6=3$; $24:8=3$; $24:12=2$; $75:25=3$.}
 \end{bt}
-
-\newpage
-%---------- BUỔI 3 - Bài 5 ----------
 \begin{bt}
-  $18$ bạn được chia vào $3$ nhóm. Hỏi mỗi nhóm có tất cả bao nhiêu bạn?
-  \PKhinh{\begin{tikzpicture}
-    \foreach \pkx in {0,...,5}{%
-      \PKdat{\pkx*.85}{0}{.75}{\PKBanTrai}\PKdat{\pkx*.85}{-.85}{.75}{\PKBanGai}\PKdat{\pkx*.85}{-1.7}{.75}{\PKBanTrai}}
-    \PKchiadeu{5.0}{6.9}{-.85}
-    \foreach \pkk in {1,2,3}{\draw[pknhom] (7.3,{1.2-\pkk*1.05}) rectangle (12.5,{.3-\pkk*1.05});
-      \PKnhan{9.9}{.75-\pkk*1.05}{Nhóm $\pkk$: ? bạn}}
-  \end{tikzpicture}}
-  \PKtraloi
-  \loigiai{Mỗi nhóm có: $18:3=6$ (bạn).}
-\end{bt}
-
-%---------- BUỔI 3 - Bài 6 ----------
-\begin{bt}
-  An có $35$ viên bi, An muốn chia đều số bi thành $7$ túi nhỏ. Hỏi mỗi túi có bao nhiêu viên bi?
-  \PKhinh{\begin{tikzpicture}
-    \foreach \pkx in {0,...,6}{\foreach \pky in {0,...,4}{\PKdat{\pkx*.5}{-\pky*.5}{1}{\PKBi}}}
-    \PKchiadeu{3.5}{5.4}{-1}
-    \foreach \pkk in {0,1,2,3}{\PKdat{6.3+\pkk*1.6}{-.2}{.95}{\PKTui}}
-    \foreach \pkk in {0,1,2}{\PKdat{7.1+\pkk*1.6}{-1.8}{.95}{\PKTui}}
-    \PKnhan{11.9}{-1.9}{? viên}
-  \end{tikzpicture}}
-  \PKtraloi
-  \loigiai{Mỗi túi có: $35:7=5$ (viên bi).}
-\end{bt}
-
-%---------- BUỔI 3 - Bài 7 ----------
-\begin{bt}
-  Lớp IQ2 có $10$ bạn học sinh, $2$ bạn cùng ngồi một bàn. Hỏi có bao nhiêu bàn được ngồi vào?
-  \PKhinh{\begin{tikzpicture}
-    \foreach \pkx in {0,...,4}{\PKdat{\pkx*.95}{0}{.9}{\PKBanTrai}\PKdat{\pkx*.95}{-1.05}{.9}{\PKBanGai}}
-    \draw[pkVien,line width=1.2pt,-stealth] (4.7,-.5) -- (7.0,-.5) node[midway,above,font=\small\bfseries] {$2$ bạn một bàn};
-    \PKdat{8.8}{-.45}{1.1}{\PKBanTrai}\PKdat{9.8}{-.45}{1.1}{\PKBanGai}\PKdat{9.3}{-1.05}{1.2}{\PKBan}
-    \PKnhan{12}{-.8}{? bàn}
-  \end{tikzpicture}}
-  \PKtraloi
-  \loigiai{Số bàn được ngồi là: $10:2=5$ (bàn).}
-\end{bt}
-
-%---------- BUỔI 3 - Bài 8 ----------
-\begin{bt}
-  Điền số thích hợp vào chỗ trống
-  \PKhinh{\begin{tikzpicture}
-    \PKThap{0}{0}{10}{2}{5}\PKThap{5.2}{0}{}{4}{5}\PKThap{10.4}{0}{15}{5}{}
-    \PKThap{0}{-4.0}{12}{2}{}\PKThap{5.2}{-4.0}{12}{4}{}\PKThap{10.4}{-4.0}{}{5}{5}
-  \end{tikzpicture}}
-  \loigiai{Hàng trên: $20$ (đỉnh tháp thứ hai); $3$ (tháp thứ ba). Hàng dưới: $6$; $3$; $25$.}
-\end{bt}
-
-\newpage
-%---------- BUỔI 3 - Bài 9 ----------
-\begin{bt}
-  \par\nopagebreak
-  {\centering\itshape\Large Tìm đường về nhà cho chú ong, biết chú ong\\ chỉ đi qua các ô phép tính có kết quả nhỏ hơn $6$.\\ Hãy tô màu đường về nhà của chú ong\par}
+  Tìm đường về nhà cho chú ong, biết chú ong chỉ đi qua các ô phép tính có kết quả nhỏ hơn $6$. Hãy tô màu đường về nhà của chú ong.
   \PKhinh{\begin{tikzpicture}[scale=1.3]
     \providecommand{\PKlucgiacO}{}\renewcommand{\PKlucgiacO}[4]{% cột, hàng, nội dung, màu
       \pgfmathsetmacro\pkx{#1*1.5}\pgfmathsetmacro\pky{-#2*1.732-(mod(#1,2)==0?.866:0)}
@@ -323,6 +313,10 @@
   \end{tikzpicture}}
   \loigiai{Đường về nhà đi qua các ô: $12:3$; $15:3$; $16:4$; $2\times2$; $24:12$; $0:15$; $6:3$; $44:44$; $24:6$; $45:15$.}
 \end{bt}
+
+\newpage
+%---------- BUỔI 3 - Bài 9 ----------
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                              BUỔI 4
@@ -419,8 +413,11 @@
 \begin{bt}
   Điền kết quả vào vòng ngoài của bánh xe phép chia.
   \PKhinh{\begin{tikzpicture}
-    \foreach \pkx/\pkchia/\pkm/\pkds in {0/{: 2}/pkVang/{4,10,16,8,20,14,6,18},8.2/{: 5}/pkXanhNhat/{10,25,40,15,50,30,5,45}}{%
-      \begin{scope}[shift={(\pkx,0)}]
+    \foreach \pkx/\pky/\pkchia/\pkm/\pkds in {
+        0/0/{: 2}/pkVang/{4,10,16,8,20,14,6,18},     8.2/0/{: 5}/pkXanhNhat/{10,25,40,15,50,30,5,45},
+        0/-7.5/{: 3}/pkLaNhat/{9,21,6,27,15,30,18,24},  8.2/-7.5/{: 4}/pkXamTim/{20,8,36,16,28,12,40,32},
+        0/-15/{: 6}/pkNauNhat/{12,30,18,48,24,54,36,42},  8.2/-15/{: 7}/pkVang/{21,42,14,56,28,63,35,49}}{%
+      \begin{scope}[shift={(\pkx,\pky)}]
         \filldraw[fill=white,draw=pkVien,line width=1.2pt] (0,0) circle (3.6);
         \filldraw[fill=\pkm!60,draw=pkVien,line width=1pt] (0,0) circle (2.35);
         \foreach \pkg in {0,45,...,315}{\draw[pkVien,line width=.8pt] (\pkg+22.5:1) -- (\pkg+22.5:3.6);}
@@ -429,9 +426,10 @@
         \foreach \pkv [count=\pkk from 0] in \pkds {\node[font=\Large] at (90-\pkk*45:1.72) {$\pkv$};}
       \end{scope}}
   \end{tikzpicture}}
-  \loigiai{Bánh xe chia $2$ (từ số trên cùng, theo chiều kim đồng hồ): $2,5,8,4,10,7,3,9$. Bánh xe chia $5$: $2,5,8,3,10,6,1,9$.}
+  \loigiai{Kết quả ghi từ số trên cùng, theo chiều kim đồng hồ. Chia $2$: $2,5,8,4,10,7,3,9$. Chia $5$: $2,5,8,3,10,6,1,9$. Chia $3$: $3,7,2,9,5,10,6,8$. Chia $4$: $5,2,9,4,7,3,10,8$. Chia $6$: $2,5,3,8,4,9,6,7$. Chia $7$: $3,6,2,8,4,9,5,7$.}
 \end{bt}
 
+\newpage
 %---------- BUỔI 4 - Bài 7 ----------
 \begin{bt}
   Giải mật mã: Tính kết quả, tìm chữ cái ứng với mỗi kết quả trong bảng rồi viết vào ô bên dưới.
@@ -440,20 +438,18 @@
   \begin{tabular}{|l|*{8}{>{\centering\arraybackslash}p{.9cm}|}}
     \hline
     \textbf{Kết quả} & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$\\ \hline
-    \textbf{Chữ cái} & H & C & G & Ọ & I & Ỏ & A & N\\ \hline
+    \textbf{Chữ cái} & T & O & H & G & I & K & A & N\\ \hline
   \end{tabular}\par}
   \PKhinh{\begin{tikzpicture}
-    \foreach \pkt/\pkx in {6 : 3/0,25 : 5/2,12 : 4/4,16 : 4/7,30 : 5/9,21 : 3/11,18 : 3/13}{%
-      \filldraw[fill=pkXanhNhat,draw=pkXanh!70!black,line width=1pt,rounded corners=4pt] (\pkx,0) rectangle (\pkx+1.8,.9);
-      \node[font=\large] at (\pkx+.9,.45) {$\pkt$};
-      \draw[pko] (\pkx+.2,-1.3) rectangle (\pkx+1.6,-.2);}
+    \foreach \pkt/\pkx in {6 : 3/0,12 : 4/1.65,32 : 4/3.3,45 : 5/4.95,
+                           10 : 5/7.3,30 : 5/8.95,16 : 8/10.6,40 : 5/12.25,36 : 4/13.9}{%
+      \filldraw[fill=pkXanhNhat,draw=pkXanh!70!black,line width=1pt,rounded corners=4pt] (\pkx,0) rectangle (\pkx+1.5,.9);
+      \node[font=\large] at (\pkx+.75,.45) {$\pkt$};
+      \draw[pko] (\pkx+.15,-1.3) rectangle (\pkx+1.35,-.2);}
   \end{tikzpicture}}
   \noindent Câu bí mật là: \makebox[8cm]{\dotfill}
-  \loigiai{Kết quả: $2,5,3,4,6,7,6$. Câu bí mật là: HỌC GIỎI.}
+  \loigiai{Kết quả: $2,3,8,9$; $2,6,2,8,9$. Câu bí mật là: TOAN TITAN.}
 \end{bt}
-
-\newpage
-%---------- BUỔI 4 - Bài 8 ----------
 \begin{bt}
   Có $20$ cái bánh quy, mẹ xếp vào mỗi đĩa $4$ cái. Hỏi mẹ xếp được mấy đĩa bánh?
   \PKhinh{\begin{tikzpicture}
@@ -487,6 +483,7 @@
   \noindent Đáp số: \makebox[6cm]{\dotfill}
   \loigiai{Số kẹo cô có là: $3\times6=18$ (cái). Mỗi bạn được: $18:2=9$ (cái).}
 \end{bt}
+
 
 \endgroup
 \end{document}
