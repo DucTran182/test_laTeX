@@ -1,0 +1,678 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+%==============================================================
+% TĐ_PBT_PRE1_HK2_Tuan02 -- Khối lập phương, khối hộp chữ nhật
+%                          -- Làm quen âm h và vần au, âu, êu
+% PHẦN A: màu, lệnh, hình.   PHẦN B: đề bài (mỗi \newpage là một trang).
+%==============================================================
+\begingroup\raggedbottom
+
+%==================== A. MÀU VÀ LỆNH ====================
+\definecolor{pkDo}{RGB}{222,52,56}      \definecolor{pkCam}{RGB}{244,146,44}
+\definecolor{pkVang}{RGB}{255,208,66}   \definecolor{pkLa}{RGB}{110,188,72}
+\definecolor{pkNgoc}{RGB}{66,190,184}   \definecolor{pkXanh}{RGB}{92,190,232}
+\definecolor{pkLam}{RGB}{66,100,230}    \definecolor{pkTim}{RGB}{156,100,222}
+\definecolor{pkHong}{RGB}{246,120,188}  \definecolor{pkNau}{RGB}{160,104,62}
+\definecolor{pkXam}{RGB}{150,150,154}   \definecolor{pkVien}{RGB}{70,62,60}
+\definecolor{pkLyDam}{RGB}{33,89,104}   \definecolor{pkLyNhat}{RGB}{57,138,160}
+
+\tikzset{
+  every picture/.append style={line cap=round,line join=round},
+  pknet/.style={draw=pkVien,line width=.8pt},
+  pkchu/.style={font=\fontfamily{qag}\selectfont\bfseries\Large,inner sep=0pt},
+  pktu/.style={font=\fontfamily{qag}\selectfont\Large,inner sep=3pt,minimum height=.85cm,minimum width=2.1cm,
+               draw=pkLa!50!black,fill=pkLa!16,rounded corners=11pt},
+}
+\providecommand{\PKem}{}\renewcommand{\PKem}[3]{\node[inner sep=0pt] at (#1) {\twemoji[height=#2]{#3}};}
+\providecommand{\PKhinh}{}\renewcommand{\PKhinh}[1]{\par\nopagebreak\smallskip{\centering#1\par}}
+% hai dòng tiêu đề và dòng họ tên: \PKtieude{môn}{chủ đề}
+\providecommand{\PKtieude}{}\renewcommand{\PKtieude}[2]{%
+  \hktuan{2}{02}
+  \par\medskip
+  \begin{center}
+    {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP #1 PRE1}\\[3pt]
+    {\color{mauchinh!120}\bfseries\large CHỦ ĐỀ 02: #2}
+  \end{center}
+  {\color{black}\bfseries\fontfamily{qag}\selectfont\noindent Họ và Tên HS:\dotfill\ Lớp:\dotfill\ Ngày:\dotfill\par}\smallskip}
+
+%---------- Khối hộp xiên: \PKhop{x}{y}{rộng}{cao}{sâu}{màu} ----------
+\providecommand{\PKhop}{}\renewcommand{\PKhop}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \colorlet{pkmau}{#6}
+    \filldraw[pknet,fill=pkmau] (0,0) rectangle (#3,#4);
+    \filldraw[pknet,fill=pkmau!55!white] (0,#4)--++(.6*#5,.5*#5)--++(#3,0)--++(-.6*#5,-.5*#5)--cycle;
+    \filldraw[pknet,fill=pkmau!82!black] (#3,0)--++(.6*#5,.5*#5)--++(0,#4)--++(-.6*#5,-.5*#5)--cycle;
+  \end{scope}}
+%---------- Khối đẳng cự (bài 8, 9) ----------
+\tikzset{pkvl/.style={draw=pkVien!70,line width=.5pt}}
+\tikzset{pkiso/.style={x={(.866cm,-.5cm)},y={(-.866cm,-.5cm)},z={(0cm,1cm)}}}
+\providecommand{\PKlap}{}\renewcommand{\PKlap}[6]{% a, b, z, mặt trên, mặt trái, mặt phải
+  \filldraw[pkvl,fill=#4] (#1,#2,#3+1)--(#1+1,#2,#3+1)--(#1+1,#2+1,#3+1)--(#1,#2+1,#3+1)--cycle;
+  \filldraw[pkvl,fill=#5] (#1,#2+1,#3)--(#1+1,#2+1,#3)--(#1+1,#2+1,#3+1)--(#1,#2+1,#3+1)--cycle;
+  \filldraw[pkvl,fill=#6] (#1+1,#2,#3)--(#1+1,#2+1,#3)--(#1+1,#2+1,#3+1)--(#1+1,#2,#3+1)--cycle;}
+% màu các khối của bài 8
+\colorlet{pkXdT}{pkLam!55}\colorlet{pkXdL}{pkLam}\colorlet{pkXdP}{pkLam!42}
+\colorlet{pkTrT}{white}\colorlet{pkTrL}{black!18}\colorlet{pkTrP}{black!8}
+\colorlet{pkXaT}{pkXam!70}\colorlet{pkXaL}{pkXam}\colorlet{pkXaP}{pkXam!75}
+\colorlet{pkDoT}{pkLa!25!pkVang!30}\colorlet{pkDoL}{pkDo}\colorlet{pkDoP}{pkDo!65}
+\colorlet{pkCmT}{pkLa!25!pkVang!30}\colorlet{pkCmL}{pkLa!55!pkVang}\colorlet{pkCmP}{pkLa!40!pkVang!80}
+\colorlet{pkNgT}{pkXam!80}\colorlet{pkNgL}{pkXam}\colorlet{pkNgP}{pkNgoc!80}
+\colorlet{pkHoT}{pkLa!25!pkVang!30}\colorlet{pkHoL}{pkHong}\colorlet{pkHoP}{pkHong!78}
+\colorlet{pkCaT}{pkCam!70!pkVang}\colorlet{pkCaL}{pkCam!85!pkVang}\colorlet{pkCaP}{pkCam!55!pkVang}
+\providecommand{\PKkhoiiso}{}\renewcommand{\PKkhoiiso}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=.82,pkiso]
+    \foreach \pka/\pkb/\pkz/\pkm in {#3}{\PKlap{\pka}{\pkb}{\pkz}{pk\pkm T}{pk\pkm L}{pk\pkm P}}
+  \end{scope}}
+\providecommand{\PKoso}{}\renewcommand{\PKoso}[3]{\node[draw=pkVien,line width=.9pt,rounded corners=2pt,minimum size=1.15cm,font=\LARGE] at (#1,#2) {#3};}
+
+%==================== HÌNH VẼ ====================
+% hộp chữ nhật n x m khối (bài 9)
+\providecommand{\PKchong}{}\renewcommand{\PKchong}[4]{% x, y, số theo a, số theo b
+  \begin{scope}[shift={(#1,#2)},scale=.68,pkiso]
+    \foreach \pki in {1,...,#3}{\foreach \pkj in {#4,...,1}{%
+      \PKlap{\pki-1-#3/2}{#4/2-\pkj}{0}{white}{pkLa!30!pkVang!55}{pkDo!30}}}
+  \end{scope}}
+% rubik: \PKrubik{x}{y}{cạnh ô}
+\providecommand{\PKrubik}{}\renewcommand{\PKrubik}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3,pkiso]
+    \foreach \pki in {0,1,2}{\foreach \pkj in {0,1,2}{%
+      \pgfmathtruncatemacro\pkm{mod(2*\pki+\pkj,4)}\pgfmathtruncatemacro\pkn{mod(\pki+2*\pkj+1,4)}
+      \def\pkA{pkVang}\ifnum\pkm=1\def\pkA{pkDo}\fi\ifnum\pkm=2\def\pkA{pkLa}\fi\ifnum\pkm=3\def\pkA{pkCam}\fi
+      \def\pkB{pkDo}\ifnum\pkn=1\def\pkB{pkNgoc}\fi\ifnum\pkn=2\def\pkB{pkVang}\fi\ifnum\pkn=3\def\pkB{pkLa}\fi
+      \filldraw[pknet,fill=\pkA] (\pki,3,\pkj)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;
+      \filldraw[pknet,fill=\pkB] (3,\pki,\pkj)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;
+      \filldraw[pknet,fill=\pkA!45] (\pki,\pkj,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;}}
+  \end{scope}}
+
+%---------- TIẾNG VIỆT: ảnh kèm từ ----------
+% \PKanh{x}{y}{mã twemoji}{từ}
+\providecommand{\PKanhco}{}\renewcommand{\PKanhco}{2.2cm}
+\providecommand{\PKanh}{}\renewcommand{\PKanh}[4]{%
+  \PKem{#1,#2}{\PKanhco}{#3}\node[pktu] at (#1,#2-1.85) {#4};}
+\providecommand{\PKhoatron}{}\renewcommand{\PKhoatron}[3]{% x, y, vần
+  \draw[pknet,fill=pkCam!8,decorate,decoration={bumps,segment length=4.6mm,amplitude=1.6mm}] (#1,#2) circle (1.35);
+  \node[pkchu,font=\fontfamily{qag}\selectfont\bfseries\Huge] at (#1,#2) {#3};}
+\providecommand{\PKghepvan}{}\renewcommand{\PKghepvan}[4]{% x, y, âm đầu, vần
+  \begin{scope}[shift={(#1,#2)}]
+    \filldraw[draw=pkLam!80,line width=1pt,fill=white] (-1.5,0) rectangle (1.5,-1.9);
+    \draw[pkLam!80,line width=1pt] (-1.5,-.95)--(1.5,-.95) (0,0)--(0,-.95);
+    \node[pkchu] at (-.75,-.48) {#3}; \node[pkchu,text=pkDo] at (.75,-.48) {#4};
+    \node[pkchu] at (0,-1.42) {#3{\color{pkDo}#4}};
+  \end{scope}}
+% cây nấm: \PKnam{x}{y}{từ}
+\providecommand{\PKnam}{}\renewcommand{\PKnam}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \filldraw[pknet,fill=white] (-.36,0)--(-.32,-1) .. controls (-.3,-1.5) and (.4,-1.5) .. (.38,-1)--(.3,0)--cycle;
+    \filldraw[pknet,fill=white] (-1.25,0) .. controls (-1.2,1.25) and (1.2,1.3) .. (1.25,0) .. controls (.6,-.32) and (-.6,-.32) .. cycle;
+    \node[pkchu] at (0,.36) {#3};
+  \end{scope}}
+% chữ nét đứt để đồ: \PKdo{x}{y}{từ}
+\providecommand{\PKdochu}{}\renewcommand{\PKdochu}[3]{%
+  \draw[pkVien!60,line width=.5pt] (#1-1.6,#2+.82)--(#1+1.6,#2+.82) (#1-1.6,#2-.32)--(#1+1.6,#2-.32);
+  \node[anchor=base,inner sep=0pt] at (#1,#2-.32)
+    {\fontfamily{qag}\fontsize{38}{40}\selectfont\pdfliteral{q 1 Tr 0.5 w [1.6 1.6] 0 d 0.35 G}#3\pdfliteral{Q}};}
+% vòng vần, nhãn tên
+\providecommand{\PKvan}{}\renewcommand{\PKvan}[3]{% x, y, vần
+  \draw[pkLa!60!black,fill=pkLa!35,decorate,decoration={bumps,segment length=2.6mm,amplitude=.7mm}] (#1,#2) circle (.95);
+  \node[pkchu,font=\fontfamily{qag}\selectfont\bfseries\huge] at (#1,#2) {#3};}
+\providecommand{\PKvat}{}\renewcommand{\PKvat}[4]{%
+  \PKem{#1,#2}{2.4cm}{#3}\node[pktu,fill=white,draw=pkVien] at (#1,#2-1.85) {#4};}
+
+%---------- Hình Tết (bài nối bóng): \PK...{x}{y}{màu chính}{màu phụ}{màu nhấn} ----------
+\providecommand{\PKlong}{}\renewcommand{\PKlong}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[#3,line width=1pt] (0,1.25)--(0,.75) (0,-.75)--(0,-1.3) (-.12,-1.3)--(0,-1)--(.12,-1.3);
+    \fill[#3] (0,0) ellipse (.82 and .7);
+    \foreach \pkw in {.25,.55}{\draw[#4,line width=.8pt] (0,0) ellipse [x radius=\pkw, y radius=.7];}
+    \fill[#5] (-.38,.62) rectangle (.38,.82) (-.38,-.82) rectangle (.38,-.62);
+  \end{scope}}
+\providecommand{\PKhoamai}{}\renewcommand{\PKhoamai}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \pkg in {0,72,144,216,288}{\fill[#3,rotate=\pkg] (0,0) .. controls (-.9,.45) and (-.55,1.15) .. (-.12,.93) -- (0,.8) -- (.12,.93) .. controls (.55,1.15) and (.9,.45) .. (0,0);}
+    \foreach \pkg in {0,72,144,216,288}{\draw[#4,line width=.8pt,rotate=\pkg] (0,0)--(0,.45); \fill[#5,rotate=\pkg] (0,.48) circle (.07);}
+    \fill[#5] (0,0) circle (.13);
+  \end{scope}}
+\providecommand{\PKlixi}{}\renewcommand{\PKlixi}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \pkx/\pkg in {-.45/9,.45/-11}{\begin{scope}[shift={(\pkx,0)},rotate=\pkg]
+      \fill[#3,rounded corners=2pt] (-.55,-.9) rectangle (.55,.9);
+      \draw[#4,line width=.8pt] (-.55,.45) .. controls (-.2,.2) and (.2,.2) .. (.55,.45);
+      \fill[#5] (0,.3) circle (.17);
+    \end{scope}}
+  \end{scope}}
+\providecommand{\PKmay}{}\renewcommand{\PKmay}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[#3] (-.7,-.1) circle (.55) (0,.25) circle (.7) (.75,0) circle (.55) (-.1,-.3) circle (.55);
+    \draw[#4,line width=1pt] (-.75,-.1) arc (180:-90:.3) arc (-90:-240:.18) (.15,.2) arc (180:-90:.3) arc (-90:-240:.18);
+  \end{scope}}
+\providecommand{\PKrong}{}\renewcommand{\PKrong}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \pkx/\pky in {-.95/-.35,0/-.6,.95/-.45}{\draw[#5,line width=1.6pt] (\pkx,\pky)--(\pkx,\pky-.55)--++(-.18,-.35) (\pkx,\pky-.55)--++(.18,-.35) (\pkx-.22,\pky-.2)--(\pkx+.22,\pky-.3);
+      \fill[#5] (\pkx,\pky+.02) circle (.14);}
+    \draw[#3,line width=9pt] (-1.5,.1) .. controls (-.9,.9) and (-.4,-.5) .. (.2,.2) .. controls (.7,.8) and (1,0) .. (1.3,.25);
+    \draw[#4,line width=2pt,dash pattern=on 2pt off 4pt] (-1.5,.1) .. controls (-.9,.9) and (-.4,-.5) .. (.2,.2) .. controls (.7,.8) and (1,0) .. (1.3,.25);
+    \fill[#3] (1.55,.45) circle (.42) (1.8,.3) ellipse (.38 and .2);
+    \fill[#3] (1.35,.75)--(1.25,1.2)--(1.6,.82)--(1.8,1.2)--(1.85,.7)--cycle;
+    \fill[#4] (1.62,.55) circle (.1);
+  \end{scope}}
+
+%==============================================================
+% B. ĐỀ BÀI
+%==============================================================
+%######################## TOÁN ########################
+%==================== Trang 1 ====================
+\PKtieude{TOÁN}{KHỐI LẬP PHƯƠNG, KHỐI HỘP CHỮ NHẬT}
+\setcounter{bt}{0}
+
+%---------- TOÁN - Bài 1 ----------
+\begin{bt}
+  Khoanh vào khối lập phương:
+  \PKhinh{\begin{tikzpicture}
+    \PKhop{0}{0}{2.6}{2.6}{1.2}{pkXanh}
+    \begin{scope}[shift={(7.4,0)}]
+      \filldraw[pknet,fill=pkLa!90!pkNgoc] (-1.4,.55)--(0,3.6)--(0,0)--cycle;
+      \filldraw[pknet,fill=pkLa!50!pkNgoc!70] (0,3.6)--(1.4,.55)--(0,0)--cycle;
+    \end{scope}
+    \begin{scope}[shift={(12.6,0)}]
+      \filldraw[pknet,fill=pkTim!80] (-1.2,.45)--(-.8,0)--(-.8,2.7)--(-1.2,3.15)--cycle;
+      \filldraw[pknet,fill=pkTim!65] (-.8,0) rectangle (.8,2.7);
+      \filldraw[pknet,fill=pkTim!80] (.8,0)--(1.2,.45)--(1.2,3.15)--(.8,2.7)--cycle;
+      \filldraw[pknet,fill=pkTim!85!black] (-1.2,3.15)--(-.8,2.7)--(.8,2.7)--(1.2,3.15)--(0,3.6)--cycle;
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{Khoanh khối màu xanh dương (hình thứ nhất).}
+\end{bt}
+\vfill
+%---------- TOÁN - Bài 2 ----------
+\begin{bt}
+  Tìm và khoanh vào đồ vật có hình khối lập phương:
+  \PKhinh{\begin{tikzpicture}
+    % hộp quà
+    \PKhop{0}{1.8}{1.8}{1.8}{.85}{pkNgoc}
+    \fill[pkDo] (.75,1.8) rectangle (1.05,3.6) (.75,3.6)--(1.26,4.02)--(1.56,4.02)--(1.05,3.6)--cycle;
+    \fill[pkDo!85!black] (2.08,2.1)--(2.24,2.23)--(2.24,4.03)--(2.08,3.9)--cycle;
+    \foreach \pkw in {-1,1}{\filldraw[pkDo!70!black,fill=pkDo] (1.35,3.95) .. controls (1.35+\pkw*1,4.95) and (1.35+\pkw*1.15,3.9) .. (1.35,3.95);}
+    % xúc xắc đồ chơi
+    \begin{scope}[shift={(7,4.1)},scale=1.15,pkiso]
+      \PKlap{0}{0}{0}{pkTim!80}{pkVang}{pkXanh!55}
+    \end{scope}
+    \node[star,star points=5,star point ratio=2.2,fill=pkVang,inner sep=2.6pt] at (7,5.25) {};
+    \PKem{6.5,4.1}{.7cm}{1f338}\node[font=\Huge,text=pkLam!70!black] at (7.5,4.1) {$\heartsuit$};
+    \PKrubik{13.2}{3.6}{.42}
+    % quả địa cầu
+    \draw[pkNau,line width=2.5pt] (4.25,2.15) arc (60:-100:1.15);
+    \PKem{3.7,1.15}{1.9cm}{1f30f}
+    \fill[pkNau] (3.55,.15) rectangle (3.85,-.2) (2.9,-.42) rectangle (4.5,-.2);
+    % miếng mút
+    \PKhop{9.4}{.5}{2.5}{.85}{1.3}{pkVang!80!pkCam}
+    \foreach \pkx/\pky in {9.8/.95,10.6/.75,11.3/1.05,10.2/1.62,11.2/1.75,11.9/1.62,12.3/1.3}{\fill[pkCam!85] (\pkx,\pky) ellipse (.17 and .12);}
+  \end{tikzpicture}}
+  \loigiai{Khoanh hộp quà, khối đồ chơi và khối rubik.}
+\end{bt}
+\vfill
+%---------- TOÁN - Bài 3 ----------
+\begin{bt}
+  Khoanh vào khối hộp chữ nhật:
+  \PKhinh{\begin{tikzpicture}
+    \filldraw[pknet,fill=pkCam!45] (-1.4,.25)--(0,3.2)--(1.4,.25) .. controls (1.2,-.3) and (-1.2,-.3) .. cycle;
+    \draw[pknet,fill=pkCam!15] (0,.25) ellipse (1.4 and .4);
+    \begin{scope}[shift={(5.2,0)}]
+      \filldraw[pknet,fill=pkCam!55!pkNau!70] (-1.25,0)--(-1.25,2.8)--(1.25,2.8)--(1.25,0) arc (0:-180:1.25 and .35);
+      \filldraw[pknet,fill=pkNau!75] (0,2.8) ellipse (1.25 and .4);
+    \end{scope}
+    \PKhop{9.2}{0}{3.6}{1.4}{1.5}{pkLa}
+  \end{tikzpicture}}
+  \loigiai{Khoanh khối màu xanh lá (hình thứ ba).}
+\end{bt}
+\newpage
+%==================== Trang 2 ====================
+%---------- TOÁN - Bài 4 ----------
+\begin{bt}
+  Tìm và khoanh vào đồ vật có hình khối hộp chữ nhật:
+  \vspace{6pt}
+  \PKhinh{\begin{tikzpicture}
+    % viên gạch
+    \PKhop{1.3}{4.6}{1.5}{.75}{.8}{pkCam!80!pkDo}
+    \begin{scope}[rotate around={28:(.8,5)}]\PKhop{-.2}{4.6}{1.9}{.85}{.9}{pkCam!90!pkDo}\end{scope}
+    % nến
+    \filldraw[pknet,fill=pkVang!75] (4.7,3.4) rectangle (6.3,5.5);
+    \filldraw[pknet,fill=pkVang!35] (5.5,5.5) ellipse (.8 and .24);
+    \draw[pkVien,line width=1.2pt] (5.5,5.5)--(5.5,5.85);
+    \filldraw[fill=pkCam,draw=pkDo] (5.5,5.75) .. controls (5.05,6.1) and (5.4,6.5) .. (5.55,6.85) .. controls (5.65,6.4) and (6,6.1) .. (5.5,5.75);
+    % bể cá
+    \PKhop{9}{4.9}{3.6}{2}{.8}{pkXanh!60}
+    \fill[pkVien] (8.95,4.7) rectangle (12.65,4.92);
+    \foreach \pkx/\pky/\pkw in {9.8/6.3/.75,11.4/5.9/.9,10.4/5.5/.55}{\PKem{\pkx,\pky}{\pkw cm}{1f420}}
+    \foreach \pkx in {9.3,12.2}{\draw[pkDo!80,line width=2pt] (\pkx,4.95) .. controls (\pkx-.25,5.3) .. (\pkx,5.8) (\pkx,5.25)--(\pkx+.25,5.55);}
+    % khúc gỗ
+    \begin{scope}[shift={(3,1.3)},rotate=-12]
+      \filldraw[pknet,fill=pkNau!90!black] (0,-.65) -- (-2.3,-.65) arc (270:90:.35 and .65) -- (0,.65) -- cycle;
+      \filldraw[pknet,fill=pkVang!85!pkCam] (0,0) ellipse (.42 and .65);
+      \foreach \pkw in {.27,.13}{\draw[pkNau] (0,0) ellipse ({\pkw} and {\pkw*1.55});}
+      \foreach \pky in {-.3,.05,.38}{\draw[pkVang!40!pkNau] (-2.3,\pky) .. controls (-1.5,\pky+.18) and (-.9,\pky-.18) .. (-.45,\pky);}
+    \end{scope}
+    % hộp bưu phẩm
+    \PKhop{8}{1.1}{2.4}{1.2}{1.2}{pkVang!70!pkNau}
+    \draw[pkLam!60!black,line width=1.1pt] (9.2,1.1)--(9.2,2.3)--(9.92,2.9) (8.36,2.6)--(10.76,2.6)--(10.76,1.4);
+    \foreach \pkw in {-1,1}{\draw[pkLam!60!black,line width=.9pt] (9.55,2.6) .. controls (9.55+\pkw*.8,3.35) and (9.55+\pkw*.7,2.5) .. (9.55,2.6);}
+    % vỏ ốc quế
+    \filldraw[pknet,fill=pkVang!75!pkCam] (13.2,3)--(14.8,3)--(14,.1)--cycle;
+    \begin{scope}\clip (13.2,3)--(14.8,3)--(14,.1)--cycle;
+      \foreach \pkk in {-6,...,10}{\draw[pkNau!70] (13+\pkk*.35,0)--++(1.8,3.2) (15-\pkk*.35,0)--++(-1.8,3.2);}
+    \end{scope}
+    \filldraw[pknet,fill=pkCam!55] (14,3) ellipse (.8 and .2);
+  \end{tikzpicture}}
+  \loigiai{Khoanh viên gạch, bể cá và hộp bưu phẩm.}
+\end{bt}
+\vfill
+%---------- TOÁN - Bài 5 ----------
+\begin{bt}
+  Tô \textbf{màu đỏ} vào khối lập phương, \textbf{màu vàng} vào khối hộp chữ nhật:
+  \vspace{8pt}
+  \PKhinh{\begin{tikzpicture}[line width=1.2pt]
+    \tikzset{pknet/.style={draw=pkVien,line width=1.2pt},pkvl/.style={draw=pkVien,line width=1.2pt}}
+    \begin{scope}[rotate around={8:(1.5,6)}]\PKhop{0}{5.4}{2.4}{1.4}{2}{white}\end{scope}
+    \PKhop{5.6}{5.8}{2.9}{2.9}{1.1}{white}
+    \begin{scope}[shift={(13,6)},scale=1.55,pkiso,z={(0cm,2.3cm)}]\PKlap{0}{0}{0}{white}{white}{white}\end{scope}
+    \draw[white] (0,0);
+    \begin{scope}[shift={(1.3,1.4)},scale=1.55,pkiso]\PKlap{0}{0}{0}{white}{white}{white}\end{scope}
+    \PKhop{4.3}{.1}{5.4}{2}{2}{white}
+    \begin{scope}[shift={(13.4,1.7)},scale=1.75,pkiso]\PKlap{0}{0}{0}{white}{white}{white}\end{scope}
+  \end{tikzpicture}}
+  \loigiai{Tô đỏ (lập phương): khối ở giữa hàng trên, khối đầu và khối cuối hàng dưới. Tô vàng (hộp chữ nhật): khối đầu và khối cuối hàng trên, khối giữa hàng dưới.}
+\end{bt}
+\newpage
+%==================== Trang 3 ====================
+%---------- TOÁN - Bài 6 ----------
+\begin{bt}
+  Nối đồ vật với hình dạng đúng:
+  \PKhinh{\begin{tikzpicture}
+    \PKrubik{1.6}{9.4}{.4}
+    % cục tẩy
+    \PKhop{6}{8.9}{.8}{.9}{1.6}{white}
+    \PKhop{6.8}{8.9}{2}{.9}{1.6}{pkLam!70}
+    \foreach \pkx in {7.5,7.75,8,8.25,8.5}{\draw[black,line width=2pt] (\pkx,9.9)--(\pkx+.55,10.36);}
+    % hộp có nắp
+    \PKhop{12.2}{8.3}{1.6}{1.4}{1.3}{pkNau!75}
+    \PKhop{12.1}{9.65}{1.8}{.4}{1.4}{pkNau!60}
+    % hai đám mây
+    \foreach \pkx/\pky/\pkt in {4.4/6/khối lập phương,10.6/6.6/khối hộp chữ nhật}{%
+      \fill[pkNgoc!18] (\pkx-1.4,\pky-.1) circle (.8) (\pkx,\pky+.3) circle (1.15) (\pkx+1.4,\pky-.1) circle (.8) (\pkx,\pky-.55) ellipse (2 and .7);
+      \node[pkchu,font=\fontfamily{qag}\selectfont\bfseries\normalsize] at (\pkx,\pky-.65) {\pkt};}
+    \PKhop{3.9}{5.9}{.75}{.75}{.5}{pkNau!55}
+    \PKhop{9.6}{6.55}{1.8}{.6}{.6}{pkNau!55}
+    % hộp sữa
+    \PKhop{1}{.4}{1.5}{2.5}{.8}{pkCam!75}
+    \PKem{1.75,1.9}{1cm}{1f42e}
+    \draw[pkNau,line width=4pt] (2.1,3.15)--(1.95,4.1);
+    \draw[white,line width=4pt,dash pattern=on 2pt off 4pt] (2.1,3.15)--(1.95,4.1);
+    % xúc xắc
+    \begin{scope}[shift={(7.2,2.3)},scale=1.4,pkiso]
+      \PKlap{0}{0}{0}{white}{white}{black!8}
+      \foreach \pka in {.25,.5,.75}{\foreach \pkb in {.25,.5,.75}{\fill[pkDo!80!pkNau] (\pka,\pkb,1) circle (1.6pt);}}
+      \foreach \pka/\pkz in {.25/.75,.5/.5,.75/.25}{\fill[pkDo!80!pkNau] (\pka,1,\pkz) circle (2.6pt);}
+      \fill[pkDo!80!pkNau] (1,.5,.5) circle (4.5pt);
+    \end{scope}
+    % bao diêm
+    \PKhop{11.3}{.9}{2.6}{.7}{1.8}{pkDo!55!pkNau}
+    \filldraw[fill=white,draw=pkVien] (13.9,.9)--(14.98,1.8)--(14.98,2.5)--(13.9,1.6)--cycle;
+    \PKem{13,2.05}{.85cm}{1f525}
+    \draw[pkVang!60!pkNau,line width=3pt] (12.2,1.85)--(14,2.35); \fill[pkDo] (12.2,1.85) circle (.13);
+  \end{tikzpicture}}
+  \loigiai{Khối lập phương: rubik, hộp có nắp, xúc xắc. Khối hộp chữ nhật: cục tẩy, hộp sữa, bao diêm.}
+\end{bt}
+\vfill
+%---------- TOÁN - Bài 7 ----------
+\begin{bt}
+  Hình kế tiếp là hình gì?
+  \providecommand{\PKmot}{}\renewcommand{\PKmot}[2]{\PKhop{#1}{#2}{.7}{.7}{.5}{pkDo!30}}
+  \providecommand{\PKhai}{}\renewcommand{\PKhai}[2]{\PKhop{#1}{#2}{.7}{.7}{.5}{pkDo!30}\PKhop{#1}{#2+.7}{.7}{.7}{.5}{pkDo!30}}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pki in {0,...,3}{\PKmot{\pki*3.4}{0}\PKhai{\pki*3.4+1.6}{0}}
+    \node[pkchu,font=\fontsize{40}{40}\selectfont\bfseries] at (14.3,.8) {?};
+    \PKmot{5}{-2.5}\PKhai{8.8}{-2.5}
+    \node[pkchu] at (5.4,-3.1) {a.}; \node[pkchu] at (9.2,-3.1) {b.};
+  \end{tikzpicture}}
+  \par\vspace{10pt}
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pki in {0,...,3}{\begin{scope}[shift={(\pki*4+.3,.5)},scale=.65,pkiso]\PKlap{0}{0}{0}{pkLa!20!pkVang!25}{pkLa!30!pkVang!45}{pkLa!20!pkVang!35}\end{scope}}
+    \foreach \pki in {0,1,2}{\PKhop{\pki*4+1.4}{0}{1.7}{.6}{.6}{pkLa!30!pkVang!45}}
+    \node[pkchu,font=\fontsize{40}{40}\selectfont\bfseries] at (13.6,.5) {?};
+    \PKhop{4.7}{-1.9}{1.7}{.6}{.6}{pkLa!30!pkVang!45}
+    \begin{scope}[shift={(9.4,-1.3)},scale=.65,pkiso]\PKlap{0}{0}{0}{pkLa!20!pkVang!25}{pkLa!30!pkVang!45}{pkLa!20!pkVang!35}\end{scope}
+    \node[pkchu] at (5.6,-2.6) {a.}; \node[pkchu] at (9.4,-2.6) {b.};
+  \end{tikzpicture}}
+  \loigiai{Hàng khối hồng: chọn a (một khối). Hàng khối vàng: chọn a (khối hộp chữ nhật).}
+\end{bt}
+\newpage
+%==================== Trang 4 ====================
+%---------- TOÁN - Bài 8 ----------
+\begin{bt}
+  Đếm và điền số thích hợp vào ô trống:
+  \vspace{14pt}
+  \PKhinh{\begin{tikzpicture}[yscale=1]
+    \PKkhoiiso{-1.07}{1.64}{0/0/0/Tr,0/1/0/Xd,1/0/0/Cm,2/-1/0/Tr,2/0/0/Xd,3/-1/0/Cm}
+    \PKoso{0.00}{-0.95}{\color{pkDo}\bfseries 6}
+    \PKkhoiiso{4.89}{1.64}{0/0/0/Xa,1/0/0/Xa,2/0/0/Do,1/0/1/Tr,1/0/2/Do}
+    \PKoso{5.60}{-0.95}{}
+    \PKkhoiiso{10.13}{1.23}{1/-2/0/Ng,0/0/0/Xa,1/-1/0/Xa,1/-2/1/Do,1/0/0/Do,0/0/1/Tr}
+    \PKoso{11.20}{-0.95}{}
+    \PKkhoiiso{-1.42}{-7.07}{1/-3/0/Ho,1/-2/0/Xd,1/-3/1/Ho,0/0/0/Xd,1/-1/0/Do,1/0/0/Xd}
+    \PKoso{0.00}{-9.25}{}
+    \PKkhoiiso{4.18}{-7.07}{1/-3/0/Ho,1/-2/0/Xd,1/-3/1/Xd,0/0/0/Xd,1/-1/0/Do,1/0/0/Xd,0/0/1/Xd}
+    \PKoso{5.60}{-9.25}{}
+    \PKkhoiiso{10.49}{-6.66}{0/0/0/Tr,1/0/0/Cm,0/0/1/Ho,2/0/0/Tr,0/0/2/Xd,2/0/1/Ca,1/0/2/Ca,2/0/2/Ca}
+    \PKoso{11.20}{-9.25}{}
+    \PKkhoiiso{-0.71}{-15.78}{0/-2/0/Ho,0/-2/1/Xd,0/0/0/Ho,0/-2/2/Ho,0/0/1/Xd,0/-1/2/Ca,0/0/2/Ho}
+    \PKoso{0.00}{-17.55}{}
+    \PKkhoiiso{4.89}{-14.96}{0/0/0/Ho,1/0/0/Xd,1/1/0/Xd,2/0/0/Xd}
+    \PKoso{5.60}{-17.55}{}
+    \PKkhoiiso{10.13}{-15.78}{0/-3/0/Xd,0/-3/1/Ho,0/-2/1/Ho,0/0/0/Xd,0/-1/1/Ho,0/-2/2/Ca,0/0/1/Ho,0/-1/2/Ca}
+    \PKoso{11.20}{-17.55}{}
+    \draw[pkDo,line width=1.3pt,-stealth] (-1.55,.3) .. controls (-1.75,-.4) and (-1.35,-.85) .. (-.75,-.9);
+  \end{tikzpicture}}
+  \loigiai{Lần lượt từ trái sang phải, từ trên xuống dưới: $6$; $5$; $6$; $6$; $7$; $8$; $7$; $4$; $8$.}
+\end{bt}
+\newpage
+%==================== Trang 5 ====================
+%---------- TOÁN - Bài 9 ----------
+\begin{bt}
+  Đếm và nối với số thích hợp:
+  \vspace{10pt}
+  \PKhinh{\begin{tikzpicture}[yscale=.98]
+    \foreach \pkm/\pkn [count=\pki from 0] in {1/2,2/4,2/3,1/3,1/1,2/2}{\PKchong{1.6}{-\pki*4.5}{\pkm}{\pkn}}
+    \foreach \pks [count=\pki from 0] in {3,1,2,8,6,4}{%
+      \fill (5.4,-\pki*4.5) circle (.11); \fill (11.2,-\pki*4.5) circle (.11);
+      \node[font=\bfseries\fontsize{40}{40}\selectfont] at (13,-\pki*4.5) {\pks};}
+  \end{tikzpicture}}
+  \loigiai{Từ trên xuống: $2$; $8$; $6$; $3$; $1$; $4$.}
+\end{bt}
+\newpage
+%==================== Trang 6 ====================
+%---------- TOÁN - Bài 10 ----------
+\begin{bt}
+  Đếm và điền số vào ô trống:
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pki in {0,...,4}{\PKhop{\pki*1.25}{0}{1.25}{1.25}{1.1}{pkCam}}
+    \PKhop{.73}{1.25}{2.3}{.9}{1.1}{pkLa}\PKhop{3.03}{1.25}{2.3}{.9}{1.1}{pkLa}
+    \PKhop{1.95}{2.15}{2.3}{.85}{1.1}{pkLa}
+    \PKhop{2.6}{3}{1.15}{1.15}{.9}{pkCam}
+    \PKhop{.9}{-2}{.8}{.8}{.6}{pkCam}\PKhop{4.5}{-1.9}{1.7}{.65}{.8}{pkLa}
+    \PKoso{1.45}{-3}{}\PKoso{5.6}{-3}{}
+  \end{tikzpicture}}
+  \loigiai{Khối lập phương: $6$. Khối hộp chữ nhật: $3$.}
+\end{bt}
+\vfill
+%---------- TOÁN - Bài 11 ----------
+\begin{bt}
+  Tìm đường đến trường của các bạn:
+  \PKhinh{\begin{tikzpicture}
+    \tikzset{pkduong/.style={draw=pkVien,line width=8.5pt,postaction={draw=white,line width=6.6pt}}}
+    \draw[pkduong] (2.4,9) .. controls (2.5,7.6) and (4.6,7) .. (4,8) .. controls (3.2,9) and (2,6.6) .. (4.5,6) .. controls (7,5.4) and (9.8,8.6) .. (10.2,6.8) .. controls (10.6,5) and (7,4.6) .. (7.6,3.2) .. controls (8,2) and (10.4,3.2) .. (9.6,1.6) -- (9.6,0);
+    \draw[pkduong] (5.3,9) .. controls (5.6,7) and (3,5.6) .. (2,7) .. controls (.6,8.8) and (-.2,6) .. (1.4,4.8) .. controls (3.6,3.4) and (.4,1) .. (1,3) .. controls (1.8,5) and (3.6,2.2) .. (2.4,0);
+    \draw[pkduong] (8,9) .. controls (8.4,7.6) and (10.8,8.4) .. (9.4,7.4) .. controls (7.6,6) and (6,8.6) .. (6.4,6.6) .. controls (6.8,4.4) and (11.6,5) .. (11,3) .. controls (10.4,1) and (7.2,1.4) .. (6,3) .. controls (4.6,4.8) and (3,2.4) .. (4.6,2) .. controls (6.6,1.6) and (4.6,.6) .. (4.8,0);
+    \draw[pkduong] (10.7,9) .. controls (10.8,8) and (12.6,7.6) .. (11.4,7.2) .. controls (10,7) and (12,6) .. (11.6,4.4) .. controls (11,2) and (5.6,5.6) .. (6.2,3.6) .. controls (7,1.4) and (4,3.6) .. (4,1.8) .. controls (4,.4) and (7.4,2.2) .. (7.2,0);
+    \foreach \pkx/\pkm [count=\pki from 0] in {2.4/1f466,5.3/1f471,8/1f9d2,10.7/1f467}{\filldraw[pknet,fill=white] (\pkx,9) circle (.2); \PKem{\pkx,10}{1.4cm}{\pkm}}
+    \foreach \pkx/\pkm in {2.4/1f3eb,4.8/1f3e2,7.2/1f3e0,9.6/1f3db}{\filldraw[pknet,fill=white] (\pkx,0) circle (.2); \PKem{\pkx,-1}{1.4cm}{\pkm}}
+  \end{tikzpicture}}
+  \loigiai{Tính từ trái sang: bạn thứ nhất đến trường thứ tư; bạn thứ hai đến trường thứ nhất; bạn thứ ba đến trường thứ hai; bạn thứ tư đến trường thứ ba.}
+\end{bt}
+\newpage
+%######################## TIẾNG VIỆT ########################
+%==================== Trang 7 ====================
+\PKtieude{TIẾNG VIỆT}{LÀM QUEN ÂM H VÀ VẦN AU, ÂU, ÊU}
+\setcounter{bt}{0}
+
+% chữ h viết thường cỡ nhỡ (cùng bộ chữ với TapViet.tex)
+\providecommand{\PKchuh}{}\renewcommand{\PKchuh}{%
+  %
+  (-0.25,-0.07)..controls (-0.29,-0.07) and (-0.32,-0.06)..(-0.34,-0.03)..controls (-0.36,0) and (-0.37,0.02)..(-0.37,0.06)..controls (-0.37,0.09) and (-0.36,0.12)..(-0.34,0.14)..controls (-0.32,0.17) and (-0.29,0.18)..(-0.25,0.18)..controls (-0.18,0.18) and (-0.12,0.2)..(-0.06,0.23)..controls (0,0.26) and (0.06,0.32)..(0.12,0.39)..controls (0.18,0.47) and (0.25,0.57)..(0.31,0.7)..controls (0.38,0.83) and (0.46,0.99)..(0.54,1.18)..controls (0.56,1.22) and (0.58,1.24)..(0.6,1.23)..controls (0.63,1.23) and (0.65,1.21)..(0.66,1.18)..controls (0.68,1.15) and (0.68,1.12)..(0.67,1.08)..controls (0.6,0.88) and (0.53,0.7)..(0.46,0.55)..controls (0.39,0.41) and (0.31,0.29)..(0.24,0.2)..controls (0.17,0.11) and (0.09,0.04)..(0.01,0)..controls (-0.08,-0.05) and (-0.16,-0.07)..(-0.25,-0.07)--cycle
+  (2.28,-0.07)..controls (2.22,-0.07) and (2.17,-0.06)..(2.12,-0.04)..controls (2.08,-0.02) and (2.04,0)..(2.01,0.04)..controls (1.98,0.07) and (1.95,0.11)..(1.94,0.16)..controls (1.92,0.21) and (1.92,0.27)..(1.92,0.34)--(1.92,1.3)..controls (1.92,1.42) and (1.9,1.51)..(1.87,1.59)..controls (1.84,1.66) and (1.8,1.72)..(1.74,1.76)..controls (1.68,1.8) and (1.59,1.82)..(1.49,1.82)..controls (1.42,1.82) and (1.34,1.8)..(1.27,1.77)..controls (1.2,1.74) and (1.13,1.7)..(1.07,1.64)..controls (1,1.57) and (0.95,1.49)..(0.89,1.4)..controls (0.84,1.3) and (0.79,1.19)..(0.75,1.06)--(0.67,1.29)..controls (0.72,1.4) and (0.76,1.51)..(0.82,1.6)..controls (0.88,1.7) and (0.94,1.78)..(1.01,1.85)..controls (1.08,1.92) and (1.16,1.98)..(1.25,2.02)..controls (1.34,2.06) and (1.43,2.08)..(1.53,2.08)..controls (1.67,2.08) and (1.78,2.05)..(1.88,2)..controls (1.98,1.95) and (2.05,1.87)..(2.11,1.76)..controls (2.17,1.65) and (2.19,1.51)..(2.19,1.34)--(2.19,0.38)..controls (2.19,0.34) and (2.2,0.3)..(2.21,0.27)..controls (2.22,0.24) and (2.24,0.22)..(2.26,0.2)..controls (2.28,0.19) and (2.31,0.18)..(2.34,0.18)..controls (2.37,0.18) and (2.39,0.18)..(2.41,0.19)..controls (2.44,0.2) and (2.46,0.21)..(2.48,0.23)..controls (2.51,0.24) and (2.53,0.26)..(2.55,0.28)..controls (2.57,0.3) and (2.59,0.3)..(2.61,0.3)..controls (2.64,0.29) and (2.66,0.28)..(2.67,0.26)..controls (2.69,0.24) and (2.7,0.22)..(2.7,0.19)..controls (2.71,0.17) and (2.7,0.15)..(2.69,0.13)..controls (2.66,0.09) and (2.62,0.05)..(2.58,0.02)..controls (2.53,-0.01) and (2.49,-0.03)..(2.44,-0.04)..controls (2.39,-0.06) and (2.34,-0.07)..(2.28,-0.07)--cycle
+  (0.65,-0.06)..controls (0.61,-0.06) and (0.57,-0.05)..(0.55,-0.04)..controls (0.53,-0.02) and (0.52,0)..(0.52,0.03)--(0.52,4.29)..controls (0.52,4.56) and (0.56,4.77)..(0.65,4.9)..controls (0.74,5.04) and (0.88,5.1)..(1.05,5.1)..controls (1.16,5.1) and (1.26,5.08)..(1.33,5.02)..controls (1.41,4.96) and (1.46,4.88)..(1.5,4.77)..controls (1.53,4.66) and (1.55,4.52)..(1.55,4.35)..controls (1.55,4.22) and (1.54,4.08)..(1.53,3.93)..controls (1.53,3.79) and (1.51,3.64)..(1.49,3.49)..controls (1.47,3.33) and (1.45,3.18)..(1.42,3.02)..controls (1.39,2.87) and (1.36,2.71)..(1.32,2.56)..controls (1.28,2.4) and (1.23,2.25)..(1.18,2.11)..controls (1.13,1.96) and (1.07,1.82)..(1.01,1.68)..controls (0.94,1.55) and (0.87,1.42)..(0.8,1.3)--(0.8,0.03)..controls (0.8,0) and (0.79,-0.02)..(0.76,-0.04)..controls (0.74,-0.05) and (0.7,-0.06)..(0.65,-0.06)--cycle
+  (0.8,1.72)..controls (0.84,1.82) and (0.88,1.94)..(0.92,2.07)..controls (0.96,2.2) and (0.99,2.34)..(1.03,2.49)..controls (1.06,2.64) and (1.1,2.79)..(1.12,2.95)..controls (1.15,3.11) and (1.18,3.27)..(1.2,3.43)..controls (1.22,3.59) and (1.24,3.75)..(1.25,3.9)..controls (1.26,4.06) and (1.27,4.21)..(1.27,4.35)..controls (1.27,4.46) and (1.26,4.55)..(1.24,4.62)..controls (1.23,4.69) and (1.2,4.75)..(1.17,4.79)..controls (1.14,4.82) and (1.1,4.84)..(1.04,4.84)..controls (0.99,4.84) and (0.94,4.82)..(0.9,4.79)..controls (0.87,4.75) and (0.84,4.69)..(0.82,4.6)..controls (0.81,4.52) and (0.8,4.41)..(0.8,4.28)--cycle;}
+
+%---------- TIẾNG VIỆT - Bài 1 ----------
+\begin{bt}
+  Bé hãy đọc:
+  \vspace{10pt}
+  \PKhinh{\begin{tikzpicture}
+    \node[font=\fontfamily{qag}\fontsize{120}{120}\selectfont,inner sep=0pt] at (2,1.6) {H};
+    \node[font=\fontfamily{qag}\fontsize{120}{120}\selectfont,inner sep=0pt] at (7,1.6) {h};
+    \begin{scope}[shift={(10.6,.45)},x=.56cm,y=.56cm]
+      \draw[pkXanh,line width=.5pt] (0,-1) grid (5,6);
+      \draw[pkXanh!80!black,line width=1pt] (0,0)--(5,0) (0,4)--(5,4);
+      \begin{scope}[shift={(1.1,0)}]\fill[black] \PKchuh\end{scope}
+    \end{scope}
+  \end{tikzpicture}}
+  \vspace{56pt}
+  \renewcommand{\PKanhco}{2.9cm}%
+  \PKhinh{\begin{tikzpicture}[yscale=1.4]
+    \draw[pknet,draw=pkLa!50,fill=pkLa!22,decorate,decoration={bumps,segment length=11mm,amplitude=3mm}] (6.5,-.9) ellipse (2.6 and 1.45);
+    \node[font=\fontfamily{qag}\fontsize{64}{64}\selectfont\bfseries] at (6.5,-.9) {h};
+    \PKanh{1}{2.2}{1f490}{hoa}
+    \PKanh{12}{2.2}{1f405}{hổ}
+    \PKanh{1}{-3.6}{1f416}{heo}
+    \PKanh{12}{-3.6}{1f469-200d-1f3a4}{hát}
+  \end{tikzpicture}}
+  \loigiai{Âm h: hoa, hổ, heo, hát.}
+\end{bt}
+\newpage
+%==================== Trang 8: vần au, âu ====================
+\renewcommand{\PKanhco}{2.5cm}
+\vspace*{\fill}
+\PKhinh{\begin{tikzpicture}[scale=1.1]
+  \PKhoatron{6.5}{0}{au}
+  \PKanh{6.5}{3.9}{1f96c}{rau}
+  \PKanh{1.3}{1}{1f33e}{cỏ lau}
+  \PKanh{11.7}{1}{1f915}{đau}
+  \PKghepvan{6.5}{-2}{đ}{au}
+\end{tikzpicture}}
+\vfill
+\PKhinh{\begin{tikzpicture}[scale=1.1]
+  \PKhoatron{6.5}{0}{âu}
+  % cây cầu gỗ
+  \fill[pkVang!75!pkNau] (5.9,4.9)--(7.1,4.9)--(7.9,2.9)--(5.1,2.9)--cycle;
+  \foreach \pky/\pkw in {3.2/1.3,3.55/1.16,3.9/1.02,4.25/.88,4.6/.74}{\draw[pkNau] (6.5-\pkw,\pky)--(6.5+\pkw,\pky);}
+  \foreach \pkw in {-1,1}{%
+    \draw[pkNau!80!black,line width=2.5pt] (6.5+\pkw*1.45,2.9)--(6.5+\pkw*1.45,4) (6.5+\pkw*1.05,3.9)--(6.5+\pkw*1.05,4.7) (6.5+\pkw*.68,4.8)--(6.5+\pkw*.68,5.35);
+    \draw[pkNau,line width=2pt] (6.5+\pkw*1.45,3.95)--(6.5+\pkw*.68,5.3);}
+  \node[pktu] at (6.5,2.15) {cầu};
+  \PKanh{1.3}{1}{1f353}{dâu}
+  \PKanh{11.7}{1}{1f403}{trâu}
+  \PKghepvan{6.5}{-2}{tr}{âu}
+\end{tikzpicture}}
+\vspace*{\fill}
+\newpage
+%==================== Trang 9: vần êu, bài 2 ====================
+\PKhinh{\begin{tikzpicture}
+  \PKhoatron{6.5}{0}{êu}
+  % đá rêu
+  \filldraw[pknet,fill=pkXam!60] (5,3.1) .. controls (4.9,4.6) and (6,5) .. (6.8,4.7) .. controls (8,4.6) and (8.3,3.6) .. (8,3.1) -- cycle;
+  \foreach \pkx/\pky/\pkr in {5.4/4.2/.36,6/4.6/.4,6.7/4.55/.36,7.3/4.25/.34,5.9/4.1/.3,7.7/3.75/.25,5.15/3.65/.24}{\fill[pkLa!70!black] (\pkx,\pky) circle (\pkr); \fill[pkLa] (\pkx-.08,\pky+.08) circle (\pkr*.55);}
+  \node[pktu] at (6.5,2.3) {rêu};
+  \PKem{.8,1.3}{2cm}{1f469}\PKem{2,.8}{1.3cm}{1f9f5}\node[pktu] at (1.3,-.75) {thêu};
+  \PKanh{11.7}{1}{1f466}{trêu}
+  \PKghepvan{6.5}{-2}{r}{êu}
+\end{tikzpicture}}
+\vfill
+%---------- TIẾNG VIỆT - Bài 2 ----------
+\begin{bt}
+  Tô màu cây nấm có chứa âm h:
+  \vspace{16pt}
+  \PKhinh{\begin{tikzpicture}[scale=1]
+    \foreach \pkx/\pky/\pkt in {0/0/lá,2.6/-1.5/hè,5/.1/hủ,7.5/-1.3/tư,10.4/.2/mẹ,13.2/-1.2/no,.5/-3.9/mũ,3.4/-4.6/hoa,6/-3.5/vẽ,8.5/-4.4/ho,11.2/-3.4/hư,13.6/-4.3/ve}{%
+      \PKnam{\pkx}{\pky}{\pkt}}
+  \end{tikzpicture}}
+  \loigiai{Tô các nấm: hè, hủ, hoa, ho, hư.}
+\end{bt}
+\newpage
+%==================== Trang 10 ====================
+%---------- TIẾNG VIỆT - Bài 3 ----------
+\begin{bt}
+  Đồ các chữ sau:
+  \PKhinh{\begin{tikzpicture}
+    % hàng 1
+    \PKem{1,0}{2cm}{1f96c}\PKdochu{4.2}{0}{rau}
+    \filldraw[pknet,fill=pkXam!60] (7.7,-.8) .. controls (7.6,.4) and (8.7,.7) .. (9.4,.45) .. controls (10.2,.3) and (10.3,-.4) .. (10.1,-.8)--cycle;
+    \foreach \pkx/\pky in {8.2/.25,8.8/.5,9.4/.35,8.5/.05,9.85/-.05}{\fill[pkLa!80!black] (\pkx,\pky) circle (.27);}
+    \PKdochu{12.7}{0}{rêu}
+    % hàng 2
+    \PKem{.5,-3.1}{1.9cm}{1f467}\PKem{1.9,-3.1}{1.9cm}{1f466}\PKdochu{5}{-3.2}{trêu}
+    \PKem{8.9,-3.1}{2.2cm}{1f9fd}\PKdochu{12.7}{-3.2}{lau}
+    % hàng 3
+    \PKem{1.1,-6.3}{2.1cm}{1f353}\PKdochu{4.5}{-6.4}{dâu}
+    \foreach \pkm/\pkx/\pkg in {pkHong/8.2/12,pkVang/9.3/-14}{\begin{scope}[shift={(\pkx,-6)},rotate=\pkg]
+      \fill[\pkm] (-.22,-.8) rectangle (.22,.7) (-.22,-.8)--(0,-1.25)--(.22,-.8); \fill[black!70] (-.22,.3) rectangle (.22,.42) (-.22,-.55) rectangle (.22,-.43);\end{scope}}
+    \fill[pkNgoc,rounded corners=1pt] (7.9,-7.5) rectangle (9.7,-7.1); \fill[black!70] (8.3,-7.5) rectangle (8.42,-7.1) (9.2,-7.5) rectangle (9.32,-7.1);
+    \PKdochu{12.7}{-6.4}{màu}
+    % hàng 4
+    \PKem{1,-9.5}{2.1cm}{1f99b}\PKdochu{4.9}{-9.6}{hà mã}
+    \PKem{8.9,-9.5}{2.2cm}{1f3a3}\PKdochu{12.7}{-9.6}{câu cá}
+    \foreach \pky in {-1.55,-4.75,-7.95,-11.1}{\draw[pkDo!70,line width=1.2pt,dashed] (-.3,\pky)--(14.6,\pky);}
+  \end{tikzpicture}}
+  \loigiai{Đồ lần lượt: rau, rêu, trêu, lau, dâu, màu, hà mã, câu cá.}
+\end{bt}
+\vfill
+%---------- TIẾNG VIỆT - Bài 4 ----------
+\begin{bt}
+  Tô màu vào tên đúng với vật:
+  \PKhinh{\begin{tikzpicture}
+    \foreach \pkx/\pky in {0/0,7.6/0,0/-3.2,7.6/-3.2}{\draw[pknet] (\pkx,\pky) rectangle (\pkx+7.3,\pky-3.2);}
+    \foreach \pkx/\pky/\pkt in {5.1/-.95/con sâu,5.1/-2.25/con trâu,12.7/-.95/cái riều,12.7/-2.25/cái phễu,5.1/-4.15/châu chấu,5.1/-5.45/con sâu,12.7/-4.15/số tám,12.7/-5.45/số sáu}{%
+      \node[draw=pkVien,line width=.8pt,rounded corners=2pt,minimum width=3.3cm,minimum height=.85cm,font=\fontfamily{qag}\selectfont\large] at (\pkx,\pky) {\pkt};}
+    \PKem{1.7,-1.6}{2.2cm}{1f41b}
+    % cái phễu
+    \filldraw[pknet,fill=pkCam!85!pkDo] (8.3,-1)--(9.25,-2.1)--(9.45,-2.1)--(10.4,-1)--cycle;
+    \filldraw[pknet,fill=pkCam!85!pkDo] (9.24,-2.1) rectangle (9.46,-2.95);
+    \filldraw[pknet,fill=pkVang!40] (9.35,-1) ellipse (1.05 and .3);
+    \PKem{1.7,-4.8}{2.2cm}{1f997}
+    \node[font=\fontfamily{qag}\fontsize{76}{76}\selectfont\bfseries,text=pkVang!85!pkCam] at (9.4,-4.75) {6};
+  \end{tikzpicture}}
+  \loigiai{con sâu; cái phễu; châu chấu; số sáu.}
+\end{bt}
+\newpage
+%==================== Trang 11 ====================
+%---------- TIẾNG VIỆT - Bài 5 ----------
+\begin{bt}
+  Nối tên với vần tương ứng:
+  \vspace{16pt}
+  \PKhinh{\begin{tikzpicture}[yscale=1.14]
+    % cây cầu
+    \fill[pkXanh!55] (.1,-.9) rectangle (3.3,-.5);
+    \draw[pkNau,line width=2.5pt] (.1,-.3) .. controls (1.2,.75) and (2.2,.75) .. (3.3,-.3);
+    \draw[pkNau,line width=1.6pt] (.1,.3) .. controls (1.2,1.35) and (2.2,1.35) .. (3.3,.3);
+    \foreach \pkx/\pky in {.55/.03,1.1/.3,1.7/.48,2.3/.3,2.85/.03}{\draw[pkNau,line width=1.2pt] (\pkx,\pky)--(\pkx,\pky+.6);}
+    \fill[pkLa] (0,-.9) rectangle (.3,.2) (3.1,-.9) rectangle (3.4,.2);
+    \draw[pkNau,line width=4pt] (1.7,-.7)--(1.7,.45);
+    \node[pktu,fill=white,draw=pkVien] at (1.7,-1.85) {cây cầu};
+    \PKvat{13}{0}{1f6a2}{con tàu}
+    \PKvat{1.7}{-5.6}{1f334}{cây cau}
+    % cái lều
+    \filldraw[pknet,fill=pkNgoc!80!black] (11.3,-6.5)--(12.4,-4.5)--(14,-4.7)--(14.9,-6.3)--(13.5,-6.6)--cycle;
+    \filldraw[pknet,fill=pkNgoc!45!black] (11.3,-6.5)--(12.4,-4.5)--(13.5,-6.6)--cycle;
+    \filldraw[pknet,fill=black!70] (11.9,-6.53)--(12.4,-5.3)--(12.9,-6.57)--cycle;
+    \filldraw[pknet,fill=pkVang!80!pkCam] (13.35,-5.45) rectangle (13.95,-5.95); \draw[pkNau] (13.65,-5.45)--(13.65,-5.95) (13.35,-5.7)--(13.95,-5.7);
+    \node[pktu,fill=white,draw=pkVien] at (13,-7.45) {cái lều};
+    \PKvat{1.7}{-11.2}{1f9f8}{con gấu}
+    \PKvat{13}{-11.2}{1f54a}{bồ câu}
+    % khung thêu
+    \filldraw[pknet,fill=pkNau!15] (.2,-16.2)--(2.6,-15.4)--(3.3,-17.3)--(.9,-18.1)--cycle;
+    \filldraw[draw=pkDo!75,line width=3pt,fill=white] (1.7,-16.7) circle (1.05);
+    \foreach \pkw in {-.35,0,.35}{\draw[pkLa!70!black,line width=1pt] (1.7,-17.4)--(1.7+\pkw,-16.3); \fill[pkVang!80!pkCam] (1.7+\pkw,-16.2) circle (.17);}
+    \draw[pkXam,line width=1.5pt] (2.5,-15.6)--(3.2,-14.9);
+    \node[pktu,fill=white,draw=pkVien] at (1.7,-18.45) {thêu};
+    \PKvat{13}{-16.6}{1f403}{con trâu}
+    \PKvan{7.4}{-6.6}{au}\PKvan{7.4}{-9}{âu}\PKvan{7.4}{-11.4}{êu}
+  \end{tikzpicture}}
+  \loigiai{au: cây cau, con tàu. âu: cây cầu, con gấu, bồ câu, con trâu. êu: cái lều, thêu.}
+\end{bt}
+\newpage
+%==================== Trang 12 ====================
+%---------- TIẾNG VIỆT - Bài 6 ----------
+\begin{bt}
+  Nối hình với bóng:
+  \PKhinh{\begin{tikzpicture}[scale=.98]
+    \PKlong{2}{0}{pkDo}{pkDo!50!black}{pkVang!80!pkCam}
+    \PKhoamai{2}{-2.5}{pkDo!80}{pkVang!60}{pkVang}
+    \PKlixi{2}{-4.8}{pkDo!85!black}{pkVang!80!pkCam}{pkVang}
+    \PKmay{2}{-7}{pkDo!70}{white}{white}
+    \PKrong{2}{-9.2}{pkNgoc}{pkVang}{pkDo}
+    \PKmay{11.6}{0}{black!55}{white}{black!55}
+    \PKlixi{11.6}{-2.3}{black!55}{black!55}{black!55}
+    \PKrong{11.6}{-4.7}{black!55}{black!55}{black!55}
+    \PKhoamai{11.6}{-7}{black!55}{black!55}{black!55}
+    \PKlong{11.6}{-9.3}{black!55}{black!55}{black!55}
+    \foreach \pky in {0,-2.4,-4.75,-7.05,-9.3}{\fill (4.6,\pky) circle (.08) (9,\pky) circle (.08);}
+  \end{tikzpicture}}
+  \loigiai{Đèn lồng -- bóng thứ 5; hoa -- bóng thứ 4; bao lì xì -- bóng thứ 2; đám mây -- bóng thứ 1; múa rồng -- bóng thứ 3.}
+\end{bt}
+\vfill
+%---------- TIẾNG VIỆT - Bài 7 ----------
+\begin{bt}
+  Tìm đường đi mê cung sau:
+  \PKhinh{\begin{tikzpicture}
+    \begin{scope}[x=.9cm,y=.9cm]
+      \draw[black,line width=2pt] (0,0)--(0,1) (0,0)--(1,0) (1,1)--(1,2) (0,1)--(0,2) (1,2)--(1,3) (0,2)--(0,3) (1,3)--(1,4) (0,3)--(0,4) (0,4)--(0,5) (0,5)--(1,5) (0,5)--(0,6) (0,6)--(0,7) (0,7)--(1,7) (1,7)--(1,8) (0,8)--(0,9) (0,9)--(1,9) (0,9)--(0,10) (0,10)--(1,10) (1,1)--(2,1) (1,0)--(2,0) (1,3)--(2,3) (2,3)--(2,4) (2,5)--(2,6) (1,6)--(2,6) (2,6)--(2,7) (2,7)--(2,8) (1,8)--(2,8) (2,8)--(2,9) (1,10)--(2,10) (3,0)--(3,1) (2,0)--(3,0) (3,1)--(3,2) (2,2)--(3,2) (3,2)--(3,3) (2,4)--(3,4) (3,4)--(3,5) (2,5)--(3,5) (3,6)--(3,7) (3,7)--(3,8) (3,8)--(3,9) (3,9)--(3,10) (2,10)--(3,10) (3,4)--(4,4) (3,3)--(4,3) (4,5)--(4,6) (3,6)--(4,6) (3,7)--(4,7) (4,4)--(5,4) (4,3)--(5,3) (4,5)--(5,5) (4,7)--(5,7) (5,4)--(6,4) (5,3)--(6,3) (5,5)--(6,5) (5,6)--(6,6) (5,7)--(6,7) (6,0)--(6,1) (6,0)--(7,0) (7,1)--(7,2) (6,1)--(6,2) (6,2)--(7,2) (6,2)--(6,3) (6,4)--(7,4) (7,4)--(7,5) (7,5)--(7,6) (6,6)--(7,6) (6,7)--(7,7) (6,7)--(6,8) (6,8)--(6,9) (6,9)--(6,10) (6,10)--(7,10) (7,0)--(8,0) (7,2)--(8,2) (7,3)--(8,3) (8,4)--(8,5) (7,5)--(8,5) (8,6)--(8,7) (7,7)--(8,7) (8,7)--(8,8) (7,8)--(8,8) (7,9)--(8,9) (7,10)--(8,10) (9,0)--(9,1) (8,1)--(9,1) (8,0)--(9,0) (9,2)--(9,3) (8,3)--(9,3) (9,3)--(9,4) (9,4)--(9,5) (9,5)--(9,6) (9,6)--(9,7) (9,7)--(9,8) (9,8)--(9,9) (8,9)--(9,9) (9,9)--(9,10) (8,10)--(9,10);
+    \end{scope}
+    \PKem{-1.6,7.2}{1.8cm}{1f9e8}
+    \draw[pkDo,line width=1.8pt,-stealth] (-1.3,6.3) .. controls (-.9,6) .. (.25,6.75);
+    \draw[pkDo,line width=1.8pt,-stealth] (7.85,1.35)--(8.9,1.35);
+    \PKem{10.5,6.6}{2.6cm}{1f386}
+    \PKem{10,2.6}{2.2cm}{1f33c}\PKem{11,1}{2.6cm}{1f349}
+    % bánh chưng
+    \foreach \pkx/\pky in {9.2/.1,11.6/-.2}{\begin{scope}[shift={(\pkx,\pky)}]
+      \fill[pkLa!60!black,rounded corners=2pt] (0,0) rectangle (1.3,1.1);
+      \foreach \pkw in {.38,.9}{\draw[pkVang!60,line width=1.4pt] (\pkw,0)--(\pkw,1.1) (0,\pkw*.85)--(1.3,\pkw*.85);}\end{scope}}
+  \end{tikzpicture}}
+  \loigiai{Đi từ pháo (cửa bên trái) theo đường thông đến cửa bên phải của chữ H.}
+\end{bt}
+\newpage
+%==================== Trang 13 ====================
+%---------- TIẾNG VIỆT - Bài 8 ----------
+\begin{bt}
+  Viết âm h:
+  \providecommand{\PKcham}{}\renewcommand{\PKcham}[1]{%
+    \draw[black,line width=.34mm,line cap=round] \foreach \p in {#1}{\p--++(0,0)};}
+  % dựng chữ chấm một lần rồi đặt lại nhiều lần cho nhanh
+  \ifdefined\PKhopchu\else\newsavebox{\PKhopchu}\fi
+  \setbox\PKhopchu=\hbox{\begin{tikzpicture}[x=.234cm,y=.234cm,overlay]
+    \PKcham{%
+  (-0.24,0.03),(-0.06,0.08),(0.09,0.18),(0.21,0.31),(0.3,0.46),(0.39,0.62),(0.46,0.78),(0.61,0.87),(0.65,0.7),(0.65,0.52),
+  (0.65,0.34),(0.65,0.16),(0.65,1.05),(0.65,1.23),(0.68,1.4),(0.83,1.5),(0.92,1.65),(1,1.81),(1.18,1.86),(1.34,1.93),
+  (1.51,1.96),(1.69,1.95),(1.86,1.88),(1.97,1.74),(2.03,1.57),(2.05,1.39),(2.06,1.21),(2.06,1.03),(2.06,0.85),(2.06,0.67),
+  (2.06,0.49),(2.06,0.31),(2.11,0.13),(2.27,0.04),(2.44,0.07),(2.6,0.16),(1.02,1.99),(1.07,2.16),(1.12,2.33),(1.17,2.5),
+  (1.2,2.68),(1.24,2.85),(1.27,3.03),(1.3,3.2),(1.33,3.38),(1.35,3.56),(1.37,3.74),(1.38,3.92),(1.39,4.1),(1.4,4.28),
+  (1.39,4.46),(1.37,4.64),(1.33,4.81),(1.22,4.95),(1.04,5),(0.87,4.95),(0.75,4.82),(0.69,4.65),(0.66,4.48),(0.65,4.3),
+  (0.65,4.12),(0.65,3.94),(0.65,3.76),(0.65,3.58),(0.65,3.4),(0.65,3.22),(0.65,3.04),(0.65,2.86),(0.65,2.68),(0.65,2.5),
+  (0.65,2.32),(0.65,2.14),(0.65,1.96),(0.65,1.78),(0.65,1.6)}
+  \end{tikzpicture}}
+  \PKhinh{\begin{tikzpicture}[x=.234cm,y=.234cm]
+    % 12 dòng, mỗi dòng cách nhau 8 ly
+    \begin{scope}
+      \clip (-.3,-1.6) rectangle (64.05,97.2);
+      \foreach \k in {-2,...,97}{\draw[pkLyNhat,line width=.3pt] (0,\k+.4)--(64,\k+.4);}
+      \foreach \k in {0,...,64}{\draw[pkLyNhat,line width=.3pt] (\k,-1.6)--(\k,97.2);}
+      \foreach \k in {-1,...,23}{\draw[pkLyDam,line width=.8pt] (0,4*\k+2.4)--(64,4*\k+2.4);}
+      \foreach \k in {1,...,16}{\draw[pkLyDam,line width=.8pt] (4*\k,-1.6)--(4*\k,97.2);}
+    \end{scope}
+    \draw[red,line width=.55pt] (-.2,-1.6)--(-.2,97.2) (0,-1.6)--(0,97.2);
+    \foreach \r in {1,...,12}{%
+      \pgfmathsetmacro{\yo}{2.4+8*(12-\r)}
+      \begin{scope}[shift={(4,\yo)}]\fill[red] \PKchuh\end{scope}}
+    % dòng 1-3 và 7-9: tô theo chữ chấm
+    \foreach \r in {1,2,3,7,8,9}{%
+      \pgfmathsetmacro{\yo}{2.4+8*(12-\r)}
+      \foreach \c in {12,20,28,36,44,52,60}{\node[anchor=base west,inner sep=0pt,outer sep=0pt] at (\c,\yo) {\copy\PKhopchu};}}
+    % dòng 4-6 và 10-12: tự viết từ chấm đặt bút
+    \foreach \r in {4,5,6,10,11,12}{%
+      \pgfmathsetmacro{\yo}{2.4+8*(12-\r)}
+      \foreach \c in {12,20,28,36,44,52,60}{\fill (\c-.67,\yo+1) circle[radius=.3mm];}}
+  \end{tikzpicture}}
+  \loigiai{Học sinh tô và viết chữ h theo mẫu: cao $5$ ly.}
+\end{bt}
+
+\begin{center}
+  \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
+\newpage\endgroup
+\end{document}
