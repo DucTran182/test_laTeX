@@ -1,0 +1,956 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\begingroup\raggedbottom
+%=========================================================
+% TĐ_GiaoAn_IQB_HK2_Tuan0405_ChuViCuaMotHinh
+% Phát triển tư duy cấp độ B - Tuần 04 (2 buổi) và Tuần 05 (buổi 3)
+%=========================================================
+
+%---------- Lệnh dùng riêng cho giáo án ----------
+\providecommand{\GAtieude}{}\renewcommand{\GAtieude}[3]{% tuần, buổi trong tuần, buổi của chủ đề
+  \begin{center}
+    \textit{(Tuần #1, Buổi #2)}\\[4pt]
+    {\color{mauchinh!120}\bfseries\Large CHỦ ĐỀ: CHU VI CỦA MỘT HÌNH (BUỔI #3)}
+  \end{center}}
+\providecommand{\GAmucnho}{}\renewcommand{\GAmucnho}[1]{\par\addvspace{4pt}\noindent{\color{mauchinh}\bfseries #1}\par\nopagebreak\addvspace{2pt}}
+\providecommand{\GAloi}{}\renewcommand{\GAloi}[1]{\textit{“#1”}}
+\providecommand{\GAchot}{}\renewcommand{\GAchot}[1]{\par\addvspace{3pt}\noindent$\Rightarrow$ \textbf{#1}\par\addvspace{3pt}}
+\providecommand{\GAhinh}{}\renewcommand{\GAhinh}[1]{\par\nopagebreak\addvspace{4pt}{\centering#1\par}\addvspace{4pt}}
+\providecommand{\GAdong}{}\renewcommand{\GAdong}[1]{\par\foreach \gan in {1,...,#1}{\par\addvspace{12pt}\noindent\makebox[\linewidth]{\dotfill}}\par}
+
+%---------- Hình vẽ ----------
+\tikzset{GAh/.style={draw=black!80,line width=1pt,line join=round},
+         GAv/.style={draw=red!80!black,line width=2pt,line join=round},
+         GAo/.style={draw=black!70,line width=.5pt},
+         GAcd/.style={draw=black!80,line width=1pt,dashed}}
+% nhãn một cạnh, đặt phía ngoài hình (các đỉnh đi ngược chiều kim đồng hồ)
+\providecommand{\GAcanh}{}\renewcommand{\GAcanh}[3]{%
+  \pgfmathanglebetweenpoints{\pgfpointanchor{#1}{center}}{\pgfpointanchor{#2}{center}}%
+  \let\gagoc\pgfmathresult
+  \pgfmathsetmacro{\gaxoay}{\gagoc>270 ? \gagoc-360 : (\gagoc>90 ? \gagoc-180 : \gagoc)}%
+  \node[rotate=\gaxoay,inner sep=1pt,font=\small] at ($($(#1)!.5!(#2)$)!8.5pt!-90:(#2)$) {#3};}
+% lưới ô vuông: cạnh ô, số cột, số hàng, màu, các đoạn tô hàng/cột đầu/cột cuối (tính từ 0)
+\providecommand{\GAoluoi}{}\renewcommand{\GAoluoi}[5]{%
+  \begin{scope}[x=#1,y=#1]
+    \foreach \gar/\gaa/\gab in {#5}{\fill[#4] (\gaa,-\gar) rectangle (\gab+1,-\gar-1);}
+    \foreach \gax in {0,...,#2}{\draw[GAo] (\gax,0)--(\gax,-#3);}
+    \foreach \gay in {0,...,#3}{\draw[GAo] (0,-\gay)--(#2,-\gay);}
+  \end{scope}}
+\providecommand{\GAmotcm}{}\renewcommand{\GAmotcm}[1]{% cạnh ô
+  \draw[<->,line width=.7pt] (0,.18)--(#1,.18) node[midway,above,font=\small] {1 cm};}
+
+% ===================== BUỔI 1 =====================
+\hktuan{2}{04}
+\renewcommand{\lop}{B}
+\par\medskip
+\GAtieude{4}{1}{1}
+
+\subsection{MỤC TIÊU}
+\begin{itemize}[nosep]
+    \item Học sinh xác định được đâu là chu vi của một hình.
+    \item Học sinh tính được chu vi của một hình.
+\end{itemize}
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\textbf{Đồ dùng dạy học:} bút, khăn ẩm, giáo án, thước thẳng, con dấu.
+
+%---------------------------------------------------------
+\subsubsection{LÀM BÀI KIỂM TRA NHANH -- CỦNG CỐ KIẾN THỨC -- SỬA BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 20 phút.\quad Mục tiêu: Củng cố kiến thức của chủ đề trước.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV biên soạn phiếu kiểm tra nhanh phù hợp với HS lớp mình đang phụ trách, mức độ vừa phải, nội dung là chủ đề trước đó (Bài toán trồng cây).
+    \item Sửa BTVN cho HS.
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{ÔN TẬP ĐƠN VỊ ĐO ĐỘ DÀI}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 5 phút.\quad Mục tiêu: HS nhớ lại các đơn vị đo độ dài.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV đặt câu hỏi, HS có thể trả lời bằng hình thức viết (viết vào tập, bảng con\ldots) hoặc hình thức nói (xung phong phát biểu). GV cộng điểm cho những HS có câu trả lời đúng.
+    \item Nội dung câu hỏi: các đơn vị đo độ dài, đổi đơn vị, dụng cụ đo\ldots
+\end{itemize}
+
+%---------------------------------------------------------
+\subsubsection{CHU VI LÀ GÌ -- TRÒ CHƠI KHỞI ĐỘNG “CHÚ KIẾN THÔNG MINH”}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 20 phút.\quad Mục tiêu: HS hiểu chu vi là độ dài đường viền của một hình.
+    \end{itemize}
+\end{hd}
+\GAmucnho{Trò chơi “Chú kiến tinh nghịch”}
+\begin{itemize}[nosep]
+    \item GV mô tả luật chơi: Vẽ một hình chiếc bánh, trang trí. Chú kiến bò quanh một chiếc bánh. Chú chỉ được đi sát mép ngoài, nếu đi vào \textbf{trong sẽ bị “mắc kẹt”}. Vẽ đường đi của chú kiến.
+\end{itemize}
+\GAhinh{\begin{tikzpicture}
+    \fill[black!15,rounded corners=14pt] (.12,-.14) rectangle (5.12,4.36);
+    \filldraw[fill=brown!70!black,draw=black,line width=1.6pt,rounded corners=14pt] (0,0) rectangle (5,4.5);
+    \draw[red!80!black,dashed,line width=1.4pt,rounded corners=17pt] (-.22,-.22) rectangle (5.22,4.72);
+    \foreach \gax/\gay/\gam in {1.8/2.2/yellow!85!orange,2.4/2.5/red!50!black,2.3/1.8/yellow!85!orange,3/1.65/red!70,3.5/2.2/orange!80,3.6/1.45/red!50!black,4/1.05/yellow!85!orange}{\shade[ball color=\gam] (\gax,\gay) circle (.3);}
+    \foreach \gax/\gay in {1.4/3.3,2/3.7,2.9/3.9,3.6/3.3,4.1/2.8,1.1/2.7,3.2/3}{%
+      \draw[yellow!55!brown,line width=.8pt] (2.7,2.3)--(\gax,\gay);
+      \foreach \gag in {0,72,144,216,288}{\fill[yellow!35] (\gax,\gay)+(\gag:.11) circle (.08);}
+      \fill[orange] (\gax,\gay) circle (.05);}
+    \node at (-.22,1.2) {\twemoji[height=.75cm]{ant}};
+\end{tikzpicture}}
+\begin{itemize}[nosep]
+    \item Tương tự, GV chuẩn bị một số hình học phẳng (chọn các hình có số đo nguyên), phát cho các bạn học sinh, sau đó các bạn để hình học lên tập và \textbf{vẽ đường đi chú kiến}.
+\end{itemize}
+\GAhinh{\begin{tikzpicture}[GAh/.append style={line width=1.8pt}]
+    \draw[GAh] (0,0) rectangle (2,2);
+    \draw[GAh] (2.5,0)--(4.7,0)--(3.6,2)--cycle;
+    \draw[GAh] (5.2,0)--(6.6,0)--(7.4,2)--(6,2)--cycle;
+    \draw[GAh] (7.9,.2) rectangle (10.2,1.8);
+    \draw[GAh] (10.7,0)--(13.4,0)--(12.7,2)--(11.4,2)--cycle;
+\end{tikzpicture}}
+\GAchot{GV giới thiệu về đường viền: Đường viền chính là đường đi của chú kiến.}
+
+\GAmucnho{Thực hành đo độ dài đường viền}
+GV chia lớp thành các nhóm (2 -- 3 HS/nhóm), phát cho mỗi nhóm 1 thước dây, 1 thước thẳng.
+\begin{itemize}[nosep]
+    \item Hướng dẫn HS cách đo, đơn vị đo trên từng loại thước.
+    \item Yêu cầu HS dùng thước dây đo độ dài đường viền của một hình chữ nhật chuẩn bị sẵn.
+    \item GV và TG quan sát, hỗ trợ hướng dẫn HS đo đạc.
+    \item GV giới thiệu kết quả các em vừa đo được chính là chu vi của hình chữ nhật. Từ đó rút ra kết luận:
+\end{itemize}
+\GAchot{Chu vi của một hình là độ dài đường viền của hình đó.}
+\begin{itemize}[nosep]
+    \item Cho HS sử dụng thước dây, đo chu vi vòng tay, vòng đầu,\ldots
+    \item GV vấn đáp HS: chu vi của một hình là độ dài đường viền của hình đó, vậy đơn vị của chu vi chính là đơn vị đo độ dài: cm, dm, m, km\ldots
+    \item GV yêu cầu học sinh dùng thước thẳng để đo chu vi của các hình vừa vẽ trong tập. Nhóm nào làm xong nhanh và tính đúng thì được điểm cộng.
+    \item Từ đó HS sẽ rút ra được khi dùng thước thẳng đo thì HS sẽ phải đo độ dài từng cạnh, sau đó cộng độ dài các cạnh lại với nhau.
+    \item GV ghi kết quả của các nhóm lên bảng và hỏi cách làm của các nhóm.
+    \item Từ đó rút ra nhận xét: tổng độ dài các cạnh của một hình chính là chu vi của hình đó.
+\end{itemize}
+\GAchot{Muốn tính chu vi của một hình, ta tính tổng độ dài các cạnh của hình đó.}
+
+%---------------------------------------------------------
+\subsubsection{CHU VI HÌNH CHỮ NHẬT -- HÌNH VUÔNG}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 5 phút.\quad Mục tiêu: HS tính được chu vi hình chữ nhật, hình vuông.
+    \end{itemize}
+\end{hd}
+GV hướng dẫn học sinh cách tính chu vi hình chữ nhật và chu vi hình vuông.
+\begin{itemize}[nosep]
+    \item Hình vuông có 4 cạnh bằng nhau.
+\end{itemize}
+\GAhinh{\tikz\draw[GAh,line width=1.4pt] (0,0) rectangle (3,3);}
+\begin{itemize}[nosep]
+    \item Hình chữ nhật có hai cặp cạnh đối diện bằng nhau, gồm chiều dài và chiều rộng.
+\end{itemize}
+\GAhinh{\begin{tikzpicture}
+    \draw[orange!90!black,line width=2.2pt] (0,0)--(4.8,0) (0,3)--(4.8,3);
+    \draw[black,line width=1.4pt] (0,0)--(0,3) (4.8,0)--(4.8,3);
+\end{tikzpicture}}
+
+%---------------------------------------------------------
+\subsubsection{BÀI TẬP CỦNG CỐ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 25 phút.\quad Mục tiêu: HS vận dụng cách tính chu vi để làm bài.
+    \end{itemize}
+\end{hd}
+GV hướng dẫn học sinh hoàn thành \textbf{bài 1 đến bài 7 PBT}.
+
+%---------------------------------------------------------
+\subsubsection{TRÒ CHƠI “GHÉP HÌNH”}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: HS tính được chu vi của hình ghép.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV phát cho mỗi nhóm một số hình như bên dưới:
+\end{itemize}
+\GAhinh{\begin{tikzpicture}[scale=.85]
+    \draw[GAh,green!50!black] (0,0)--(5,0)--(5,1)--(1,1)--(1,4)--(0,4)--cycle;
+    \draw[<->,blue!70!black] (0,4.3)--(1,4.3) node[midway,above,black,font=\small] {1 cm};
+    \draw[<->,blue!70!black] (-.3,0)--(-.3,4) node[midway,left,black,font=\small] {4 cm};
+    \draw[<->,blue!70!black] (1,1.3)--(5,1.3) node[midway,above,black,font=\small] {4 cm};
+    \draw[<->,blue!70!black] (5.3,0)--(5.3,1) node[midway,right,black,font=\small] {1 cm};
+    \begin{scope}[shift={(7,.5)}]
+      \draw[GAh,green!50!black] (0,0) rectangle (4,3);
+      \draw[<->,blue!70!black] (0,3.3)--(4,3.3) node[midway,above,black,font=\small] {4 cm};
+      \draw[<->,blue!70!black] (4.3,0)--(4.3,3) node[midway,right,black,font=\small] {3 cm};
+    \end{scope}
+    \begin{scope}[shift={(13,.5)}]
+      \draw[GAh,green!50!black] (0,0)--(4,0)--(2,2.24)--cycle;
+      \draw[<->,blue!70!black] (0,-.3)--(4,-.3) node[midway,below,black,font=\small] {4 cm};
+      \draw[<->,blue!70!black] (2.2,2.45)--(4.2,.21) node[midway,above right,black,font=\small] {3 cm};
+    \end{scope}
+\end{tikzpicture}}
+\begin{itemize}[nosep]
+    \item GV yêu cầu các nhóm đo các cạnh của mỗi hình, sau đó tính chu vi tương ứng.
+    \item GV yêu cầu các nhóm ghép hai hình với nhau để được một hình có chu vi lần lượt là 16 cm, 18 cm và 20 cm.
+    \item GV linh động tổ chức hoạt động phù hợp với mức học của lớp mình phụ trách.
+\end{itemize}
+\GAhinh{\begin{tikzpicture}[scale=.75,
+    GAcn/.style={GAh,fill=blue!12},GAtg/.style={GAh,fill=orange!35},GAL/.style={GAh,fill=black!10}]
+    % ngôi nhà
+    \draw[GAcn] (0,0) rectangle (4,3); \draw[GAtg] (0,3)--(4,3)--(2,5.24)--cycle;
+    % chữ L ghép hình chữ nhật
+    \begin{scope}[shift={(8,0)}]\draw[GAL] (0,0)--(5,0)--(5,1)--(1,1)--(1,4)--(0,4)--cycle; \draw[GAcn] (1,1) rectangle (5,4);\end{scope}
+    % chữ nhật ghép tam giác
+    \begin{scope}[shift={(0,-4.6)}]\draw[GAcn] (0,0) rectangle (4,3); \draw[GAtg] (4,0)--(6.24,3.5)--(4,3)--cycle;\end{scope}
+    % chữ L ghép tam giác
+    \begin{scope}[shift={(8,-4.6)}]\draw[GAL] (0,0)--(5,0)--(5,1)--(1,1)--(1,4)--(0,4)--cycle; \draw[GAtg] (1,1)--(5,1)--(3,3.24)--cycle;\end{scope}
+\end{tikzpicture}}
+\begin{itemize}[nosep]
+    \item Nhóm nào làm nhanh nhất, đủ nhất sẽ chiến thắng.
+\end{itemize}
+\begin{luuy}
+    Chu vi các hình rời: chữ L 18 cm; hình chữ nhật 14 cm; tam giác 10 cm.
+    Ngôi nhà: 16 cm; chữ L ghép hình chữ nhật: 18 cm; chữ nhật ghép tam giác: 18 cm; chữ L ghép tam giác: 20 cm.
+    Cạnh ghép nằm bên trong hình nên \textbf{không tính} vào chu vi.
+\end{luuy}
+
+%---------------------------------------------------------
+\subsubsection{DẶN DÒ VÀ BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 5 phút.\quad Mục tiêu: Củng cố kiến thức của buổi học.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item \textbf{BTVN:} Bài 1, 2 / trang 31, 32 sách Titan.
+\end{itemize}
+
+% ================= PHIẾU BÀI TẬP BUỔI 1 =================
+\newpage
+\begin{center}
+  {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B}\\[3pt]
+  {\color{mauchinh!120}\bfseries\large CHỦ ĐỀ: CHU VI CỦA MỘT HÌNH -- BUỔI 1}
+\end{center}
+{\bfseries\fontfamily{qag}\selectfont Họ và Tên HS:\dotfill\ Lớp:\dotfill\ Ngày:\dotfill\par}
+\medskip
+\setcounter{bt}{0}
+
+\begin{bt}
+  Xác định đường viền của các hình sau:
+  \GAhinh{\begin{tikzpicture}[scale=1.02]
+    \draw[GAv] (0,0)--(3,0)--(1.2,3.2)--cycle;
+    \draw[GAh] (5,0) rectangle (8.4,1.9);
+    \draw[GAh] (10.4,0)--(13.8,0)--(13.8,1.5)--(11.8,1.5)--(11.8,3.1)--(10.4,3.1)--cycle;
+    \begin{scope}[shift={(0,-5)}]
+      \draw[GAh] (.2,0)--(2.7,0)--(2.7,3)--(.2,2.4)--cycle;
+      \draw[GAh] (5.3,0)--(8.2,0)--(7.6,2.6)--(5.9,2.6)--cycle;
+      \draw[GAh] (10.7,0) rectangle (13.5,2.8);
+    \end{scope}
+    \begin{scope}[shift={(0,-10)}]
+      \draw[GAh] (0,0)--(3.4,0)--(3.4,2.1)--(.7,2.1)--(0,1.6)--cycle;
+      \draw[GAh] (5.9,0)--(7.7,0)--(8.2,1.8)--(6.8,2.9)--(5.4,1.8)--cycle;
+      \draw[GAh] (10.6,0)--(12.2,0)--(12.2,1.3)--(13.7,1.3)--(13.7,3.4)--(10.6,3.4)--cycle;
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{Tô màu toàn bộ các cạnh ngoài của mỗi hình (như hình mẫu).}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Xác định đường viền của các hình sau:
+  \GAhinh{\begin{tikzpicture}
+    \draw[GAh] (0,6.4) rectangle (3,8.6) (0,8.6)--(3,8.6);
+    \draw[GAv] (0,6.4)--(3,6.4)--(3,8.6)--(1.5,10.6)--(0,8.6)--cycle;
+    \draw[GAh] (4.4,6.2) rectangle (6.8,9.2) (4.4,9.2)--(4.8,10.5)--(6.4,10.5)--(6.8,9.2);
+    % chú heo đang nghĩ
+    \node at (11.3,7.4) {\twemoji[height=2.6cm]{pig face}};
+    \draw[GAh] (10.8,10.1) ellipse (1.35 and .95);
+    \draw[GAh] (11.95,9.05) circle (.18) (11.75,8.65) circle (.12);
+    \draw[GAh] (10.3,9.55)--(11.3,9.55)--(11.3,10.25)--(10.8,10.7)--(10.3,10.25)--cycle;
+    \node[font=\bfseries] at (10.8,9.95) {?};
+    % hàng giữa
+    \draw[GAh] (.6,2.9) rectangle (2.8,4.8) (-.4,4.8)--(3.8,4.8)--(2.8,6)--(.6,6)--cycle;
+    \draw[GAh] (4.4,3.4) rectangle (7.2,5.1) (7.2,3.4) rectangle (10,5.1) (4.4,5.1)--(5.8,6.1)--(7.2,5.1)--(8.6,6.1)--(10,5.1);
+    % hàng dưới
+    \draw[GAh] (0,-2) rectangle (4.8,.6) (0,.6)--(2.4,1.5)--(4.8,.6);
+    \draw[GAh] (6,-2.5) rectangle (8,.9) (6,.9)--(7,1.95)--(8,.9);
+    \draw[GAh] (10,-2.5) rectangle (12.4,-.4) (10,-.4)--(11.2,4.2)--(12.4,-.4);
+  \end{tikzpicture}}
+  \loigiai{Đường viền chỉ gồm các cạnh ngoài của cả hình, không tô cạnh nằm bên trong.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính chu vi của các hình sau:
+  \providecommand{\GAso}{}\renewcommand{\GAso}[2]{\node[draw=black!70,fill=black!8,font=\bfseries\small,inner sep=3pt] at (#1) {#2};}
+  \GAhinh{\begin{tikzpicture}
+    % 1
+    \coordinate (A) at (0,1.2); \coordinate (B) at (1.3,0); \coordinate (C) at (3.7,1.2); \coordinate (D) at (1.3,2.5);
+    \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+    \GAcanh{A}{B}{3 cm}\GAcanh{B}{C}{4 cm}\GAcanh{C}{D}{4 cm}\GAcanh{D}{A}{3 cm}\GAso{-.2,2.8}{1}
+    % 2
+    \begin{scope}[shift={(5.8,0)}]
+      \coordinate (A) at (0,1.4); \coordinate (B) at (1.4,0); \coordinate (C) at (2.8,1.4); \coordinate (D) at (1.4,2.8);
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{4 cm}\GAcanh{B}{C}{4 cm}\GAcanh{C}{D}{4 cm}\GAcanh{D}{A}{4 cm}\GAso{-.2,2.8}{2}
+    \end{scope}
+    % 3
+    \begin{scope}[shift={(11,.4)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (0,2.4);
+      \draw[GAh] (A)--(B)--(C)--cycle;
+      \GAcanh{A}{B}{4 cm}\GAcanh{B}{C}{5 cm}\GAcanh{C}{A}{3 cm}\GAso{-.9,2.6}{3}
+    \end{scope}
+    \foreach \gax in {1.8,7.2,12.8}{\node at (\gax,-1.1) {\makebox[3.6cm]{\dotfill}};}
+    % 4
+    \begin{scope}[shift={(0,-5)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.8,0); \coordinate (C) at (3.8,1.5); \coordinate (D) at (0,1.5);
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{12 cm}\GAcanh{B}{C}{4 cm}\GAcanh{C}{D}{12 cm}\GAcanh{D}{A}{4 cm}\GAso{-.4,2.4}{4}
+    \end{scope}
+    % 5
+    \begin{scope}[shift={(5.3,-5)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3.3,1.7); \coordinate (D) at (.8,1.7);
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{8 cm}\GAcanh{B}{C}{3 cm}\GAcanh{C}{D}{5 cm}\GAcanh{D}{A}{3 cm}\GAso{-.1,2.4}{5}
+    \end{scope}
+    % 6
+    \begin{scope}[shift={(11.2,-5)}]
+      \coordinate (A) at (1.9,-.4); \coordinate (B) at (2.4,2.1); \coordinate (C) at (0,1.2);
+      \draw[GAh] (A)--(B)--(C)--cycle;
+      \GAcanh{A}{B}{3 cm}\GAcanh{B}{C}{3 cm}\GAcanh{C}{A}{3 cm}\GAso{-.5,2.4}{6}
+    \end{scope}
+    \foreach \gax in {1.8,7.2,12.8}{\node at (\gax,-6.3) {\makebox[3.6cm]{\dotfill}};}
+    % 7
+    \begin{scope}[shift={(2.4,-10)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (4.4,1.6); \coordinate (D) at (.8,1.6);
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{8 cm}\GAcanh{B}{C}{3 cm}\GAcanh{C}{D}{8 cm}\GAcanh{D}{A}{3 cm}\GAso{-.3,2.3}{7}
+    \end{scope}
+    % 8
+    \begin{scope}[shift={(9.3,-10)}]
+      \coordinate (A) at (.45,0); \coordinate (B) at (2.15,0); \coordinate (C) at (2.6,1.5); \coordinate (D) at (1.3,2.4); \coordinate (E) at (0,1.5);
+      \draw[GAh] (A)--(B)--(C)--(D)--(E)--cycle;
+      \GAcanh{A}{B}{2 cm}\GAcanh{B}{C}{2 cm}\GAcanh{C}{D}{2 cm}\GAcanh{D}{E}{2 cm}\GAcanh{E}{A}{2 cm}\GAso{-.5,2.5}{8}
+    \end{scope}
+    \foreach \gax in {4.6,10.6}{\node at (\gax,-11.3) {\makebox[3.6cm]{\dotfill}};}
+  \end{tikzpicture}}
+  \loigiai{1) $3+3+4+4=14$ cm. 2) $4\times4=16$ cm. 3) $3+4+5=12$ cm. 4) $12+4+12+4=32$ cm. 5) $8+3+5+3=19$ cm. 6) $3+3+3=9$ cm. 7) $8+3+8+3=22$ cm. 8) $2\times5=10$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Biết rằng các hình bên dưới đều được tạo từ các cạnh có cùng độ dài, em hãy xác định số cạnh và chu vi của mỗi hình.
+  \providecommand{\GAhoi}{}\renewcommand{\GAhoi}[1]{% y
+    \node[anchor=west] at (7,#1+.45) {Số cạnh:}; \draw[GAh] (9.2,#1+.15) rectangle (9.8,#1+.75);
+    \node[anchor=west] at (7,#1-.45) {Chu vi $=$}; \draw[GAh] (9.2,#1-.75) rectangle (9.8,#1-.15);
+    \node at (10.2,#1-.45) {$\times$}; \draw[GAh] (10.6,#1-.75) rectangle (11.2,#1-.15);}
+  \providecommand{\GAstt}{}\renewcommand{\GAstt}[2]{\node[fill=orange!85!black,text=white,font=\bfseries,minimum size=.6cm,inner sep=0pt] at (#1) {#2};}
+  \GAhinh{\begin{tikzpicture}[GAc/.style={orange!90!black,line width=2.2pt}]
+    % 1: sao 4 cánh (8 cạnh)
+    \draw[GAh] (90:1.8)--(45:.65)--(0:1.8)--(-45:.65)--(-90:1.8)--(-135:.65)--(180:1.8)--(135:.65)--cycle;
+    \draw[GAc] (90:1.8)--(45:.65) node[midway,above,sloped,black,font=\small] {2 cm};
+    \GAstt{0,0}{1}\GAhoi{0}
+    % 2: bát giác
+    \begin{scope}[shift={(0,-4)}]
+      \draw[GAh] (22.5:1.7)\foreach \gag in {67.5,112.5,...,337.5}{--(\gag:1.7)}--cycle;
+      \draw[GAc] (67.5:1.7)--(112.5:1.7) node[midway,above,black,font=\small] {3 cm};
+      \GAstt{0,0}{2}
+    \end{scope}\GAhoi{-4}
+    % 3: sao 5 cánh (10 cạnh)
+    \begin{scope}[shift={(0,-8)}]
+      \draw[GAh] (90:2)--(126:.77)--(162:2)--(198:.77)--(234:2)--(270:.77)--(306:2)--(342:.77)--(18:2)--(54:.77)--cycle;
+      \draw[GAc] (90:2)--(54:.77) node[midway,above,sloped,black,font=\small] {4 cm};
+      \GAstt{0,0}{3}
+    \end{scope}\GAhoi{-8}
+    % 4: sao 8 cánh (16 cạnh)
+    \begin{scope}[shift={(0,-12)}]
+      \draw[GAh] (0:1.8)\foreach \gag/\gak in {22.5/1.55,45/1.8,67.5/1.55,90/1.8,112.5/1.55,135/1.8,157.5/1.55,180/1.8,202.5/1.55,225/1.8,247.5/1.55,270/1.8,292.5/1.55,315/1.8,337.5/1.55}{--(\gag:\gak)}--cycle;
+      \draw[GAc] (67.5:1.55)--(45:1.8) node[midway,above,sloped,black,font=\small] {1 cm};
+      \GAstt{0,0}{4}
+    \end{scope}\GAhoi{-12}
+    % 5: ngũ giác
+    \begin{scope}[shift={(0,-16)}]
+      \draw[GAh] (90:1.8)--(162:1.8)--(234:1.8)--(306:1.8)--(18:1.8)--cycle;
+      \draw[GAc] (90:1.8)--(18:1.8) node[midway,above,sloped,black,font=\small] {5 cm};
+      \GAstt{0,0}{5}
+    \end{scope}\GAhoi{-16}
+    % 6: hình thoi
+    \begin{scope}[shift={(0,-19.8)}]
+      \draw[GAh] (-2.2,-1.3)--(.8,-1.3)--(1.8,1.52)--(-1.2,1.52)--cycle;
+      \draw[GAc] (-1.2,1.52)--(1.8,1.52) node[midway,above,black,font=\small] {7 cm};
+      \GAstt{-.2,.1}{6}
+    \end{scope}\GAhoi{-19.8}
+  \end{tikzpicture}}
+  \loigiai{1) 8 cạnh, $2\times8=16$ cm. 2) 8 cạnh, $3\times8=24$ cm. 3) 10 cạnh, $4\times10=40$ cm. 4) 16 cạnh, $1\times16=16$ cm. 5) 5 cạnh, $5\times5=25$ cm. 6) 4 cạnh, $7\times4=28$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính chu vi hình chữ nhật và hình vuông dưới đây.
+  \GAhinh{\begin{tikzpicture}
+    \draw[GAh,line width=1.4pt] (0,0) rectangle (5,4);
+    \node[above,font=\bfseries\small] at (2.5,4) {5 cm}; \node[rotate=90,font=\bfseries\small] at (-.35,2) {4 cm};
+    \node at (10.5,1.2) {\makebox[6cm]{\dotfill}};
+    \draw[GAh,line width=1.4pt] (0,-6.2) rectangle (5,-1.2);
+    \node[rotate=90,font=\bfseries\small] at (-.35,-3.7) {5 cm};
+    \node at (10.5,-4.8) {\makebox[6cm]{\dotfill}};
+  \end{tikzpicture}}
+  \loigiai{Hình chữ nhật: $(5+4)\times2=18$ cm. Hình vuông: $5\times4=20$ cm.}
+\end{bt}
+
+\begin{bt}
+  Một căn phòng hình chữ nhật có chiều rộng 30 m, chiều dài 40 m. Tính chu vi căn phòng đó.
+  \GAhinh{\tikz\draw[GAh] (0,0) rectangle (6,3);}
+  \GAdong{2}
+  \loigiai{Chu vi căn phòng: $(40+30)\times2=140$ (m).}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính chu vi các hình bên dưới, biết rằng các hình tam giác đều được tạo từ các cạnh bằng nhau và có độ dài là 3 cm, hình chữ nhật có chiều rộng là 4 cm.
+  \GAhinh{\begin{tikzpicture}
+    \draw[GAh,line width=1.3pt] (0,-5) rectangle (10,0);
+    \draw[GAh,line width=1.3pt] (0,0)--(2.5,4.33)--(5,0)--(7.5,4.33)--(10,0) (2.5,4.33)--(7.5,4.33);
+    \foreach \gax/\gay/\gan in {2.5/1.6/1,5/2.7/2,7.5/1.6/3,5/-2.5/4}{\node[font=\bfseries\LARGE] at (\gax,\gay) {\gan};}
+  \end{tikzpicture}}
+  \begin{itemize}
+    \item Chu vi một hình tam giác là \dotfill
+    \item Chu vi hình chữ nhật là \dotfill
+    \item Chu vi hình thang (mái nhà) là \dotfill
+    \item Chu vi hình ngôi nhà là \dotfill
+  \end{itemize}
+  \loigiai{Tam giác: $3+3+3=9$ cm. Chiều dài hình chữ nhật là $3+3=6$ cm nên chu vi hình chữ nhật: $(6+4)\times2=20$ cm. Mái nhà: $3+3+3+6=15$ cm. Ngôi nhà: $3+3+3+4+6+4=23$ cm.}
+\end{bt}
+
+% ===================== BUỔI 2 =====================
+\newpage
+\setcounter{subsection}{0}
+\setcounter{bt}{0}
+\hktuan{2}{04}
+\par\medskip
+\GAtieude{4}{2}{2}
+
+\subsection{MỤC TIÊU}
+\begin{itemize}[nosep]
+    \item Học sinh biết đếm ô vuông đơn vị để tính chu vi.
+    \item Học sinh vẽ hình bất kỳ trên lưới ô vuông theo yêu cầu (biết chu vi).
+    \item Học sinh biết tìm cạnh còn thiếu khi biết chu vi.
+    \item Học sinh vận dụng giải được bài toán chu vi có lời văn đơn giản.
+\end{itemize}
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\textbf{Đồ dùng dạy học:} bút, khăn ẩm, giáo án, thước thẳng, con dấu.
+
+%---------------------------------------------------------
+\subsubsection{CỦNG CỐ KIẾN THỨC -- SỬA BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 15 phút.\quad Mục tiêu: HS nhớ lại chu vi của một hình.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV ôn tập: chu vi của một hình là gì?
+    \item Sửa BTVN cho HS.
+    \item Làm bài tập củng cố: \textbf{Bài 1 / trang 1 PBT.}
+\end{itemize}
+
+\begin{bt}
+  Tính chu vi các hình sau:
+  \GAhinh{\begin{tikzpicture}[scale=.95]
+    % chữ L thứ nhất
+    \foreach \gan/\gax/\gay in {A/0/2.6,B/0/3.6,C/4/3.6,D/4/0,E/3/0,F/3/2.6}{\coordinate (\gan) at (\gax,\gay);}
+    \draw[GAh] (A)--(F)--(E)--(D)--(C)--(B)--cycle;
+    \GAcanh{A}{F}{8 cm}\GAcanh{F}{E}{7 cm}\GAcanh{E}{D}{2 cm}\GAcanh{D}{C}{9 cm}\GAcanh{C}{B}{10 cm}\GAcanh{B}{A}{2 cm}
+    % ngũ giác
+    \begin{scope}[shift={(7.6,1.8)}]
+      \foreach \gan/\gag in {A/90,B/162,C/234,D/306,E/18}{\coordinate (\gan) at (\gag:1.9);}
+      \draw[GAh] (A)--(B)--(C)--(D)--(E)--cycle;
+      \GAcanh{A}{B}{5 cm}\GAcanh{B}{C}{5 cm}\GAcanh{C}{D}{5 cm}\GAcanh{D}{E}{5 cm}\GAcanh{E}{A}{5 cm}
+    \end{scope}
+    % chữ L thứ hai
+    \begin{scope}[shift={(11.4,0)}]
+      \foreach \gan/\gax/\gay in {A/0/2.6,B/0/3.6,C/4/3.6,D/4/0,E/3/0,F/3/2.6}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(F)--(E)--(D)--(C)--(B)--cycle;
+      \GAcanh{A}{F}{13 cm}\GAcanh{F}{E}{12 cm}\GAcanh{E}{D}{2 cm}\GAcanh{D}{C}{15 cm}\GAcanh{C}{B}{15 cm}\GAcanh{B}{A}{3 cm}
+    \end{scope}
+    % hàng dưới
+    \begin{scope}[shift={(0,-4.2)}]
+      \coordinate (A) at (0,1.5); \coordinate (B) at (1.7,0); \coordinate (C) at (4.2,2.8);
+      \draw[GAh] (A)--(B)--(C)--cycle;
+      \GAcanh{A}{B}{3 cm}\GAcanh{B}{C}{4 cm}\GAcanh{C}{A}{5 cm}
+    \end{scope}
+    \begin{scope}[shift={(6,-4.2)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (2.8,0); \coordinate (C) at (4.3,2.3); \coordinate (D) at (1.1,1.9);
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{6 cm}\GAcanh{B}{C}{5 cm}\GAcanh{C}{D}{5 cm}\GAcanh{D}{A}{4 cm}
+    \end{scope}
+    \begin{scope}[shift={(12,-4.2)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.3,0); \coordinate (C) at (1.65,3);
+      \draw[GAh] (A)--(B)--(C)--cycle;
+      \GAcanh{A}{B}{8 cm}\GAcanh{B}{C}{10 cm}\GAcanh{C}{A}{10 cm}
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{Hàng trên: $38$ cm; $25$ cm; $60$ cm. Hàng dưới: $12$ cm; $20$ cm; $28$ cm.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{TÍNH CHU VI THÔNG QUA Ô VUÔNG ĐƠN VỊ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: HS đếm cạnh ô vuông trên đường viền để tính chu vi.
+    \end{itemize}
+\end{hd}
+\GAmucnho{Trò chơi “Thám tử ô vuông”}
+\begin{itemize}[nosep]
+    \item GV vẽ hình lưới ô vuông trên bảng, giới thiệu về lưới ô vuông và độ dài các cạnh.
+    \item GV vẽ một hình đơn giản trên lưới ô vuông (hình chữ nhật, chữ L), HS quan sát.
+    \item GV đặt vấn đề: \GAloi{Các con nhìn thấy hình được vẽ trên cái gì? Mỗi ô vuông có độ dài bao nhiêu? Nếu cô muốn biết độ dài đường đi vòng quanh hình này, cô cần làm gì?}
+    \item GV mời HS lên bảng chỉ đường viền của hình vừa vẽ.
+    \item GV vấn đáp \GAloi{Đường này có tính không?} (chỉ vào cạnh ở bên trong).
+\end{itemize}
+\GAhinh{\tikz\GAoluoi{.55cm}{10}{6}{green!50!black!35}{1/2/7,2/2/7,3/2/7,4/2/7};}
+\begin{luuy}
+    Lưu ý khi tính: HS xác định đường viền $\Rightarrow$ đếm cạnh nào gạch cạnh đó để tránh sai sót.
+\end{luuy}
+\textbf{Bài tập vận dụng:} Bài 2, 3 / trang 1, 2 PBT.
+
+\newpage
+\begin{bt}
+  Tính chu vi của các hình bên dưới. Biết độ dài cạnh của một ô vuông là 1 cm.
+  \providecommand{\GAcv}{}\renewcommand{\GAcv}[1]{\node[anchor=west,font=\bfseries\small] at (#1) {CHU VI: \makebox[2cm]{\dotfill}};}
+  \GAhinh{\begin{tikzpicture}
+    \GAoluoi{.48cm}{8}{6}{yellow!90!orange}{1/2/5,2/2/5,3/2/5,4/2/5}\GAcv{0,-3.3}
+    \begin{scope}[shift={(5.6,0)}]\GAoluoi{.48cm}{8}{6}{red!55}{2/1/6,3/1/6}\GAcv{0,-3.3}\end{scope}
+    \begin{scope}[shift={(0,-4.2)}]\GAoluoi{.48cm}{8}{6}{lime!80!yellow}{1/2/3,2/2/3,3/2/6,4/2/6}\GAcv{0,-3.3}\end{scope}
+    \begin{scope}[shift={(5.6,-4.2)}]\GAoluoi{.48cm}{8}{6}{orange!85}{1/6/6,2/2/2,2/5/6,3/1/6,4/3/5,5/5/5}\GAcv{0,-3.3}\end{scope}
+    \begin{scope}[shift={(0,-8.6)}]\GAoluoi{.48cm}{8}{8}{red!70}{1/3/4,2/3/4,3/1/6,4/1/6,5/3/4,6/3/4}\GAcv{0,-4.3}\end{scope}
+    \begin{scope}[shift={(5.6,-8.6)}]\GAoluoi{.48cm}{8}{8}{lime!80!yellow}{0/0/3,1/0/3,2/2/3,3/2/3,4/2/3,5/2/3,6/2/5,7/2/5}\GAcv{0,-4.3}\end{scope}
+    \begin{scope}[shift={(0,-13.8)}]\GAoluoi{.48cm}{8}{8}{cyan!60}{0/6/7,1/6/7,2/2/7,3/2/7,4/2/7,5/2/7,6/2/7,7/2/7}\GAcv{0,-4.3}\end{scope}
+    \begin{scope}[shift={(5.6,-13.8)}]\GAoluoi{.48cm}{8}{8}{violet!75}{1/1/3,2/1/3,3/1/7,4/1/7,5/1/3,6/1/3,7/1/3}\GAcv{0,-4.3}\end{scope}
+  \end{tikzpicture}}
+  \loigiai{Lần lượt từ trái sang phải, từ trên xuống: $16$ cm; $16$ cm; $18$ cm; $24$ cm; $24$ cm; $28$ cm; $28$ cm; $28$ cm.}
+\end{bt}
+
+\begin{bt}
+  Một hình vuông nhỏ có cạnh là 1 cm. Bi dùng các hình vuông nhỏ để xếp thành các hình sau. Hỏi chu vi của các hình đó là bao nhiêu?
+  \GAhinh{\begin{tikzpicture}
+    \begin{scope}[x=.9cm,y=.9cm]
+      \foreach \gax/\gay in {0/0,1/0,2/0,3/0,0/1,1/1,2/1,3/1,1/2}{\draw[GAo] (\gax,-\gay) rectangle +(1,-1);}
+      \foreach \gax/\gay in {5/1,6/1,7/1,8/1,5/2,8/2}{\draw[GAo] (\gax,-\gay+.5) rectangle +(1,-1);}
+      \foreach \gax/\gay in {10/0,11/0,12/0,10/1,11/1,12/1,10/2,10/3}{\draw[GAo] (\gax,-\gay+1) rectangle +(1,-1);}
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{Hình thứ nhất: $14$ cm. Hình thứ hai: $14$ cm. Hình thứ ba: $14$ cm.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{VẼ HÌNH TRÊN LƯỚI Ô VUÔNG -- TÍNH CHU VI}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 20 phút.\quad Mục tiêu: HS vẽ được hình khi biết kích thước hoặc chu vi.
+    \end{itemize}
+\end{hd}
+\GAmucnho{Trò chơi “Nhanh mắt -- Lẹ tay”}
+\begin{itemize}[nosep]
+    \item GV chiếu (hoặc vẽ bảng) một hình đơn giản trên lưới ô vuông (ví dụ: hình chữ nhật $3\times2$).
+    \item GV hỏi nhanh: \GAloi{Nếu cô muốn vẽ lại hình này, con cần biết những thông tin nào?}
+    \item GV gợi mở: \GAloi{Nếu cô chỉ nói chu vi mà không nói chiều dài, chiều rộng thì có vẽ được không? Một chu vi có thể vẽ được mấy hình khác nhau?}
+    \item GV cho 3 bạn lên bảng thi đua vẽ hình có chu vi bằng 12 cm.
+    \item \textbf{Hướng dẫn:} Vẽ 1 hình kín trên lưới ô vuông. Các cạnh nằm trên đường kẻ ô. Sau khi vẽ xong: đếm số cạnh ô vuông ở đường bao ngoài, ghi chu vi của hình. (\textbf{Hướng dẫn học sinh cách vẽ hình, điểm đặt bút ban đầu.})
+    \item \textbf{Nhận xét:} Một chu vi có thể ứng với nhiều hình khác nhau. Khi tính chu vi trên lưới ô vuông, ta chỉ đếm số cạnh ô vuông ở đường bao ngoài của hình.
+\end{itemize}
+\textbf{Bài tập vận dụng:} Bài 4, 5, 6 / trang 3, 4 PBT.
+
+\newpage
+\begin{bt}
+  Một hình vuông nhỏ có cạnh là 1 cm, em hãy vẽ hình có chu vi bằng 8 cm, 12 cm, 16 cm.
+  \GAhinh{\tikz\GAoluoi{1cm}{17}{12}{white}{0/0/0};}
+  \loigiai{Có nhiều đáp án. Ví dụ: chu vi 8 cm: hình vuông cạnh 2 cm; 12 cm: hình vuông cạnh 3 cm; 16 cm: hình vuông cạnh 4 cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Mỗi ô vuông nhỏ có cạnh 1 cm. Vẽ một hình chữ nhật trên lưới ô vuông sao cho: chiều dài là 6 cm và chiều rộng là 3 cm.
+  \GAhinh{\tikz\GAoluoi{1cm}{9}{5}{white}{0/0/0};}
+  \par\noindent Chu vi của hình chữ nhật là: \dotfill
+  \loigiai{$(6+3)\times2=18$ cm.}
+\end{bt}
+
+\begin{bt}
+  Mỗi ô vuông nhỏ có cạnh 1 cm. Vẽ một hình vuông trên lưới ô vuông có cạnh là 7 cm.
+  \GAhinh{\tikz\GAoluoi{1cm}{9}{8}{white}{0/0/0};}
+  \par\noindent Chu vi của hình vuông là: \dotfill
+  \loigiai{$7\times4=28$ cm.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{TÌM CẠNH CÒN THIẾU KHI BIẾT CHU VI -- TRÒ CHƠI “MẢNH GHÉP CÒN THIẾU”}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 30 phút.\quad Mục tiêu: HS tìm được cạnh còn thiếu khi biết chu vi.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item \textbf{GV vẽ một hình tam giác, cho chu vi, cho độ dài hai cạnh. Tìm cạnh còn thiếu.}
+    \item GV vẽ hình chữ nhật trên bảng, cho chu vi là 20 cm, chiều dài là 6 cm. GV kí hiệu các thông số lên hình, vẽ chiều rộng bằng màu mực khác.
+    \item GV che chiều rộng lại và vấn đáp HS \GAloi{Con có nhìn thấy hết hình không? Nếu thiếu một cạnh, ta có tìm được không?}
+\end{itemize}
+\GAhinh{\begin{tikzpicture}
+    \draw[black,line width=1pt] (0,0)--(5.4,0) (0,4.2)--(5.4,4.2);
+    \draw[orange!90!black,line width=1.2pt] (0,0)--(0,4.2) (5.4,0)--(5.4,4.2);
+\end{tikzpicture}}
+\begin{itemize}[nosep]
+    \item \textbf{Chu vi $= 6 + 6 + {?} + {?} = 20$ cm.} Tìm chấm hỏi, ra chiều rộng. (Đáp án: 4 cm.)
+    \item \textbf{Bài tập củng cố:} Bài 7, 8, 9 / trang 5, 6 PBT.
+\end{itemize}
+
+\newpage
+\begin{bt}
+  Tính độ dài cạnh còn thiếu của mỗi hình.
+  \providecommand{\GAcv}{}\renewcommand{\GAcv}[2]{\node[font=\bfseries\small] at (#1) {Chu vi là #2};}
+  \GAhinh{\begin{tikzpicture}
+    \coordinate (A) at (0,0); \coordinate (B) at (3.2,0); \coordinate (C) at (0,3.4);
+    \draw[GAh] (A)--(B)--(C)--cycle; \GAcanh{A}{B}{3 m}\GAcanh{B}{C}{? m}\GAcanh{C}{A}{4 m}\GAcv{1.6,-1}{12 m}
+    \begin{scope}[shift={(8,.3)}]
+      \foreach \gan/\gax/\gay in {A/0/0,B/5/0,C/5/2.3,D/4.5/2.8,E/.5/2.8,F/0/2.3}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+      \GAcanh{A}{B}{? cm}\GAcanh{B}{C}{3 cm}\GAcanh{C}{D}{1 cm}\GAcanh{D}{E}{5 cm}\GAcanh{E}{F}{1 cm}\GAcanh{F}{A}{3 cm}\GAcv{2.5,-1.3}{19 cm}
+    \end{scope}
+    \begin{scope}[shift={(0,-5.4)}]
+      \foreach \gan/\gax/\gay in {A/0/0,B/3.2/0,C/4.3/1.1,D/3.2/2.2,E/0/2.2}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--(E)--cycle;
+      \GAcanh{A}{B}{? dm}\GAcanh{B}{C}{2 dm}\GAcanh{C}{D}{2 dm}\GAcanh{D}{E}{4 dm}\GAcanh{E}{A}{3 dm}\GAcv{2,-1}{15 dm}
+    \end{scope}
+    \begin{scope}[shift={(8,-5.2)}]
+      \foreach \gan/\gax/\gay in {A/0/0,B/4.4/0,C/4.4/2.7,D/0/2.1}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{7 m}\GAcanh{B}{C}{5 m}\GAcanh{C}{D}{8 m}\GAcanh{D}{A}{? m}\GAcv{2.2,-1.2}{24 m}
+    \end{scope}
+    \begin{scope}[shift={(0,-10.8)}]
+      \foreach \gan/\gax/\gay in {A/.7/0,B/2.8/0,C/3.5/2.7,D/0/2.7}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{? cm}\GAcanh{B}{C}{3 cm}\GAcanh{C}{D}{4 cm}\GAcanh{D}{A}{3 cm}\GAcv{1.75,-1}{12 cm}
+    \end{scope}
+    \begin{scope}[shift={(8,-10.8)}]
+      \foreach \gan/\gax/\gay in {A/1/0,B/4/0,C/5/1.35,D/4/2.7,E/1/2.7,F/0/1.35}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+      \GAcanh{A}{B}{10 m}\GAcanh{B}{C}{? m}\GAcanh{C}{D}{5 m}\GAcanh{D}{E}{10 m}\GAcanh{E}{F}{5 m}\GAcanh{F}{A}{5 m}\GAcv{2.5,-1}{40 m}
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{Hàng 1: $5$ m; $6$ cm. Hàng 2: $4$ dm; $4$ m. Hàng 3: $2$ cm; $5$ m.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính độ dài cạnh còn thiếu trong hình.
+  \GAhinh{\begin{tikzpicture}[scale=.62]
+    \foreach \gan/\gax/\gay in {A/0/0,B/6/0,C/6/9,D/0/9,E/0/8,F/4.8/8,G/4.8/1,H/0/1}{\coordinate (\gan) at (\gax,\gay);}
+    \filldraw[GAh,fill=blue!30] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
+    \GAcanh{A}{B}{5 km}\GAcanh{B}{C}{9 km}\GAcanh{C}{D}{5 km}\GAcanh{D}{E}{1 km}\GAcanh{E}{F}{?}
+    \GAcanh{H}{A}{1 km}
+    \node[left,font=\small] at (4.8,4.5) {7 km}; \node[above,font=\small] at (2.4,1) {4 km};
+    \node[font=\bfseries\small] at (3,-1.6) {Chu vi là 36 km};
+    \begin{scope}[shift={(12,0)}]
+      \foreach \gan/\gax/\gay in {A/0/.2,B/8/.2,C/8/8.8,D/0/8.8,E/3.4/4.5}{\coordinate (\gan) at (\gax,\gay);}
+      \filldraw[GAh,fill=red!35] (A)--(B)--(C)--(D)--(E)--cycle;
+      \GAcanh{A}{B}{7 mm}\GAcanh{B}{C}{?}\GAcanh{C}{D}{7 mm}
+      \node[left=3pt,font=\small] at (1.7,6.65) {5 mm}; \node[left=3pt,font=\small] at (1.7,2.35) {5 mm};
+      \node[font=\bfseries\small] at (4,-1.6) {Chu vi là 32 mm};
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{Hình thứ nhất: cạnh còn thiếu là $4$ km. Hình thứ hai: $32-(7+7+5+5)=8$ mm.}
+\end{bt}
+
+\begin{bt}
+  Tính độ dài cạnh còn thiếu trong hình.
+  \par\noindent a) Chu vi là 18 cm, chiều dài 6 cm.
+  \GAhinh{\begin{tikzpicture}\draw[GAh] (0,0) rectangle (6,3); \node[anchor=west] at (6.4,1.5) {Chiều rộng: \makebox[3.5cm]{\dotfill}};\end{tikzpicture}}
+  \noindent b) Chu vi là 24 cm.
+  \GAhinh{\begin{tikzpicture}\draw[GAh] (0,0) rectangle (4,4); \node[anchor=west] at (4.4,2) {Cạnh hình vuông: \makebox[3.5cm]{\dotfill}};\end{tikzpicture}}
+  \loigiai{a) Chiều rộng: $18:2-6=3$ cm. b) Cạnh hình vuông: $24:4=6$ cm.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{BÀI TẬP CỦNG CỐ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 10 phút.\quad Mục tiêu: HS vận dụng kiến thức của buổi học.
+    \end{itemize}
+\end{hd}
+Bài 3, 4, 5, 6 / trang 33, 34 sách Titan.
+
+\newpage
+\setcounter{bt}{2}
+\begin{bt}
+  Tính cạnh còn thiếu của các hình tam giác dưới đây.
+  \providecommand{\GAcv}{}\renewcommand{\GAcv}[2]{\node[draw=black!70,line width=.8pt,font=\bfseries\small,inner sep=4pt] at (#1) {Chu vi: #2};}
+  \GAhinh{\begin{tikzpicture}
+    \coordinate (A) at (0,0); \coordinate (B) at (4,.1); \coordinate (C) at (3.6,1.6);
+    \draw[GAh] (A)--(B)--(C)--cycle; \GAcanh{A}{B}{\ldots\ cm}\GAcanh{B}{C}{2 cm}\GAcanh{C}{A}{5 cm}\GAcv{2,-1.1}{11 cm}
+    \begin{scope}[shift={(5.6,0)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.8,.2); \coordinate (C) at (2.7,2.4);
+      \draw[GAh] (A)--(B)--(C)--cycle; \GAcanh{A}{B}{\ldots\ cm}\GAcanh{B}{C}{6 cm}\GAcanh{C}{A}{8 cm}\GAcv{1.9,-1.1}{24 cm}
+    \end{scope}
+    \begin{scope}[shift={(11,0)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (4.4,0); \coordinate (C) at (3,2.6);
+      \draw[GAh] (A)--(B)--(C)--cycle; \GAcanh{A}{B}{42 cm}\GAcanh{B}{C}{26 cm}\GAcanh{C}{A}{\ldots\ cm}\GAcv{2.2,-1.1}{102 cm}
+    \end{scope}
+  \end{tikzpicture}}
+  \loigiai{$11-5-2=4$ cm; $24-8-6=10$ cm; $102-42-26=34$ cm.}
+\end{bt}
+
+\begin{bt}
+  Tính độ dài cạnh còn thiếu trong các hình dưới đây.
+  \providecommand{\GAcv}{}\renewcommand{\GAcv}[2]{\node[draw=black!70,line width=.8pt,font=\bfseries\small,inner sep=4pt] at (#1) {Chu vi của hình là: #2};}
+  \GAhinh{\begin{tikzpicture}
+    \foreach \gan/\gax/\gay in {A/0/0,B/4/0,C/4/1.2,D/2.7/2.2}{\coordinate (\gan) at (\gax,\gay);}
+    \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+    \GAcanh{A}{B}{\ldots\ cm}\GAcanh{B}{C}{1 cm}\GAcanh{C}{D}{2 cm}\GAcanh{D}{A}{4 cm}\GAcv{2,-1.2}{12 cm}
+    \begin{scope}[shift={(8,0)}]
+      \foreach \gan/\gax/\gay in {A/0/0,B/5.6/0,C/5.6/2.4,D/2.8/2.4}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--cycle;
+      \GAcanh{A}{B}{20 cm}\GAcanh{B}{C}{8 cm}\GAcanh{C}{D}{\ldots\ cm}\GAcanh{D}{A}{12 cm}\GAcv{2.8,-1.2}{50 cm}
+    \end{scope}
+    \begin{scope}[shift={(0,-7.2)},scale=.55]
+      \foreach \gan/\gax/\gay in {A/0/0,B/9/0,C/9/6,D/6/6,E/6/3,F/4/3,G/4/5,H/0/5}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
+      \GAcanh{A}{B}{9 cm}\GAcanh{B}{C}{\ldots\ cm}\GAcanh{C}{D}{3 cm}\GAcanh{G}{H}{4 cm}\GAcanh{H}{A}{5 cm}
+      \node[right,font=\small] at (6,4.5) {3 cm}; \node[below,font=\small] at (5,3) {2 cm}; \node[left,font=\small] at (4,4) {2 cm};
+    \end{scope}
+    \GAcv{2.5,-8.6}{34 cm}
+    \begin{scope}[shift={(8,-7.2)},scale=.55]
+      \foreach \gan/\gax/\gay in {A/0/0,B/10/0,C/10/4,D/8/4,E/8/1,F/4/1,G/4/5,H/2/5}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[GAh] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
+      \GAcanh{A}{B}{10 cm}\GAcanh{B}{C}{4 cm}\GAcanh{C}{D}{2 cm}\GAcanh{G}{H}{2 cm}\GAcanh{H}{A}{\ldots\ cm}
+      \node[right,font=\small] at (8,2.5) {3 cm}; \node[above,font=\small] at (6,1) {4 cm}; \node[left,font=\small] at (4,3) {4 cm};
+    \end{scope}
+    \GAcv{10.8,-8.6}{34 cm}
+  \end{tikzpicture}}
+  \loigiai{Hàng 1: $12-4-2-1=5$ cm; $50-12-20-8=10$ cm. Hàng 2: $6$ cm; $5$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Một hình vuông nhỏ có cạnh là 1 cm. Bi dùng các hình vuông nhỏ để xếp thành các hình sau. Hỏi chu vi của các hình lớn là bao nhiêu?
+  \GAhinh{\begin{tikzpicture}[x=.8cm,y=.8cm]
+    \foreach \gax/\gay in {0/0,1/0,2/0,3/0,0/1,1/1,2/1,3/1,1/2}{\filldraw[GAo,fill=black!30] (\gax,-\gay) rectangle +(1,-1);}
+    \foreach \gax/\gay in {6/1,7/1,8/1,9/1,6/2,9/2}{\filldraw[GAo,fill=black!30] (\gax,-\gay) rectangle +(1,-1);}
+    \foreach \gax/\gay in {12/0,13/0,14/0,12/1,13/1,14/1,12/2,12/3}{\filldraw[GAo,fill=black!30] (\gax,-\gay) rectangle +(1,-1);}
+    \foreach \gax/\gan in {2/a,8/b,13.5/c}{\node at (\gax,-4.6) {\gan)};}
+  \end{tikzpicture}}
+  \loigiai{a) $14$ cm. b) $14$ cm. c) $14$ cm.}
+\end{bt}
+
+\begin{bt}
+  Trong các hình dưới đây, hình nào có chu vi lớn nhất?
+  \GAhinh{\begin{tikzpicture}
+    \GAoluoi{.9cm}{15}{5}{black!30}{0/6/9,0/11/14,1/1/4,1/6/8,1/14/14,3/2/3,3/11/12,3/14/14,4/1/4,4/6/9,4/11/14}
+    \begin{scope}[x=.9cm,y=.9cm]
+      \foreach \gax/\gay/\gan in {1.5/1.5/A,6.5/1.5/B,11.5/.5/C,1.5/4.5/D,6.5/4.5/E,11.5/3.5/F}{\node[font=\bfseries\small] at (\gax,-\gay) {\gan};}
+    \end{scope}
+    \GAmotcm{.9}
+  \end{tikzpicture}}
+  \loigiai{A: $10$ cm; B: $12$ cm; C: $12$ cm; D: $12$ cm; E: $10$ cm; F: $14$ cm. Hình \textbf{F} có chu vi lớn nhất.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Mục tiêu: Củng cố kiến thức của buổi học.
+    \end{itemize}
+\end{hd}
+\textbf{BTVN:} Bài 7, 8 / trang 33, 34 sách Titan.
+
+\begin{bt}
+  Bi tập vẽ hình.
+  \begin{itemize}[nosep]
+    \item Bi vẽ một hình chữ nhật có chiều dài là 6 cm, chiều rộng là 4 cm.
+    \item Bi vẽ một hình vuông có cạnh là 5 cm.
+  \end{itemize}
+  \GAhinh{\begin{tikzpicture}\GAoluoi{1cm}{15}{5}{white}{0/0/0}\GAmotcm{1}\end{tikzpicture}}
+  \par\noindent Em hãy giúp Bi tính tổng chu vi hai hình đó.
+  \GAdong{1}
+  \loigiai{$(6+4)\times2=20$ cm; $5\times4=20$ cm; tổng $20+20=40$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Biết rằng mỗi hình vuông nhỏ có cạnh là 1 cm. Em hãy tính chu vi của các hình tô màu dưới đây.
+  \GAhinh{\begin{tikzpicture}
+    \GAoluoi{.85cm}{4}{3}{black!30}{0/0/3,1/0/3,2/0/3}
+    \begin{scope}[shift={(5.4,0)}]\GAoluoi{.85cm}{4}{3}{black!30}{0/0/3,1/0/3,2/3/3}\end{scope}
+    \begin{scope}[shift={(10.8,0)}]\GAoluoi{.85cm}{4}{3}{black!30}{0/1/1,1/0/3,2/1/2}\end{scope}
+    \foreach \gax/\gan in {1.7/a,7.1/b,12.5/c}{\node at (\gax,.4) {\gan)}; \node at (\gax,-3.1) {Chu vi: \makebox[2cm]{\dotfill}};}
+  \end{tikzpicture}}
+  \loigiai{a) $14$ cm. b) $14$ cm. c) $14$ cm.}
+\end{bt}
+
+% ===================== BUỔI 3 =====================
+\newpage
+\setcounter{subsection}{0}
+\setcounter{bt}{9}
+\hktuan{2}{05}
+\par\medskip
+\GAtieude{5}{1}{3}
+
+\subsection{MỤC TIÊU}
+\begin{itemize}[nosep]
+    \item Học sinh biết phân tích chu vi thay đổi khi tăng/giảm cạnh.
+    \item Học sinh biết tính chu vi hình ghép.
+    \item Học sinh vận dụng giải được bài toán chu vi có lời văn.
+    \item Học sinh vận dụng làm được các bài tổng hợp -- tư duy. Tiếp cận các dạng thi quốc tế.
+\end{itemize}
+
+\subsection{TIẾN TRÌNH DẠY HỌC}
+\textbf{Đồ dùng dạy học:} bút, khăn ẩm, giáo án, thước thẳng, con dấu.
+
+%---------------------------------------------------------
+\subsubsection{CỦNG CỐ KIẾN THỨC -- SỬA BÀI TẬP VỀ NHÀ}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 15 phút.\quad Mục tiêu: Củng cố kiến thức buổi trước.
+    \end{itemize}
+\end{hd}
+
+%---------------------------------------------------------
+\subsubsection{TÍNH CHU VI KHI TĂNG/GIẢM ĐỘ DÀI CẠNH}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 30 phút.\quad Mục tiêu: HS biết chu vi thay đổi thế nào khi tăng/giảm cạnh.
+    \end{itemize}
+\end{hd}
+\GAmucnho{Hình vuông}
+\begin{itemize}[nosep]
+    \item GV vẽ một hình vuông cạnh 4 cm lên bảng.
+    \item GV vấn đáp \GAloi{Hình vuông này có mấy cạnh? Chu vi hình vuông được tính như thế nào?} (4 cạnh; $4\times4=16$ cm)
+    \item GV vấn đáp tiếp \GAloi{Nếu mỗi cạnh của hình vuông dài thêm 1 cm thì chuyện gì sẽ xảy ra với chu vi? Chu vi tăng thêm mấy cm?} (tăng thêm 4 cm)
+\end{itemize}
+\GAmucnho{Hình chữ nhật}
+\begin{itemize}[nosep]
+    \item GV vấn đáp \GAloi{Hình chữ nhật có mấy cạnh dài? Mấy cạnh ngắn?} (2 cạnh dài, 2 cạnh ngắn)
+    \item Nếu chỉ tăng chiều dài thêm 1 cm thì có mấy cạnh được tăng? (2 cạnh)
+    \item \textbf{Bài tập củng cố:} Bài 10 / trang 6, 7 PBT.
+\end{itemize}
+
+\newpage
+\begin{bt}
+  Xác định chu vi của các hình sau khi tăng hoặc giảm kích thước cạnh.
+  % hình gốc 4 cm x 3 cm
+  \providecommand{\GAgoc}{}\renewcommand{\GAgoc}{\draw[GAh] (0,0) rectangle (4,3); \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};}
+  \providecommand{\GAcau}{}\renewcommand{\GAcau}[1]{\node[anchor=west] at (0,-1.45) {Chu vi sau khi #1 1 cm là \makebox[4cm]{\dotfill}};}
+  \providecommand{\GAmau}{}\renewcommand{\GAmau}[1]{\GAhinh{\begin{tikzpicture}[scale=.92]\GAgoc\begin{scope}[shift={(5.4,0)}]#1\end{scope}\end{tikzpicture}}}
+  \GAmau{\draw[GAh] (0,0) rectangle (4,3); \draw[GAcd] (4,3)--(5,3)--(5,0)--(4,0);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[above] at (4.5,3) {\textbf{1 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};}
+  \noindent\hspace*{1.4cm}Chu vi sau khi tăng chiều dài 1 cm là \makebox[4cm]{\dotfill}
+  \GAmau{\draw[GAcd] (0,0) rectangle (3,3); \draw[GAh] (3,0) rectangle (4,3);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[above] at (3.55,3) {\textbf{1 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};}
+  \noindent\hspace*{1.4cm}Chu vi sau khi giảm chiều dài 1 cm là \makebox[4cm]{\dotfill}
+  \GAmau{\draw[GAh] (0,0) rectangle (4,3); \draw[GAcd] (0,0)--(0,-.9)--(4,-.9)--(4,0);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (4.1,-.45) {\textbf{1 cm}};}
+  \noindent\hspace*{1.4cm}Chu vi sau khi tăng chiều rộng 1 cm là \makebox[4cm]{\dotfill}
+
+  \newpage
+  \GAmau{\draw[GAcd] (0,1) rectangle (4,3); \draw[GAh] (0,0) rectangle (4,1);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (4.1,.5) {\textbf{1 cm}};}
+  \noindent\hspace*{1.4cm}Chu vi sau khi giảm chiều rộng 1 cm là \makebox[4cm]{\dotfill}
+  \GAmau{\draw[GAh] (0,0) rectangle (4,3); \draw[GAcd] (4,3)--(5,3)--(5,-.9)--(0,-.9)--(0,0);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[above] at (4.5,3) {\textbf{1 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (0,-.45) {\textbf{1 cm}};}
+  \noindent\hspace*{1.4cm}Chu vi sau khi tăng chiều rộng và dài 1 cm là \makebox[4cm]{\dotfill}
+  \GAmau{\draw[GAh] (0,0) rectangle (4,3); \draw[GAcd] (1,1) rectangle (4,3);
+    \node[above] at (.5,3) {\textbf{1 cm}}; \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (4.1,.5) {\textbf{1 cm}};}
+  \noindent\hspace*{1.4cm}Chu vi sau khi giảm chiều rộng và dài 1 cm là \makebox[4cm]{\dotfill}
+  \loigiai{Lần lượt: $16$ cm; $12$ cm; $16$ cm; $12$ cm; $18$ cm; $10$ cm.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{CHU VI KHI GHÉP CÁC HÌNH VÀO NHAU}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Thời gian: 30 phút.\quad Mục tiêu: HS tính được chu vi của hình ghép.
+    \end{itemize}
+\end{hd}
+\begin{itemize}[nosep]
+    \item GV vẽ hai hình vuông (hoặc chuẩn bị hình ảnh/đồ dùng trực quan).
+    \item Hai hình vuông cạnh 3 cm ghép cạnh nhau: vẽ hình, tính chu vi hình mới.
+    \item \textbf{GV vấn đáp:}
+    \begin{itemize}[nosep]
+        \item \GAloi{Có bao nhiêu cạnh bị che ở bên trong?} (2 cạnh: mỗi hình che 1 cạnh)
+        \item \GAloi{Chu vi hình mới có còn là tổng chu vi hai hình ban đầu không?} (không; $18$ cm, ít hơn $24$ cm là $6$ cm)
+    \end{itemize}
+\end{itemize}
+
+\newpage
+\setcounter{bt}{11}
+\begin{bt}
+  Bin dùng một tờ giấy để vẽ các hình A và B trên trang ô lưới như hình bên dưới. Sau đó Bin ghép hai hình A và B với nhau.
+  \GAhinh{\begin{tikzpicture}[x=.8cm,y=.8cm]
+    \GAoluoi{.8cm}{15}{4}{black!30}{0/3/5,1/3/5,2/0/1,2/3/5,3/0/1,3/3/5,0/12/14,1/12/14,2/10/14,3/10/14}
+    \foreach \gax/\gay/\gan in {1/-3/A,4.5/-2/B,11/-3/A,13.5/-2/B}{\node[font=\bfseries] at (\gax,\gay) {\gan};}
+    \draw[GAh,line width=1.3pt] (0,-2) rectangle (2,-4) (3,0) rectangle (6,-4) (12,0)--(15,0)--(15,-4)--(10,-4)--(10,-2)--(12,-2)--cycle;
+    \draw[line width=5pt,black!75,-{Triangle[length=10pt,width=16pt]}] (7,-3)--(9,-3);
+    \GAmotcm{.8}
+  \end{tikzpicture}}
+  \begin{itemize}
+    \item Tổng chu vi của hai hình A và B trước khi ghép là bao nhiêu?
+  \end{itemize}
+  \GAdong{1}
+  \begin{itemize}
+    \item Chu vi của hình A và B sau khi ghép là bao nhiêu? Tăng lên hay giảm đi bao nhiêu cm so với chu vi ban đầu?
+  \end{itemize}
+  \GAdong{1}
+  \loigiai{Trước khi ghép: $8+14=22$ cm. Sau khi ghép: $18$ cm, giảm $4$ cm.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{PHƯƠNG PHÁP DỜI CẠNH}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Mục tiêu: HS dời cạnh để đưa hình về hình chữ nhật rồi tính chu vi.
+    \end{itemize}
+\end{hd}
+\setcounter{bt}{17}
+\begin{bt}
+  \immini{Tính chu vi của hình bên biết rằng nó được ghép từ một hình vuông và một hình chữ nhật.
+  \GAdong{2}}{\begin{tikzpicture}[scale=.36]
+    \foreach \gan/\gax/\gay in {A/0/0,B/13/0,C/13/6,D/7/6,E/7/10,F/0/10}{\coordinate (\gan) at (\gax,\gay);}
+    \draw[GAh] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+    \GAcanh{E}{F}{7 cm}\GAcanh{C}{D}{}
+    \node[right,font=\small] at (7,8) {4 cm}; \node[right,font=\small] at (13,3) {6 cm};
+  \end{tikzpicture}}
+  \loigiai{Hình vuông cạnh $6$ cm, hình chữ nhật $10$ cm $\times$ $7$ cm. Dời cạnh, hình có chu vi bằng hình chữ nhật dài $7+6=13$ cm, rộng $4+6=10$ cm: $(13+10)\times2=46$ cm.}
+\end{bt}
+
+%---------------------------------------------------------
+\subsubsection{BÀI TOÁN MỞ RỘNG -- THỬ THÁCH}
+\begin{hd}
+    \begin{itemize}[nosep]
+        \item Mục tiêu: HS hiểu các hình khác nhau có thể có cùng chu vi.
+    \end{itemize}
+\end{hd}
+\GAmucnho{Trò chơi “Giống số -- khác hình”}
+GV vẽ:
+\begin{itemize}[nosep]
+    \item 1 hình vuông;
+    \item 1 hình chữ nhật (chưa ghi số).
+\end{itemize}
+GV vấn đáp:
+\begin{itemize}[nosep]
+    \item \GAloi{Hai hình này có thể có chu vi bằng nhau không?}
+    \item \GAloi{Nếu bằng nhau thì hình có cần giống nhau không?}
+\end{itemize}
+\begin{vd}
+    \textbf{Thử thách 1.} Ba hình khác nhau nhưng có cùng chu vi 16 cm. Hãy vẽ hoặc mô tả 3 hình đó.
+    (Gợi ý: hình vuông cạnh 4 cm; hình chữ nhật $5\times3$; hình chữ nhật $6\times2$.)
+
+    \textbf{Thử thách 2.} Hình A: hình vuông cạnh 6 cm. Hình B: hình chữ nhật có chu vi bằng hình A.
+    (Chu vi 24 cm; ví dụ $8\times4$, $7\times5$.)
+
+    \textbf{Thử thách 3.} Hình A là hình vuông cạnh 5 cm. Hình B là hình chữ nhật có chu vi bằng hình A.
+    a) Chu vi hình A là bao nhiêu? (20 cm)
+    b) Viết \textbf{2 cặp} chiều dài -- chiều rộng của hình B. (Ví dụ $6$ cm -- $4$ cm; $7$ cm -- $3$ cm.)
+\end{vd}
+
+\begin{center}
+  \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
+\newpage\endgroup
+\end{document}
