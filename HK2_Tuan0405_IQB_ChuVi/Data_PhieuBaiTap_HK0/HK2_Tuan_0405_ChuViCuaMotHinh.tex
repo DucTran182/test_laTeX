@@ -1,0 +1,755 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\begingroup\raggedbottom
+%=========================================================
+% TĐ_PBT_IQB_HK2_Tuan0405_ChuViCuaMotHinh
+%=========================================================
+\renewcommand{\lop}{B}
+% #1 = số dòng chấm để học sinh viết bài
+\providecommand{\PKdong}{}\renewcommand{\PKdong}[1]{\par\foreach \pkn in {1,...,#1}{\vspace{14pt}\noindent\makebox[\linewidth]{\dotfill}\par}}
+\setcounter{bt}{0}
+
+% ===================== BUỔI 1 =====================
+\hktuan{2}{4 \& 5}
+\par\medskip
+\begin{center}
+  {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B}\\[3pt]
+  {\color{mauchinh!120}\bfseries\large CHỦ ĐỀ: CHU VI CỦA MỘT HÌNH -- BUỔI 1}
+\end{center}
+{\bfseries\fontfamily{qag}\selectfont Họ và Tên HS:\dotfill\ Lớp:\dotfill\ Ngày:\dotfill\par}
+\medskip
+\begin{bt}
+  Xác định đường viền của các hình sau:
+  \begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[draw=red!80!black,line width=2pt,line join=round] (0,0)--(3,0)--(1.2,3.2)--cycle;
+    \draw[draw=black!80,line width=1pt,line join=round] (5,0) rectangle (8.4,1.9);
+    \draw[draw=black!80,line width=1pt,line join=round] (10.4,0)--(13.8,0)--(13.8,1.5)--(11.8,1.5)--(11.8,3.1)--(10.4,3.1)--cycle;
+    \begin{scope}[shift={(0,-6.3)}]
+      \draw[draw=black!80,line width=1pt,line join=round] (.2,0)--(2.7,0)--(2.7,3)--(.2,2.4)--cycle;
+      \draw[draw=black!80,line width=1pt,line join=round] (5.3,0)--(8.2,0)--(7.6,2.6)--(5.9,2.6)--cycle;
+      \draw[draw=black!80,line width=1pt,line join=round] (10.7,0) rectangle (13.5,2.8);
+    \end{scope}
+    \begin{scope}[shift={(0,-12.4)}]
+      \draw[draw=black!80,line width=1pt,line join=round] (0,0)--(3.4,0)--(3.4,2.1)--(.7,2.1)--(0,1.6)--cycle;
+      \draw[draw=black!80,line width=1pt,line join=round] (5.9,0)--(7.7,0)--(8.2,1.8)--(6.8,2.9)--(5.4,1.8)--cycle;
+      \draw[draw=black!80,line width=1pt,line join=round] (10.6,0)--(12.2,0)--(12.2,1.3)--(13.7,1.3)--(13.7,3.4)--(10.6,3.4)--cycle;
+    \end{scope}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Tô màu toàn bộ các cạnh ngoài của mỗi hình (như hình mẫu).}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Xác định đường viền của các hình sau:
+  \begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \draw[draw=black!80,line width=1pt,line join=round] (0,6.4) rectangle (3,8.6) (0,8.6)--(3,8.6);
+    \draw[draw=red!80!black,line width=2pt,line join=round] (0,6.4)--(3,6.4)--(3,8.6)--(1.5,10.6)--(0,8.6)--cycle;
+    \draw[draw=black!80,line width=1pt,line join=round] (4.4,6.2) rectangle (6.8,9.2) (4.4,9.2)--(4.8,10.5)--(6.4,10.5)--(6.8,9.2);
+    % chú heo đang nghĩ
+    \node at (11.3,7.4) {\twemoji[height=2.6cm]{pig face}};
+    \draw[draw=black!80,line width=1pt,line join=round] (10.8,10.1) ellipse (1.35 and .95);
+    \draw[draw=black!80,line width=1pt,line join=round] (11.95,9.05) circle (.18) (11.75,8.65) circle (.12);
+    \draw[draw=black!80,line width=1pt,line join=round] (10.3,9.55)--(11.3,9.55)--(11.3,10.25)--(10.8,10.7)--(10.3,10.25)--cycle;
+    \node[font=\bfseries] at (10.8,9.95) {?};
+    % hàng giữa
+    \draw[draw=black!80,line width=1pt,line join=round] (.6,2.9) rectangle (2.8,4.8) (-.4,4.8)--(3.8,4.8)--(2.8,6)--(.6,6)--cycle;
+    \draw[draw=black!80,line width=1pt,line join=round] (4.4,3.4) rectangle (7.2,5.1) (7.2,3.4) rectangle (10,5.1) (4.4,5.1)--(5.8,6.1)--(7.2,5.1)--(8.6,6.1)--(10,5.1);
+    % hàng dưới
+    \draw[draw=black!80,line width=1pt,line join=round] (0,-2) rectangle (4.8,.6) (0,.6)--(2.4,1.5)--(4.8,.6);
+    \draw[draw=black!80,line width=1pt,line join=round] (6,-2.5) rectangle (8,.9) (6,.9)--(7,1.95)--(8,.9);
+    \draw[draw=black!80,line width=1pt,line join=round] (10,-2.5) rectangle (12.4,-.4) (10,-.4)--(11.2,4.2)--(12.4,-.4);
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Đường viền chỉ gồm các cạnh ngoài của cả hình, không tô cạnh nằm bên trong.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính chu vi của các hình sau:
+    \begin{center}
+\begin{tikzpicture}[scale=1.09]
+    \newcommand{\veSo}[2]{\node[draw=black!70,fill=black!8,font=\bfseries\small,inner sep=3pt] at (#1) {#2};}
+    % 1
+    \coordinate (A) at (0,1.2); \coordinate (B) at (1.3,0); \coordinate (C) at (3.7,1.2); \coordinate (D) at (1.3,2.5);
+    \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[sloped,below,font=\small] {3 cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {4 cm} (C);
+      \path (C) -- node[sloped,above,font=\small] {4 cm} (D);
+      \path (D) -- node[sloped,above,font=\small] {3 cm} (A);
+      \veSo{-.2,2.8}{1}
+    % 2
+    \begin{scope}[shift={(5.8,0)}]
+      \coordinate (A) at (0,1.4); \coordinate (B) at (1.4,0); \coordinate (C) at (2.8,1.4); \coordinate (D) at (1.4,2.8);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[sloped,below,font=\small] {4 cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {4 cm} (C);
+      \path (C) -- node[sloped,above,font=\small] {4 cm} (D);
+      \path (D) -- node[sloped,above,font=\small] {4 cm} (A);
+      \veSo{-.2,2.8}{2}
+    \end{scope}
+    % 3
+    \begin{scope}[shift={(11,.4)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (0,2.4);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--cycle;
+
+      \path (A) -- node[below,font=\small] {4 cm} (B);
+      \path (B) -- node[sloped,above,font=\small] {5 cm} (C);
+      \path (C) -- node[left,font=\small] {3 cm} (A);
+      \veSo{-.9,2.6}{3}
+    \end{scope}
+    \foreach \gax in {1.8,7.2,12.8}{\node at (\gax,-1.3) {\makebox[3.6cm]{\dotfill}};}
+    % 4
+    \begin{scope}[shift={(0,-6)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.8,0); \coordinate (C) at (3.8,1.5); \coordinate (D) at (0,1.5);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[below,font=\small] {12 cm} (B);
+      \path (B) -- node[right,font=\small] {4 cm} (C);
+      \path (C) -- node[above,font=\small] {12 cm} (D);
+      \path (D) -- node[left,font=\small] {4 cm} (A);
+      \veSo{-.4,2.4}{4}
+    \end{scope}
+    % 5
+    \begin{scope}[shift={(5.3,-6)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3.3,1.7); \coordinate (D) at (.8,1.7);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[below,font=\small] {8 cm} (B);
+      \path (B) -- node[sloped,above,font=\small] {3 cm} (C);
+      \path (C) -- node[above,font=\small] {5 cm} (D);
+      \path (D) -- node[sloped,above,font=\small] {3 cm} (A);
+      \veSo{-.1,2.4}{5}
+    \end{scope}
+    % 6
+    \begin{scope}[shift={(11.2,-6)}]
+      \coordinate (A) at (1.9,-.4); \coordinate (B) at (2.4,2.1); \coordinate (C) at (0,1.2);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--cycle;
+
+      \path (A) -- node[sloped,below,font=\small] {3 cm} (B);
+      \path (B) -- node[sloped,above,font=\small] {3 cm} (C);
+      \path (C) -- node[sloped,below,font=\small] {3 cm} (A);
+      \veSo{-.5,2.4}{6}
+    \end{scope}
+    \foreach \gax in {1.8,7.2,12.8}{\node at (\gax,-7.3) {\makebox[3.6cm]{\dotfill}};}
+    % 7
+    \begin{scope}[shift={(2.4,-12)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (4.4,1.6); \coordinate (D) at (.8,1.6);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[below,font=\small] {8 cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {3 cm} (C);
+      \path (C) -- node[above,font=\small] {8 cm} (D);
+      \path (D) -- node[sloped,above,font=\small] {3 cm} (A);
+      \veSo{-.3,2.3}{7}
+    \end{scope}
+    % 8
+    \begin{scope}[shift={(9.3,-12)}]
+      \coordinate (A) at (.45,0); \coordinate (B) at (2.15,0); \coordinate (C) at (2.6,1.5); \coordinate (D) at (1.3,2.4); \coordinate (E) at (0,1.5);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--(E)--cycle;
+
+      \path (A) -- node[below,font=\small] {2 cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {2 cm} (C);
+      \path (C) -- node[sloped,above,font=\small] {2 cm} (D);
+      \path (D) -- node[sloped,above,font=\small] {2 cm} (E);
+      \path (E) -- node[sloped,below,font=\small] {2 cm} (A);
+      \veSo{-.5,2.5}{8}
+    \end{scope}
+    \foreach \gax in {4.6,10.6}{\node at (\gax,-13.3) {\makebox[3.6cm]{\dotfill}};}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{1) $3+3+4+4=14$ cm. 2) $4\times4=16$ cm. 3) $3+4+5=12$ cm. 4) $12+4+12+4=32$ cm. 5) $8+3+5+3=19$ cm. 6) $3+3+3=9$ cm. 7) $8+3+8+3=22$ cm. 8) $2\times5=10$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Biết rằng các hình bên dưới đều được tạo từ các cạnh có cùng độ dài, em hãy xác định số cạnh và chu vi của mỗi hình.
+  \newcommand{\veOTraLoi}[1]{% y
+    \node[anchor=west] at (7,#1+.45) {Số cạnh:}; \draw[draw=black!80,line width=1pt,line join=round] (9.2,#1+.15) rectangle (9.8,#1+.75);
+    \node[anchor=west] at (7,#1-.45) {Chu vi $=$}; \draw[draw=black!80,line width=1pt,line join=round] (9.2,#1-.75) rectangle (9.8,#1-.15);
+    \node at (10.2,#1-.45) {$\times$}; \draw[draw=black!80,line width=1pt,line join=round] (10.6,#1-.75) rectangle (11.2,#1-.15);}
+  \newcommand{\veSTT}[2]{\node[fill=orange!85!black,text=white,font=\bfseries,minimum size=.6cm,inner sep=0pt] at (#1) {#2};}
+  \begin{center}
+\begin{tikzpicture}[netcam/.style={orange!90!black,line width=2.2pt}]
+    % 1: sao 4 cánh (8 cạnh)
+    \draw[draw=black!80,line width=1pt,line join=round] (90:1.8)--(45:.65)--(0:1.8)--(-45:.65)--(-90:1.8)--(-135:.65)--(180:1.8)--(135:.65)--cycle;
+    \draw[netcam] (90:1.8)--(45:.65) node[midway,above,sloped,black,font=\small] {2 cm};
+    \veSTT{0,0}{1}\veOTraLoi{0}
+    % 2: bát giác
+    \begin{scope}[shift={(0,-4)}]
+      \draw[draw=black!80,line width=1pt,line join=round] (22.5:1.7)\foreach \gag in {67.5,112.5,...,337.5}{--(\gag:1.7)}--cycle;
+      \draw[netcam] (67.5:1.7)--(112.5:1.7) node[midway,above,black,font=\small] {3 cm};
+      \veSTT{0,0}{2}
+    \end{scope}\veOTraLoi{-4}
+    % 3: sao 5 cánh (10 cạnh)
+    \begin{scope}[shift={(0,-8)}]
+      \draw[draw=black!80,line width=1pt,line join=round] (90:2)--(126:.77)--(162:2)--(198:.77)--(234:2)--(270:.77)--(306:2)--(342:.77)--(18:2)--(54:.77)--cycle;
+      \draw[netcam] (90:2)--(54:.77) node[midway,above,sloped,black,font=\small] {4 cm};
+      \veSTT{0,0}{3}
+    \end{scope}\veOTraLoi{-8}
+    % 4: sao 8 cánh (16 cạnh)
+    \begin{scope}[shift={(0,-12)}]
+      \draw[draw=black!80,line width=1pt,line join=round] (0:1.8)\foreach \gag/\gak in {22.5/1.55,45/1.8,67.5/1.55,90/1.8,112.5/1.55,135/1.8,157.5/1.55,180/1.8,202.5/1.55,225/1.8,247.5/1.55,270/1.8,292.5/1.55,315/1.8,337.5/1.55}{--(\gag:\gak)}--cycle;
+      \draw[netcam] (67.5:1.55)--(45:1.8) node[midway,above,sloped,black,font=\small] {1 cm};
+      \veSTT{0,0}{4}
+    \end{scope}\veOTraLoi{-12}
+    % 5: ngũ giác
+    \begin{scope}[shift={(0,-16)}]
+      \draw[draw=black!80,line width=1pt,line join=round] (90:1.8)--(162:1.8)--(234:1.8)--(306:1.8)--(18:1.8)--cycle;
+      \draw[netcam] (90:1.8)--(18:1.8) node[midway,above,sloped,black,font=\small] {5 cm};
+      \veSTT{0,0}{5}
+    \end{scope}\veOTraLoi{-16}
+    % 6: hình thoi
+    \begin{scope}[shift={(0,-19.8)}]
+      \draw[draw=black!80,line width=1pt,line join=round] (-2.2,-1.3)--(.8,-1.3)--(1.8,1.52)--(-1.2,1.52)--cycle;
+      \draw[netcam] (-1.2,1.52)--(1.8,1.52) node[midway,above,black,font=\small] {7 cm};
+      \veSTT{-.2,.1}{6}
+    \end{scope}\veOTraLoi{-19.8}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{1) 8 cạnh, $2\times8=16$ cm. 2) 8 cạnh, $3\times8=24$ cm. 3) 10 cạnh, $4\times10=40$ cm. 4) 16 cạnh, $1\times16=16$ cm. 5) 5 cạnh, $5\times5=25$ cm. 6) 4 cạnh, $7\times4=28$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính chu vi hình chữ nhật và hình vuông dưới đây.
+  \begin{center}
+\begin{tikzpicture}
+    \draw[draw=black!80,line width=1pt,line join=round,line width=1.4pt] (0,0) rectangle (5,4);
+    \node[above,font=\bfseries\small] at (2.5,4) {5 cm}; \node[rotate=90,font=\bfseries\small] at (-.35,2) {4 cm};
+    \node at (10.5,1.2) {\makebox[6cm]{\dotfill}};
+    \draw[draw=black!80,line width=1pt,line join=round,line width=1.4pt] (0,-6.2) rectangle (5,-1.2);
+    \node[rotate=90,font=\bfseries\small] at (-.35,-3.7) {5 cm};
+    \node at (10.5,-4.8) {\makebox[6cm]{\dotfill}};
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Hình chữ nhật: $(5+4)\times2=18$ cm. Hình vuông: $5\times4=20$ cm.}
+\end{bt}
+
+\begin{bt}
+  Một căn phòng hình chữ nhật có chiều rộng 30 m, chiều dài 40 m. Tính chu vi căn phòng đó.
+  \begin{center}
+\tikz\draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (6,3);
+\end{center}
+  \par\vspace{12pt}\noindent\makebox[\linewidth]{\dotfill}\par\vspace{12pt}\noindent\makebox[\linewidth]{\dotfill}\par
+  \loigiai{Chu vi căn phòng: $(40+30)\times2=140$ (m).}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính chu vi các hình bên dưới, biết rằng các hình tam giác đều được tạo từ các cạnh bằng nhau và có độ dài là 3 cm, hình chữ nhật có chiều rộng là 4 cm.
+  \begin{center}
+\begin{tikzpicture}[scale=1.4]
+    \draw[draw=black!80,line width=1pt,line join=round,line width=1.3pt] (0,-5) rectangle (10,0);
+    \draw[draw=black!80,line width=1pt,line join=round,line width=1.3pt] (0,0)--(2.5,4.33)--(5,0)--(7.5,4.33)--(10,0) (2.5,4.33)--(7.5,4.33);
+    \foreach \gax/\gay/\gan in {2.5/1.6/1,5/2.7/2,7.5/1.6/3,5/-2.5/4}{\node[font=\bfseries\LARGE] at (\gax,\gay) {\gan};}
+  \end{tikzpicture}
+\end{center}
+  \begin{itemize}
+    \item Chu vi một hình tam giác là \dotfill
+    \item Chu vi hình chữ nhật là \dotfill
+    \item Chu vi hình thang (mái nhà) là \dotfill
+    \item Chu vi hình ngôi nhà là \dotfill
+  \end{itemize}
+  \loigiai{Tam giác: $3+3+3=9$ cm. Chiều dài hình chữ nhật là $3+3=6$ cm nên chu vi hình chữ nhật: $(6+4)\times2=20$ cm. Mái nhà: $3+3+3+6=15$ cm. Ngôi nhà: $3+3+3+4+6+4=23$ cm.}
+\end{bt}
+
+\newpage
+% ===================== BUỔI 2 =====================
+\hktuan{2}{4 \& 5}
+\par\medskip
+\begin{center}
+  {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B}\\[3pt]
+  {\color{mauchinh!120}\bfseries\large CHỦ ĐỀ: CHU VI CỦA MỘT HÌNH -- BUỔI 2}
+\end{center}
+{\bfseries\fontfamily{qag}\selectfont Họ và Tên HS:\dotfill\ Lớp:\dotfill\ Ngày:\dotfill\par}
+\medskip
+\begin{bt}
+  Tính chu vi các hình sau:
+  \begin{center}
+\begin{tikzpicture}[scale=1.0]
+    % chữ L thứ nhất
+    \foreach \gan/\gax/\gay in {A/0/2.6,B/0/3.6,C/4/3.6,D/4/0,E/3/0,F/3/2.6}{\coordinate (\gan) at (\gax,\gay);}
+    \draw[draw=black!80,line width=1pt,line join=round] (A)--(F)--(E)--(D)--(C)--(B)--cycle;
+
+      \path (A) -- node[below,font=\small] {8 cm} (F);
+      \path (F) -- node[left,font=\small] {7 cm} (E);
+      \path (E) -- node[below,font=\small] {2 cm} (D);
+      \path (D) -- node[right,font=\small] {9 cm} (C);
+      \path (C) -- node[above,font=\small] {10 cm} (B);
+      \path (B) -- node[left,font=\small] {2 cm} (A);
+    % ngũ giác
+    \begin{scope}[shift={(7.6,1.8)}]
+      \foreach \gan/\gag in {A/90,B/162,C/234,D/306,E/18}{\coordinate (\gan) at (\gag:1.9);}
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--(E)--cycle;
+
+      \path (A) -- node[sloped,above,font=\small] {5 cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {5 cm} (C);
+      \path (C) -- node[below,font=\small] {5 cm} (D);
+      \path (D) -- node[sloped,below,font=\small] {5 cm} (E);
+      \path (E) -- node[sloped,above,font=\small] {5 cm} (A);
+    \end{scope}
+    % chữ L thứ hai
+    \begin{scope}[shift={(11.4,0)}]
+      \foreach \gan/\gax/\gay in {A/0/2.6,B/0/3.6,C/4/3.6,D/4/0,E/3/0,F/3/2.6}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(F)--(E)--(D)--(C)--(B)--cycle;
+
+      \path (A) -- node[below,font=\small] {13 cm} (F);
+      \path (F) -- node[left,font=\small] {12 cm} (E);
+      \path (E) -- node[below,font=\small] {2 cm} (D);
+      \path (D) -- node[right,font=\small] {15 cm} (C);
+      \path (C) -- node[above,font=\small] {15 cm} (B);
+      \path (B) -- node[left,font=\small] {3 cm} (A);
+    \end{scope}
+    % hàng dưới
+    \begin{scope}[shift={(0,-6)}]
+      \coordinate (A) at (0,1.5); \coordinate (B) at (1.7,0); \coordinate (C) at (4.2,2.8);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--cycle;
+
+      \path (A) -- node[sloped,below,font=\small] {3 cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {4 cm} (C);
+      \path (C) -- node[sloped,above,font=\small] {5 cm} (A);
+    \end{scope}
+    \begin{scope}[shift={(6,-6)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (2.8,0); \coordinate (C) at (4.3,2.3); \coordinate (D) at (1.1,1.9);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[below,font=\small] {6 cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {5 cm} (C);
+      \path (C) -- node[sloped,above,font=\small] {5 cm} (D);
+      \path (D) -- node[sloped,above,font=\small] {4 cm} (A);
+    \end{scope}
+    \begin{scope}[shift={(12,-6)}]
+      \coordinate (A) at (0,0); \coordinate (B) at (3.3,0); \coordinate (C) at (1.65,3);
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--cycle;
+
+      \path (A) -- node[below,font=\small] {8 cm} (B);
+      \path (B) -- node[sloped,above,font=\small] {10 cm} (C);
+      \path (C) -- node[sloped,above,font=\small] {10 cm} (A);
+    \end{scope}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Hàng trên: $38$ cm; $25$ cm; $60$ cm. Hàng dưới: $12$ cm; $20$ cm; $28$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính chu vi của các hình bên dưới. Biết độ dài cạnh của một ô vuông là 1 cm.
+    \begin{center}
+\begin{tikzpicture}
+    \newcommand{\veChuVi}[1]{\node[anchor=west,font=\bfseries\small] at (#1) {CHU VI: \makebox[2cm]{\dotfill}};}
+    % --- Lưới ô vuông: cạnh ô, số cột, số hàng, màu, {hàng/cột đầu/cột cuối} ---
+    \newcommand{\veLuoi}[5]{%
+        \begin{scope}[x=#1,y=#1]
+            \foreach \hang/\a/\b in {#5}{\fill[#4] (\a,-\hang) rectangle (\b+1,-\hang-1);}
+            \foreach \i in {0,...,#2}{\draw[black!70,line width=.5pt] (\i,0)--(\i,-#3);}
+            \foreach \j in {0,...,#3}{\draw[black!70,line width=.5pt] (0,-\j)--(#2,-\j);}
+        \end{scope}}
+
+    \veLuoi{.48cm}{8}{6}{yellow!90!orange}{1/2/5,2/2/5,3/2/5,4/2/5}\veChuVi{0,-3.3}
+    \begin{scope}[shift={(5.6,0)}]\veLuoi{.48cm}{8}{6}{red!55}{2/1/6,3/1/6}\veChuVi{0,-3.3}\end{scope}
+    \begin{scope}[shift={(0,-4.2)}]\veLuoi{.48cm}{8}{6}{lime!80!yellow}{1/2/3,2/2/3,3/2/6,4/2/6}\veChuVi{0,-3.3}\end{scope}
+    \begin{scope}[shift={(5.6,-4.2)}]\veLuoi{.48cm}{8}{6}{orange!85}{1/6/6,2/2/2,2/5/6,3/1/6,4/3/5,5/5/5}\veChuVi{0,-3.3}\end{scope}
+    \begin{scope}[shift={(0,-8.6)}]\veLuoi{.48cm}{8}{8}{red!70}{1/3/4,2/3/4,3/1/6,4/1/6,5/3/4,6/3/4}\veChuVi{0,-4.3}\end{scope}
+    \begin{scope}[shift={(5.6,-8.6)}]\veLuoi{.48cm}{8}{8}{lime!80!yellow}{0/0/3,1/0/3,2/2/3,3/2/3,4/2/3,5/2/3,6/2/5,7/2/5}\veChuVi{0,-4.3}\end{scope}
+    \begin{scope}[shift={(0,-13.8)}]\veLuoi{.48cm}{8}{8}{cyan!60}{0/6/7,1/6/7,2/2/7,3/2/7,4/2/7,5/2/7,6/2/7,7/2/7}\veChuVi{0,-4.3}\end{scope}
+    \begin{scope}[shift={(5.6,-13.8)}]\veLuoi{.48cm}{8}{8}{violet!75}{1/1/3,2/1/3,3/1/7,4/1/7,5/1/3,6/1/3,7/1/3}\veChuVi{0,-4.3}\end{scope}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Lần lượt từ trái sang phải, từ trên xuống: $16$ cm; $16$ cm; $18$ cm; $24$ cm; $24$ cm; $28$ cm; $28$ cm; $28$ cm.}
+\end{bt}
+
+\begin{bt}
+  Một hình vuông nhỏ có cạnh là 1 cm. Bi dùng các hình vuông nhỏ để xếp thành các hình sau. Hỏi chu vi của các hình đó là bao nhiêu?
+  \begin{center}
+\begin{tikzpicture}
+    \begin{scope}[x=1.05cm,y=1.05cm]
+      \foreach \gax/\gay in {0/0,1/0,2/0,3/0,0/1,1/1,2/1,3/1,1/2}{\draw[draw=black!70,line width=.5pt] (\gax,-\gay) rectangle +(1,-1);}
+      \foreach \gax/\gay in {5/1,6/1,7/1,8/1,5/2,8/2}{\draw[draw=black!70,line width=.5pt] (\gax,-\gay+.5) rectangle +(1,-1);}
+      \foreach \gax/\gay in {10/0,11/0,12/0,10/1,11/1,12/1,10/2,10/3}{\draw[draw=black!70,line width=.5pt] (\gax,-\gay+1) rectangle +(1,-1);}
+    \end{scope}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Hình thứ nhất: $14$ cm. Hình thứ hai: $14$ cm. Hình thứ ba: $14$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Một hình vuông nhỏ có cạnh là 1 cm, em hãy vẽ hình có chu vi bằng 8 cm, 12 cm, 16 cm.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.9cm]
+    \foreach \i in {0,...,17}{\draw[black!70,line width=.5pt] (\i,0)--(\i,20);}
+    \foreach \j in {0,...,20}{\draw[black!70,line width=.5pt] (0,\j)--(17,\j);}
+\end{tikzpicture}
+\end{center}
+  \loigiai{Có nhiều đáp án. Ví dụ: hình vuông cạnh $2$ cm, $3$ cm, $4$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Mỗi ô vuông nhỏ có cạnh 1 cm. Vẽ một hình chữ nhật trên lưới ô vuông sao cho: chiều dài là 6 cm và chiều rộng là 3 cm.
+  \begin{center}
+\begin{tikzpicture}
+    % --- Lưới ô vuông: cạnh ô, số cột, số hàng, màu, {hàng/cột đầu/cột cuối} ---
+    \newcommand{\veLuoi}[5]{%
+        \begin{scope}[x=#1,y=#1]
+            \foreach \hang/\a/\b in {#5}{\fill[#4] (\a,-\hang) rectangle (\b+1,-\hang-1);}
+            \foreach \i in {0,...,#2}{\draw[black!70,line width=.5pt] (\i,0)--(\i,-#3);}
+            \foreach \j in {0,...,#3}{\draw[black!70,line width=.5pt] (0,-\j)--(#2,-\j);}
+        \end{scope}}
+\veLuoi{1cm}{9}{5}{white}{0/0/0}\end{tikzpicture}
+\end{center}
+  \par\noindent Chu vi của hình chữ nhật là: \dotfill
+  \loigiai{$(6+3)\times2=18$ cm.}
+\end{bt}
+
+\begin{bt}
+  Mỗi ô vuông nhỏ có cạnh 1 cm. Vẽ một hình vuông trên lưới ô vuông có cạnh là 7 cm.
+  \begin{center}
+\begin{tikzpicture}
+    % --- Lưới ô vuông: cạnh ô, số cột, số hàng, màu, {hàng/cột đầu/cột cuối} ---
+    \newcommand{\veLuoi}[5]{%
+        \begin{scope}[x=#1,y=#1]
+            \foreach \hang/\a/\b in {#5}{\fill[#4] (\a,-\hang) rectangle (\b+1,-\hang-1);}
+            \foreach \i in {0,...,#2}{\draw[black!70,line width=.5pt] (\i,0)--(\i,-#3);}
+            \foreach \j in {0,...,#3}{\draw[black!70,line width=.5pt] (0,-\j)--(#2,-\j);}
+        \end{scope}}
+\veLuoi{1cm}{9}{8}{white}{0/0/0}\end{tikzpicture}
+\end{center}
+  \par\noindent Chu vi của hình vuông là: \dotfill
+  \loigiai{$7\times4=28$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính độ dài cạnh còn thiếu của mỗi hình.
+    \begin{center}
+\begin{tikzpicture}[scale=1.12]
+    \newcommand{\veChuVi}[2]{\node[font=\bfseries\small] at (#1) {Chu vi là #2};}
+    \coordinate (A) at (0,0); \coordinate (B) at (3.2,0); \coordinate (C) at (0,3.4);
+    \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--cycle; 
+      \path (A) -- node[below,font=\small] {3 m} (B);
+      \path (B) -- node[sloped,above,font=\small] {? m} (C);
+      \path (C) -- node[left,font=\small] {4 m} (A);\veChuVi{1.6,-1}{12 m}
+    \begin{scope}[shift={(8,.3)}]
+      \foreach \gan/\gax/\gay in {A/0/0,B/5/0,C/5/2.3,D/4.5/2.8,E/.5/2.8,F/0/2.3}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+
+      \path (A) -- node[below,font=\small] {? cm} (B);
+      \path (B) -- node[right,font=\small] {3 cm} (C);
+      \path (C) -- node[sloped,above,font=\small] {1 cm} (D);
+      \path (D) -- node[above,font=\small] {5 cm} (E);
+      \path (E) -- node[sloped,above,font=\small] {1 cm} (F);
+      \path (F) -- node[left,font=\small] {3 cm} (A);\veChuVi{2.5,-1.3}{19 cm}
+    \end{scope}
+    \begin{scope}[shift={(0,-6.6)}]
+      \foreach \gan/\gax/\gay in {A/0/0,B/3.2/0,C/4.3/1.1,D/3.2/2.2,E/0/2.2}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--(E)--cycle;
+
+      \path (A) -- node[below,font=\small] {? dm} (B);
+      \path (B) -- node[sloped,below,font=\small] {2 dm} (C);
+      \path (C) -- node[sloped,above,font=\small] {2 dm} (D);
+      \path (D) -- node[above,font=\small] {4 dm} (E);
+      \path (E) -- node[left,font=\small] {3 dm} (A);\veChuVi{2,-1}{15 dm}
+    \end{scope}
+    \begin{scope}[shift={(8,-6.4)}]
+      \foreach \gan/\gax/\gay in {A/0/0,B/4.4/0,C/4.4/2.7,D/0/2.1}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[below,font=\small] {7 m} (B);
+      \path (B) -- node[right,font=\small] {5 m} (C);
+      \path (C) -- node[sloped,above,font=\small] {8 m} (D);
+      \path (D) -- node[left,font=\small] {? m} (A);\veChuVi{2.2,-1.2}{24 m}
+    \end{scope}
+    \begin{scope}[shift={(0,-13)}]
+      \foreach \gan/\gax/\gay in {A/.7/0,B/2.8/0,C/3.5/2.7,D/0/2.7}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--cycle;
+
+      \path (A) -- node[below,font=\small] {? cm} (B);
+      \path (B) -- node[sloped,below,font=\small] {3 cm} (C);
+      \path (C) -- node[above,font=\small] {4 cm} (D);
+      \path (D) -- node[sloped,below,font=\small] {3 cm} (A);\veChuVi{1.75,-1}{12 cm}
+    \end{scope}
+    \begin{scope}[shift={(8,-13)}]
+      \foreach \gan/\gax/\gay in {A/1/0,B/4/0,C/5/1.35,D/4/2.7,E/1/2.7,F/0/1.35}{\coordinate (\gan) at (\gax,\gay);}
+      \draw[draw=black!80,line width=1pt,line join=round] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+
+      \path (A) -- node[below,font=\small] {10 m} (B);
+      \path (B) -- node[sloped,below,font=\small] {? m} (C);
+      \path (C) -- node[sloped,above,font=\small] {5 m} (D);
+      \path (D) -- node[above,font=\small] {10 m} (E);
+      \path (E) -- node[sloped,above,font=\small] {5 m} (F);
+      \path (F) -- node[sloped,below,font=\small] {5 m} (A);\veChuVi{2.5,-1}{40 m}
+    \end{scope}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Hàng 1: $5$ m; $6$ cm. Hàng 2: $4$ dm; $4$ m. Hàng 3: $2$ cm; $5$ m.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Tính độ dài cạnh còn thiếu trong hình.
+  \begin{center}
+\begin{tikzpicture}[scale=.75]
+    \foreach \gan/\gax/\gay in {A/0/0,B/6/0,C/6/9,D/0/9,E/0/8,F/4.8/8,G/4.8/1,H/0/1}{\coordinate (\gan) at (\gax,\gay);}
+    \filldraw[draw=black!80,line width=1pt,line join=round,fill=blue!30] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
+
+      \path (A) -- node[below,font=\small] {5 km} (B);
+      \path (B) -- node[right,font=\small] {9 km} (C);
+      \path (C) -- node[above,font=\small] {5 km} (D);
+      \path (D) -- node[left,font=\small] {1 km} (E);
+      \path (E) -- node[below,font=\small] {?} (F);
+
+      \path (H) -- node[left,font=\small] {1 km} (A);
+    \node[left,font=\small] at (4.8,4.5) {7 km}; \node[above,font=\small] at (2.4,1) {4 km};
+    \node[font=\bfseries\small] at (3,-1.6) {Chu vi là 36 km};
+    \begin{scope}[shift={(12,0)}]
+      \foreach \gan/\gax/\gay in {A/0/.2,B/8/.2,C/8/8.8,D/0/8.8,E/3.4/4.5}{\coordinate (\gan) at (\gax,\gay);}
+      \filldraw[draw=black!80,line width=1pt,line join=round,fill=red!35] (A)--(B)--(C)--(D)--(E)--cycle;
+
+      \path (A) -- node[below,font=\small] {7 mm} (B);
+      \path (B) -- node[right,font=\small] {?} (C);
+      \path (C) -- node[above,font=\small] {7 mm} (D);
+      \node[left=3pt,font=\small] at (1.7,6.65) {5 mm}; \node[left=3pt,font=\small] at (1.7,2.35) {5 mm};
+      \node[font=\bfseries\small] at (4,-1.6) {Chu vi là 32 mm};
+    \end{scope}
+  \end{tikzpicture}
+\end{center}
+  \loigiai{Hình thứ nhất: cạnh còn thiếu là $4$ km. Hình thứ hai: $32-(7+7+5+5)=8$ mm.}
+\end{bt}
+
+\begin{bt}
+  Tính độ dài cạnh còn thiếu trong hình.
+  \par\noindent a) Chu vi là 18 cm, chiều dài 6 cm.
+  \begin{center}
+\begin{tikzpicture}\draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (6,3); \node[anchor=west] at (6.4,1.5) {Chiều rộng: \makebox[3.5cm]{\dotfill}};\end{tikzpicture}
+\end{center}
+  \noindent b) Chu vi là 24 cm.
+  \begin{center}
+\begin{tikzpicture}\draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (4,4); \node[anchor=west] at (4.4,2) {Cạnh hình vuông: \makebox[3.5cm]{\dotfill}};\end{tikzpicture}
+\end{center}
+  \loigiai{a) Chiều rộng: $18:2-6=3$ cm. b) Cạnh hình vuông: $24:4=6$ cm.}
+\end{bt}
+
+\newpage
+% ===================== BUỔI 3 =====================
+\hktuan{2}{4 \& 5}
+\par\medskip
+\begin{center}
+  {\color{mauchinh!120}\bfseries\Large PHIẾU BÀI TẬP PHÁT TRIỂN TƯ DUY CẤP ĐỘ B}\\[3pt]
+  {\color{mauchinh!120}\bfseries\large CHỦ ĐỀ: CHU VI CỦA MỘT HÌNH -- BUỔI 3}
+\end{center}
+{\bfseries\fontfamily{qag}\selectfont Họ và Tên HS:\dotfill\ Lớp:\dotfill\ Ngày:\dotfill\par}
+\medskip
+\begin{bt}
+  Xác định chu vi của các hình sau khi tăng hoặc giảm kích thước cạnh.
+  % hình gốc 4 cm x 3 cm
+  \begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % hình ban đầu
+    \draw[draw=black!80,line width=1pt] (0,0) rectangle (4,3); \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    % hình sau khi thay đổi
+    \begin{scope}[shift={(5.4,0)}]
+    \draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (4,3); \draw[draw=black!80,line width=1pt,dashed] (4,3)--(5,3)--(5,0)--(4,0);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[above] at (4.5,3) {\textbf{1 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+  \noindent\hspace*{1.4cm}Chu vi sau khi tăng chiều dài 1 cm là \makebox[4cm]{\dotfill}
+  \begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % hình ban đầu
+    \draw[draw=black!80,line width=1pt] (0,0) rectangle (4,3); \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    % hình sau khi thay đổi
+    \begin{scope}[shift={(5.4,0)}]
+    \draw[draw=black!80,line width=1pt,dashed] (0,0) rectangle (3,3); \draw[draw=black!80,line width=1pt,line join=round] (3,0) rectangle (4,3);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[above] at (3.55,3) {\textbf{1 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+  \noindent\hspace*{1.4cm}Chu vi sau khi giảm chiều dài 1 cm là \makebox[4cm]{\dotfill}
+  \begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % hình ban đầu
+    \draw[draw=black!80,line width=1pt] (0,0) rectangle (4,3); \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    % hình sau khi thay đổi
+    \begin{scope}[shift={(5.4,0)}]
+    \draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (4,3); \draw[draw=black!80,line width=1pt,dashed] (0,0)--(0,-.9)--(4,-.9)--(4,0);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (4.1,-.45) {\textbf{1 cm}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+  \noindent\hspace*{1.4cm}Chu vi sau khi tăng chiều rộng 1 cm là \makebox[4cm]{\dotfill}
+
+  \newpage
+  \begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % hình ban đầu
+    \draw[draw=black!80,line width=1pt] (0,0) rectangle (4,3); \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    % hình sau khi thay đổi
+    \begin{scope}[shift={(5.4,0)}]
+    \draw[draw=black!80,line width=1pt,dashed] (0,1) rectangle (4,3); \draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (4,1);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (4.1,.5) {\textbf{1 cm}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+  \noindent\hspace*{1.4cm}Chu vi sau khi giảm chiều rộng 1 cm là \makebox[4cm]{\dotfill}
+  \begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % hình ban đầu
+    \draw[draw=black!80,line width=1pt] (0,0) rectangle (4,3); \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    % hình sau khi thay đổi
+    \begin{scope}[shift={(5.4,0)}]
+    \draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (4,3); \draw[draw=black!80,line width=1pt,dashed] (4,3)--(5,3)--(5,-.9)--(0,-.9)--(0,0);
+    \node[above] at (2,3) {\textbf{4 cm}}; \node[above] at (4.5,3) {\textbf{1 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (0,-.45) {\textbf{1 cm}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+  \noindent\hspace*{1.4cm}Chu vi sau khi tăng chiều rộng và dài 1 cm là \makebox[4cm]{\dotfill}
+  \begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % hình ban đầu
+    \draw[draw=black!80,line width=1pt] (0,0) rectangle (4,3); \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}};
+    % hình sau khi thay đổi
+    \begin{scope}[shift={(5.4,0)}]
+    \draw[draw=black!80,line width=1pt,line join=round] (0,0) rectangle (4,3); \draw[draw=black!80,line width=1pt,dashed] (1,1) rectangle (4,3);
+    \node[above] at (.5,3) {\textbf{1 cm}}; \node[above] at (2,3) {\textbf{4 cm}}; \node[right] at (0,1.5) {\textbf{3 cm}}; \node[right] at (4.1,.5) {\textbf{1 cm}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+  \noindent\hspace*{1.4cm}Chu vi sau khi giảm chiều rộng và dài 1 cm là \makebox[4cm]{\dotfill}
+  \loigiai{Lần lượt: $16$ cm; $12$ cm; $16$ cm; $12$ cm; $18$ cm; $10$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Một thửa ruộng dài 15 mét, rộng 10 mét. Tính chu vi của thửa ruộng.
+  \PKdong{6}
+  \loigiai{$(15+10)\times2=50$ (m).}
+\end{bt}
+
+\begin{bt}
+  Phòng An dài 5 mét, rộng 4 mét. Mẹ An xây cho An nhà vệ sinh hình chữ nhật với chiều dài 2 mét, chiều rộng 1 mét (như hình bên dưới). Tính chu vi phần hình còn lại của phòng An.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.05cm]
+    \fill[cyan!8] (0,0) rectangle (5,4);
+    \fill[orange!20] (3,0) rectangle (5,1);
+    \draw[line width=1.4pt] (0,0) rectangle (5,4);
+    \draw[line width=1.4pt] (3,0) rectangle (5,1);
+\end{tikzpicture}
+\end{center}
+  \PKdong{8}
+  \loigiai{Phần còn lại là hình chữ L; dời cạnh được hình chữ nhật $5$ m $\times$ $4$ m nên chu vi là $(5+4)\times2=18$ (m).}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Một hình chữ nhật có chu vi là 24 cm. Biết rằng chiều rộng của hình chữ nhật đó là 4 cm. Hỏi chiều dài của hình chữ nhật đó là bao nhiêu?
+  \PKdong{5}
+  \loigiai{$24:2-4=8$ (cm).}
+\end{bt}
+
+\begin{bt}
+  Chu vi của một mảnh kim loại hình chữ nhật là 80 cm, chiều dài là 35 cm. Hỏi chiều rộng của mảnh kim loại là bao nhiêu?
+  \PKdong{5}
+  \loigiai{$80:2-35=5$ (cm).}
+\end{bt}
+
+\begin{bt}
+  Chu vi của một miếng ván hình vuông là 32 cm. Mỗi cạnh của miếng ván ấy có số đo là bao nhiêu?
+  \PKdong{5}
+  \loigiai{$32:4=8$ (cm).}
+\end{bt}
+
+\begin{bt}
+  Một hình vuông có chu vi là 20 m. Hỏi hình vuông đó có cạnh là bao nhiêu?
+  \PKdong{5}
+  \loigiai{$20:4=5$ (m).}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Một hình chữ nhật có chiều dài là 8 cm, chiều rộng là 3 cm. Chu vi hình chữ nhật đó sẽ thay đổi như thế nào, nếu
+  \begin{listEX}[1]
+    \item chiều rộng của hình chữ nhật đó tăng lên 2 cm? \PKdong{3}
+    \item chiều dài của hình đó giảm đi 1 cm? \PKdong{3}
+    \item mỗi cạnh tăng lên 3 cm? \PKdong{3}
+    \item chiều dài tăng lên 1 cm, chiều rộng giảm 1 cm? \PKdong{3}
+    \item chiều dài giảm 5 cm, chiều rộng tăng 2 cm? \PKdong{3}
+  \end{listEX}
+  \loigiai{Chu vi ban đầu $22$ cm. a) $26$ cm, tăng $4$ cm. b) $20$ cm, giảm $2$ cm. c) $34$ cm, tăng $12$ cm. d) $22$ cm, không đổi. e) $16$ cm, giảm $6$ cm.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Một hình vuông có chu vi là 24 cm, nếu tăng mỗi cạnh lên 2 cm thì chu vi sẽ tăng lên bao nhiêu cm?
+  \PKdong{3}
+  \loigiai{Cạnh ban đầu $24:4=6$ cm, cạnh mới $8$ cm, chu vi mới $32$ cm, tăng $8$ cm.}
+\end{bt}
+
+\begin{bt}
+  Chu vi của một hình chữ nhật sẽ thay đổi như thế nào nếu chiều dài tăng lên 3 cm và chiều rộng giảm đi 1 cm?
+  \PKdong{3}
+  \loigiai{Tăng $(3-1)\times2=4$ (cm).}
+\end{bt}
+
+\begin{bt}
+  Chu vi của một hình chữ nhật sẽ thay đổi như thế nào nếu chiều dài giảm đi 4 cm và chiều rộng giảm đi 1 cm?
+  \PKdong{3}
+  \loigiai{Giảm $(4+1)\times2=10$ (cm).}
+\end{bt}
+
+\begin{bt}
+  Chu vi hình chữ nhật sẽ thay đổi như thế nào nếu chiều dài tăng lên 2 cm và chiều rộng giảm đi 2 cm?
+  \PKdong{3}
+  \loigiai{Chu vi không đổi.}
+\end{bt}
+
+\newpage
+\begin{bt}
+  Một con kiến bò trên bề mặt của một hình lập phương có cạnh là 2 cm theo đường đã được đánh dấu sẵn để đi từ $A$ đến $B$. Hỏi chú kiến đã bò qua được đường dài bao nhiêu cm?
+\begin{center}
+\begin{tikzpicture}[scale=1.9,line join=round,line cap=round]
+    \coordinate (A) at (0,3);      \coordinate (C) at (1,1.96);  \coordinate (D) at (3,2.3);
+    \coordinate (E) at (2,3.32);   \coordinate (P) at (0,1);     \coordinate (Q) at (1,-.04);
+    \coordinate (B) at (3,.34);    \coordinate (M) at (.45,.53); \coordinate (N) at (.45,2.53);
+    \fill[cyan!6] (A)--(P)--(Q)--(C)--cycle;
+    \fill[yellow!10] (C)--(Q)--(B)--(D)--cycle;
+    \fill[orange!8] (A)--(C)--(D)--(E)--cycle;
+    \draw[line width=.9pt] (A)--(P)--(Q)--(B)--(D)--(E)--(A)--(C)--(D) (C)--(Q);
+    \draw[red!90!black,line width=2pt,->] (A)--(0,1.25);
+    \draw[red!90!black,line width=2pt] (0,1.25)--(P);
+    \draw[red!90!black,line width=2pt,->] (P)--(M);
+    \draw[red!90!black,line width=2pt,->] (M)--(N);
+    \draw[red!90!black,line width=2pt,->] (N)--(C);
+    \draw[red!90!black,line width=2pt,->] (C)--(D);
+    \draw[red!90!black,line width=2pt,->] (D)--(3,.75);
+    \draw[red!90!black,line width=2pt] (3,.75)--(B);
+    \fill (A) circle (1.6pt) node[above left] {\Large $A$};
+    \fill (B) circle (1.6pt) node[right=3pt] {\Large $B$};
+\end{tikzpicture}
+\end{center}
+  \loigiai{Đường đi: $2+1+2+1+2+2=10$ (cm).}
+\end{bt}
+
+\begin{bt}
+  Hình bên dưới được tạo bởi các hình vuông nhỏ có cạnh là 3. Tính chu vi của hình bên dưới.
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+    \foreach \hang/\a/\b in {0/0/4,1/1/5,2/2/6,3/1/5,4/0/4}{%
+      \foreach \i in {\a,...,\b}{\filldraw[fill=cyan!18,draw=black,line width=.7pt] (\i,-\hang) rectangle +(1,-1);}}
+\end{tikzpicture}
+\end{center}
+  \PKdong{6}
+  \loigiai{Đường viền gồm $28$ cạnh ô vuông nên chu vi là $28\times3=84$.}
+\end{bt}
+
+\begin{center}
+    \faGg\faGg\quad Hết \quad\faGg\faGg
+\end{center}
+\newpage\endgroup
+\end{document}
